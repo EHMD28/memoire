@@ -12,18 +12,20 @@ interface BaseCard {
     tags: string[];
 }
 
+type NounGender = "m" | "f";
+
 interface NounCard extends BaseCard {
     /** Part of speech. */
     pos: "noun";
     /** Gender of the noun */
-    gender: "m" | "f";
+    gender: NounGender;
     /** The plural form of the noun if it is irregular. Otherwise, it is null. */
-    plural?: string;
+    plural: string;
 }
 
-/** First/second/third person singular/plural. */
 type Pronoun = "je" | "tu" | "il" | "nous" | "vous" | "ils";
 type Tense = "present" | "imparfait" | "passé simple" | "futur simple";
+type AuxillaryVerb = "avoir" | "être";
 type Conjugations = Partial<Record<Tense, Record<Pronoun, string>>>;
 
 interface VerbCard extends BaseCard {
@@ -37,11 +39,22 @@ interface VerbCard extends BaseCard {
     conjugations: Conjugations
 }
 
+type AdjectiveForms = {
+    /** Male singular. */
+    ms: string,
+    /** Female singular. */
+    fs: string,
+    /** Male plural. */
+    mp: string,
+    /** Female plural. */
+    fp: string
+};
+
 interface AdjectiveCard extends BaseCard {
     /** Part of speech */
     pos: "adjective";
     /** Adjective forms (male/female singlular/plural) */
-    forms: { ms: string, fs: string, mp: string, fp: string };
+    forms: AdjectiveForms;
 }
 
 
@@ -50,18 +63,33 @@ interface OtherCard extends BaseCard {
 }
 
 /**
+ * Removes extra whitespace and converts everything to lowercase to make processing easier.
+ */
+function normalize_input(inp: string) {
+    return inp.trim().toLocaleLowerCase();
+}
+
+/**
  * Creates a new instance of `NounCard`. If `plural` is null, then the plural of
  * the noun is created automatically.
  */
-function new_noun_card(noun: string, plural: string | null): NounCard {
+function new_noun_card(
+    id: number,
+    fr: string,
+    en: string[],
+    gender: NounGender,
+    tags: string[] = [],
+    plural?: string
+): NounCard {
     // TODO
     return {
         pos: "noun",
-        gender: "m",
-        id: 0,
-        fr: "",
-        en: [],
-        tags: []
+        gender,
+        id,
+        fr,
+        plural: (typeof plural === "undefined") ? fr + "s" : plural,
+        en,
+        tags
     }
 }
 
@@ -70,13 +98,109 @@ function new_noun_card(noun: string, plural: string | null): NounCard {
  * `conjugations` being null indicates that the verb is a regular -er, -ir, or -re verb. Irregular conjugations
  * must be supplied manually.
 */
-function new_verb_card(verb: string, conjugations: Conjugations | null): VerbCard {
-    // TODO
+function new_verb_card(
+    id: number,
+    fr: string,
+    en: string[],
+    tags: string[] = [],
+    conjugations: Conjugations = {},
+    aux_verb: AuxillaryVerb = "avoir"
+): VerbCard {
+    fr = normalize_input(fr);
+    conjugations = is_regular_verb(fr) ? generate_regular_conjugations(fr) : conjugations;
     return {
         pos: "verb",
-        aux_verb: "avoir",
-        conjugations: {},
+        aux_verb,
+        conjugations,
         reflexive: false,
+        id,
+        fr,
+        en,
+        tags,
+    }
+}
+
+/**
+ * Automatically generates the conjugations for a regular -er, -ir, or -re verb.
+ * Assumes that the caller already checked if the verb is regular.
+ */
+function generate_regular_conjugations(verb: string): Conjugations {
+    const endingLen = 2;
+    const ending = verb.slice(-endingLen);
+    const root = verb.slice(0, -endingLen);
+    switch (ending) {
+        case "er": return generate_regular_er_conjugations(root);
+        case "ir": return generate_regular_ir_conjugations(root);
+        case "re": return generate_regular_re_conjugations(root);
+        default: throw new Error(`Expected a regular verb. Received '${verb}'`);
+    }
+}
+
+function is_regular_verb(verb: string): boolean {
+    return (verb.endsWith("er") || verb.endsWith("ir") || verb.endsWith("re"));
+}
+
+/**
+ * @param root The word with the -er ending removed.
+ */
+function generate_regular_er_conjugations(root: string): Conjugations {
+    // TOOD: Add other tenses
+    return {
+        "present": {
+            "je": `${root}e`,
+            "tu": `${root}es`,
+            "il": `${root}e`,
+            "nous": `${root}ons`,
+            "vous": `${root}ez`,
+            "ils": `${root}end`
+        },
+    }
+}
+
+/**
+ * @param root The word with the -ir ending removed.
+ */
+function generate_regular_ir_conjugations(root: string): Conjugations {
+    // TOOD: Add other tenses
+    return {
+        "present": {
+            "je": `${root}is`,
+            "tu": `${root}is`,
+            "il": `${root}it`,
+            "nous": `${root}issons`,
+            "vous": `${root}choisissez`,
+            "ils": `${root}issent`
+        }
+    };
+}
+
+/**
+ * @param root The word with the -re ending removed.
+*/
+function generate_regular_re_conjugations(root: string): Conjugations {
+    // TOOD: Add other tenses
+    return {
+        "present": {
+            "je": `${root}s`,
+            "tu": `${root}s`,
+            "il": `${root}`,
+            "nous": `${root}ons`,
+            "vous": `${root}ez`,
+            "ils": `${root}ent`
+        }
+    }
+}
+
+/**
+ @param adjective The male singular form of the adjective.
+ */
+function new_adjective_card(adjective: string, forms?: AdjectiveForms): AdjectiveCard {
+    // TODO
+    adjective = normalize_input(adjective);
+    forms = (typeof forms === "undefined") ? generate_regular_adjective_forms(adjective) : forms;
+    return {
+        pos: "adjective",
+        forms,
         id: 0,
         fr: "",
         en: [],
@@ -84,36 +208,31 @@ function new_verb_card(verb: string, conjugations: Conjugations | null): VerbCar
     }
 }
 
-function generate_regular_conjugations(verb: string): Conjugations {
-    // TODO
-    return {}
-}
-
-function generate_regular_er_conjugations(verb: string): Conjugations {
-    return {}
-}
-
-function generate_regular_ir_conjugations(verb: string): Conjugations {
-    return {}
-}
-
-function generate_regular_re_conjugations(verb: string): Conjugations {
-    return {}
-}
-
-
-function new_adjective_card(adjective: string): VerbCard {
-    // TODO
-    return {
-        pos: "verb",
-        aux_verb: "avoir",
-        reflexive: false,
-        id: 0,
-        fr: "",
-        en: [],
-        tags: [],
-        conjugations: {},
+function generate_regular_adjective_forms(root: string): AdjectiveForms {
+    const lastChar = root.at(-1);
+    const forms: AdjectiveForms = {
+        ms: root,
+        fs: "",
+        mp: "",
+        fp: ""
     }
+    // If the root ends in -s or -x, then the male singular and male plural are the same.
+    if (lastChar === "s" || lastChar === "x") {
+        forms.mp = root;
+        forms.fs = root + "e";
+        forms.fp = root + "es";
+    }
+    // If the root ends in -a, -e, or -o, then the masculine and feminine forms are the same.
+    else if (lastChar === "a" || lastChar === "e" || lastChar === "o") {
+        forms.mp = root + "s";
+        forms.fs = root;
+        forms.fp = root + "s";
+    } else {
+        forms.mp = root + "s";
+        forms.fs = root + "e";
+        forms.fp = root + "es";
+    }
+    return forms;
 }
 
 export type FlashCard = NounCard | VerbCard | AdjectiveCard | OtherCard;
@@ -126,7 +245,7 @@ type NounGenderQuestion = { kind: "noun-gender"; card: NounCard };
 export type Question = TranslateWrittenQuestion | TranslateMultipleChoiceQuestion | ConjugateQuestion | NounGenderQuestion;
 
 type QuestionResult = { isCorrect: boolean, expected: string };
-interface QuestionGenerator<Q extends Question = Question> {
+interface QuestionGeneratorTemplate<Q extends Question = Question> {
     kind: Q["kind"],
     /** Returns true if the card provided is applicable for this kind of question. */
     applies(card: FlashCard): boolean;

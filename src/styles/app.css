@@ -4,5 +4,6 @@
     margin: 0;
     padding: 0;
 
+    color: var(--md-sys-color-on-surface);
     font-family: Arial, Helvetica, sans-serif;
 }

@@ -1,4 +1,5 @@
 <script>
+    import { resolve } from "$app/paths";
     import "../styles/app.css";
     import "../styles/dark.css";
 
@@ -6,6 +7,7 @@
 </script>
 
 <main class="dark">
+    <h1><a href={resolve("/")}>Minerva Study Tool</a></h1>
     {@render children()}
 </main>
 
@@ -18,5 +20,9 @@
         color: white;
 
         padding: 5vh 5vw;
+    }
+
+    h1 {
+        text-align: center;
     }
 </style>

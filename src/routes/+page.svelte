@@ -1,7 +1,7 @@
-<h1>Minerva Study Tool</h1>
+<script>
+    import { resolve } from "$app/paths";
+</script>
 
-<style>
-    h1 {
-        text-align: center;
-    }
-</style>
+<a href={resolve("/edit")}>Edit Cards</a>
+<a href={resolve("/study")}>Study</a>
+<a href={resolve("/test")}>Test</a>

@@ -73,7 +73,7 @@ function normalize_input(inp: string) {
  * Creates a new instance of `NounCard`. If `plural` is null, then the plural of
  * the noun is created automatically.
  */
-function new_noun_card(
+export function new_noun_card(
     id: number,
     fr: string,
     en: string[],
@@ -98,7 +98,7 @@ function new_noun_card(
  * `conjugations` being null indicates that the verb is a regular -er, -ir, or -re verb. Irregular conjugations
  * must be supplied manually.
 */
-function new_verb_card(
+export function new_verb_card(
     id: number,
     fr: string,
     en: string[],
@@ -152,7 +152,7 @@ function generate_regular_er_conjugations(root: string): Conjugations {
             "il": `${root}e`,
             "nous": `${root}ons`,
             "vous": `${root}ez`,
-            "ils": `${root}end`
+            "ils": `${root}ent`
         },
     }
 }
@@ -168,7 +168,7 @@ function generate_regular_ir_conjugations(root: string): Conjugations {
             "tu": `${root}is`,
             "il": `${root}it`,
             "nous": `${root}issons`,
-            "vous": `${root}choisissez`,
+            "vous": `${root}issez`,
             "ils": `${root}issent`
         }
     };
@@ -194,14 +194,19 @@ function generate_regular_re_conjugations(root: string): Conjugations {
 /**
  @param adjective The male singular form of the adjective.
  */
-function new_adjective_card(adjective: string, forms?: AdjectiveForms): AdjectiveCard {
+export function new_adjective_card(
+    id: number,
+    adjective: string,
+    tags: string[] = [],
+    forms?: AdjectiveForms,
+): AdjectiveCard {
     // TODO
     adjective = normalize_input(adjective);
     forms = (typeof forms === "undefined") ? generate_regular_adjective_forms(adjective) : forms;
     return {
         pos: "adjective",
         forms,
-        id: 0,
+        id,
         fr: "",
         en: [],
         tags: []

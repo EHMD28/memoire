@@ -1,18 +1,12 @@
 import { new_adjective_card, new_noun_card, new_verb_card, type FlashCard } from "$lib/model/types";
 import { expect, test } from "vitest";
+import { CHAT, SOEUR, PARLER, CHOISIR, VENDRE, PETIT, SURPRIS, BEAU, CALME } from "$lib/tests/mock-data";
 
-/* Nouns */
-const CHAT = new_noun_card(0, "chat", ["cat"], "m", ["common", "animal"]);
-const SOEUR = new_noun_card(0, "sœur", ["sister"], "f", ["common", "family"]);
 test("Plural noun initialization", () => {
     expect(CHAT.plural).toBe("chats");
     expect(SOEUR.plural).toBe("sœurs");
 });
 
-/* Verbs */
-const PARLER = new_verb_card(0, "parler", ["speak"], ["common"]);
-const CHOISIR = new_verb_card(0, "choisir", ["choose"], ["common"]);
-const VENDRE = new_verb_card(0, "vendre", ["sell"])
 test("Automated verb conjugation", () => {
     expect(PARLER.conjugations.present?.je).toBe("parle");
     expect(PARLER.conjugations.present?.tu).toBe("parles");
@@ -36,11 +30,6 @@ test("Automated verb conjugation", () => {
     expect(VENDRE.conjugations.present?.ils).toBe("vendent");
 });
 
-/* Adjectives */
-const PETIT = new_adjective_card(0, "petit");
-const SURPRIS = new_adjective_card(0, "surpris");
-const CALME = new_adjective_card(0, "calme");
-const BEAU = new_adjective_card(0, "beau", [], { ms: "beau", fs: "bel", mp: "beaux", fp: "belles" });
 test("Automated adjective form generation", () => {
     expect(PETIT.forms.ms).toBe("petit");
     expect(PETIT.forms.fs).toBe("petite");
@@ -62,16 +51,3 @@ test("Automated adjective form generation", () => {
     expect(BEAU.forms.mp).toBe("beaux");
     expect(BEAU.forms.fp).toBe("belles");
 })
-
-/* All Cards */
-export const ALL_CARDS: FlashCard[] = [
-    CHAT,
-    SOEUR,
-    PARLER,
-    CHOISIR,
-    VENDRE,
-    PETIT,
-    SURPRIS,
-    CALME,
-    BEAU
-];

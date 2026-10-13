@@ -57,9 +57,12 @@ interface AdjectiveCard extends BaseCard {
     forms: AdjectiveForms;
 }
 
+interface PhraseCard extends BaseCard {
+    pos: "phrase";
+}
 
 interface OtherCard extends BaseCard {
-    pos: 'adverb' | 'preposition' | 'conjunction' | 'phrase';
+    pos: "other";
 }
 
 /**
@@ -192,23 +195,24 @@ function generate_regular_re_conjugations(root: string): Conjugations {
 }
 
 /**
- @param adjective The male singular form of the adjective.
+ @param fr The male singular form of the adjective.
  */
 export function new_adjective_card(
     id: number,
-    adjective: string,
+    fr: string,
+    en: string[],
     tags: string[] = [],
     forms?: AdjectiveForms,
 ): AdjectiveCard {
     // TODO
-    adjective = normalize_input(adjective);
-    forms = (typeof forms === "undefined") ? generate_regular_adjective_forms(adjective) : forms;
+    fr = normalize_input(fr);
+    forms = (typeof forms === "undefined") ? generate_regular_adjective_forms(fr) : forms;
     return {
         pos: "adjective",
         forms,
         id,
-        fr: "",
-        en: [],
+        fr,
+        en,
         tags: []
     }
 }
@@ -240,7 +244,7 @@ function generate_regular_adjective_forms(root: string): AdjectiveForms {
     return forms;
 }
 
-export type FlashCard = NounCard | VerbCard | AdjectiveCard | OtherCard;
+export type FlashCard = NounCard | VerbCard | AdjectiveCard | PhraseCard | OtherCard;
 
 type TranslationDirection = "fr-en" | "en-fr"
 type TranslateWrittenQuestion = { kind: "translate-written"; card: FlashCard; direction: TranslationDirection; };

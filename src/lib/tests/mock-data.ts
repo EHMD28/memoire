@@ -1,4 +1,4 @@
-import { new_adjective_card, new_noun_card, new_verb_card, type FlashCard } from "$lib/model/types";
+import { new_adjective_card, new_noun_card, new_verb_card, type FlashCard } from "$lib/model/schema";
 
 /* Nouns */
 export const CHAT = new_noun_card(0, "chat", ["cat"], "m", ["common", "animal"]);

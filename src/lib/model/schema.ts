@@ -1,69 +1,73 @@
-/**
- * The base inteface upon which every subsequent type of card is extended from.
- */
-interface BaseCard {
-    /** A value which uniquely identifies each flashcard in the set */
-    id: number;
-    /** The term in French with no pronoun/conjugation/tense. */
-    fr: string;
-    /** List of valid translations into English. */
-    en: string[];
-    /** Tags used for categorizing terms (e.g., food, sport, common, etc.) */
-    tags: string[];
-}
+import * as z from "zod";
 
-type NounGender = "m" | "f";
+const PronounSchema = z.enum(["je", "tu", "il", "nous", "vous", "ils"]);
+const TenseSchema = z.enum(["présent", "imparfait", "passé simple", "futur simple"]);
+const NounGenderSchema = z.enum(["m", "f"]);
+const AuxiliaryVerbSchema = z.enum(["avoir", "être"]);
 
-interface NounCard extends BaseCard {
-    /** Part of speech. */
-    pos: "noun";
-    /** Gender of the noun */
-    gender: NounGender;
-    /** The plural form of the noun if it is irregular. Otherwise, it is null. */
-    plural: string;
-}
+const ConjugationsSchema = z.partialRecord(
+    TenseSchema,
+    z.record(PronounSchema, z.string())
+)
 
-type Pronoun = "je" | "tu" | "il" | "nous" | "vous" | "ils";
-type Tense = "present" | "imparfait" | "passé simple" | "futur simple";
-type AuxillaryVerb = "avoir" | "être";
-type Conjugations = Partial<Record<Tense, Record<Pronoun, string>>>;
+const AdjectiveFormsSchema = z.object({
+    ms: z.string(), // male singular
+    fs: z.string(), // female singular
+    mp: z.string(), // male plural
+    fp: z.string(), // female plural
+})
 
-interface VerbCard extends BaseCard {
-    /** Part of speech */
-    pos: "verb";
-    /** Auxillary Verb */
-    aux_verb: "avoir" | "être";
-    /** Whether or not the verb is reflexive. */
-    reflexive: boolean
-    /** Conjugations */
-    conjugations: Conjugations
-}
+const BaseCardSchema = z.object({
+    id: z.number(),
+    fr: z.string(),
+    en: z.array(z.string()),
+    tags: z.array(z.string()),
+});
 
-type AdjectiveForms = {
-    /** Male singular. */
-    ms: string,
-    /** Female singular. */
-    fs: string,
-    /** Male plural. */
-    mp: string,
-    /** Female plural. */
-    fp: string
-};
+const NounCardSchema = BaseCardSchema.extend({
+    pos: z.literal("noun"),
+    gender: NounGenderSchema,
+    plural: z.string(),
+});
 
-interface AdjectiveCard extends BaseCard {
-    /** Part of speech */
-    pos: "adjective";
-    /** Adjective forms (male/female singlular/plural) */
-    forms: AdjectiveForms;
-}
+const VerbCardSchema = BaseCardSchema.extend({
+    pos: z.literal("verb"),
+    aux_verb: AuxiliaryVerbSchema,
+    reflexive: z.boolean(),
+    conjugations: ConjugationsSchema,
+});
 
-interface PhraseCard extends BaseCard {
-    pos: "phrase";
-}
+const AdjectiveCardSchema = BaseCardSchema.extend({
+    pos: z.literal("adjective"),
+    forms: AdjectiveFormsSchema,
+});
 
-interface OtherCard extends BaseCard {
-    pos: "other";
-}
+const PhraseCardSchema = BaseCardSchema.extend({
+    pos: z.literal("phrase"),
+});
+
+const OtherCardSchema = BaseCardSchema.extend({
+    pos: z.literal("other"),
+});
+
+export const FlashCardSchema = z.discriminatedUnion("pos", [
+    NounCardSchema,
+    VerbCardSchema,
+    AdjectiveCardSchema,
+    PhraseCardSchema,
+    OtherCardSchema
+])
+
+type NounGender = z.infer<typeof NounGenderSchema>;
+export type Pronoun = z.infer<typeof PronounSchema>;
+type Conjugations = z.infer<typeof ConjugationsSchema>;
+export type Tense = z.infer<typeof TenseSchema>;
+type AdjectiveForms = z.infer<typeof AdjectiveFormsSchema>;
+type AuxiliaryVerb = z.infer<typeof AuxiliaryVerbSchema>;
+type NounCard = z.infer<typeof NounCardSchema>;
+type VerbCard = z.infer<typeof VerbCardSchema>;
+type AdjectiveCard = z.infer<typeof AdjectiveCardSchema>;
+export type FlashCard = z.infer<typeof FlashCardSchema>;
 
 /**
  * Removes extra whitespace and converts everything to lowercase to make processing easier.
@@ -107,7 +111,7 @@ export function new_verb_card(
     en: string[],
     tags: string[] = [],
     conjugations: Conjugations = {},
-    aux_verb: AuxillaryVerb = "avoir"
+    aux_verb: AuxiliaryVerb = "avoir"
 ): VerbCard {
     fr = normalize_input(fr);
     conjugations = is_regular_verb(fr) ? generate_regular_conjugations(fr) : conjugations;
@@ -149,7 +153,7 @@ function is_regular_verb(verb: string): boolean {
 function generate_regular_er_conjugations(root: string): Conjugations {
     // TOOD: Add other tenses
     return {
-        "present": {
+        "présent": {
             "je": `${root}e`,
             "tu": `${root}es`,
             "il": `${root}e`,
@@ -166,7 +170,7 @@ function generate_regular_er_conjugations(root: string): Conjugations {
 function generate_regular_ir_conjugations(root: string): Conjugations {
     // TOOD: Add other tenses
     return {
-        "present": {
+        "présent": {
             "je": `${root}is`,
             "tu": `${root}is`,
             "il": `${root}it`,
@@ -183,7 +187,7 @@ function generate_regular_ir_conjugations(root: string): Conjugations {
 function generate_regular_re_conjugations(root: string): Conjugations {
     // TOOD: Add other tenses
     return {
-        "present": {
+        "présent": {
             "je": `${root}s`,
             "tu": `${root}s`,
             "il": `${root}`,
@@ -243,8 +247,6 @@ function generate_regular_adjective_forms(root: string): AdjectiveForms {
     }
     return forms;
 }
-
-export type FlashCard = NounCard | VerbCard | AdjectiveCard | PhraseCard | OtherCard;
 
 type TranslationDirection = "fr-en" | "en-fr"
 type TranslateWrittenQuestion = { kind: "translate-written"; card: FlashCard; direction: TranslationDirection; };

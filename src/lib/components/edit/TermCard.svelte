@@ -1,5 +1,9 @@
 <script lang="ts">
-    import { type FlashCard } from "$lib/model/types";
+    import {
+        type FlashCard,
+        type Pronoun,
+        type Tense,
+    } from "$lib/model/schema";
     import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
 
@@ -10,6 +14,14 @@
 
     const { flashcard: card, idx }: Props = $props();
     let isCollapsed = $state(true);
+
+    const ALL_PRONOUNS: Pronoun[] = ["je", "tu", "il", "nous", "vous", "ils"];
+    const ALL_TENSES: Tense[] = [
+        "présent",
+        "imparfait",
+        "passé simple",
+        "futur simple",
+    ];
 </script>
 
 <div class="term-card dark">
@@ -87,6 +99,8 @@
                 id="{idx}-adj-mp-input"
                 value={card.forms.mp}
             />
+            <br />
+            <br />
             <label for="{idx}-adj-f-input">Female</label>
             <input
                 type="text"
@@ -103,87 +117,34 @@
             />
         {:else if card.pos == "verb"}
             <table>
-                <caption> Conjugations </caption>
+                <caption>Conjugations</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Pronoun</th>
-                        <th scope="col">Présent</th>
+                        <th scope="col">pronoun</th>
+                        <th scope="col">présent</th>
                         <th scope="col">imparfait</th>
                         <th scope="col">passé simple</th>
                         <th scope="col">futur simple</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <th scope="row">je</th>
-                        <td>{card.conjugations["present"]?.je ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.je ?? "TBA"}</td>
-                        <td>{card.conjugations["passé simple"]?.je ?? "TBA"}</td
-                        >
-                        <td>{card.conjugations["futur simple"]?.je ?? "TBA"}</td
-                        >
-                    </tr>
-                    <tr>
-                        <th scope="row">tu</th>
-                        <td>{card.conjugations["present"]?.tu ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.tu ?? "TBA"}</td>
-                        <td>{card.conjugations["passé simple"]?.tu ?? "TBA"}</td
-                        >
-                        <td>{card.conjugations["futur simple"]?.tu ?? "TBA"}</td
-                        >
-                    </tr>
-                    <tr>
-                        <th scope="row">il/elle</th>
-                        <td>{card.conjugations["present"]?.il ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.il ?? "TBA"}</td>
-                        <td>{card.conjugations["passé simple"]?.il ?? "TBA"}</td
-                        >
-                        <td>{card.conjugations["futur simple"]?.il ?? "TBA"}</td
-                        >
-                    </tr>
-                    <tr>
-                        <th scope="row">nous</th>
-                        <td>{card.conjugations["present"]?.nous ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.nous ?? "TBA"}</td>
-                        <td
-                            >{card.conjugations["passé simple"]?.nous ??
-                                "TBA"}</td
-                        >
-                        <td
-                            >{card.conjugations["futur simple"]?.nous ??
-                                "TBA"}</td
-                        >
-                    </tr>
-                    <tr>
-                        <th scope="row">vous</th>
-                        <td>{card.conjugations["present"]?.vous ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.vous ?? "TBA"}</td>
-                        <td
-                            >{card.conjugations["passé simple"]?.vous ??
-                                "TBA"}</td
-                        >
-                        <td
-                            >{card.conjugations["futur simple"]?.vous ??
-                                "TBA"}</td
-                        >
-                    </tr>
-                    <tr>
-                        <th scope="row">ils/elles</th>
-                        <td>{card.conjugations["present"]?.ils ?? "TBA"}</td>
-                        <td>{card.conjugations["imparfait"]?.ils ?? "TBA"}</td>
-                        <td
-                            >{card.conjugations["passé simple"]?.ils ??
-                                "TBA"}</td
-                        >
-                        <td
-                            >{card.conjugations["futur simple"]?.ils ??
-                                "TBA"}</td
-                        >
-                    </tr>
+                    {#each ALL_PRONOUNS as pronoun}
+                        <tr>
+                            <th scope="row">{pronoun}</th>
+                            {#each ALL_TENSES as tense}
+                                <td>
+                                    <input
+                                        type="text"
+                                        value={card.conjugations[tense]?.[
+                                            pronoun
+                                        ] ?? "TBA"}
+                                    />
+                                </td>
+                            {/each}
+                        </tr>
+                    {/each}
                 </tbody>
             </table>
-        {:else if card.pos == "phrase" || card.pos == "other"}
-            <!--  -->
         {/if}
     </div>
 </div>
@@ -225,6 +186,6 @@
     }
 
     table {
-        border-spacing: 1em 0.5em;
+        border-spacing: 2em 0.5em;
     }
 </style>

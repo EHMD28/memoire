@@ -1,11 +1,11 @@
 import * as z from "zod";
 
+const NounGenderSchema = z.enum(["m", "f"]);
 const PronounSchema = z.enum(["je", "tu", "il", "nous", "vous", "ils"]);
 const TenseSchema = z.enum(["présent", "imparfait", "passé simple", "futur simple"]);
-const NounGenderSchema = z.enum(["m", "f"]);
 const AuxiliaryVerbSchema = z.enum(["avoir", "être"]);
 
-const ConjugationsSchema = z.partialRecord(
+const ConjugationsSchema = z.record(
     TenseSchema,
     z.record(PronounSchema, z.string())
 )
@@ -58,6 +58,8 @@ export const FlashCardSchema = z.discriminatedUnion("pos", [
     OtherCardSchema
 ])
 
+export const DeckSchema = z.array(FlashCardSchema);
+
 type NounGender = z.infer<typeof NounGenderSchema>;
 export type Pronoun = z.infer<typeof PronounSchema>;
 type Conjugations = z.infer<typeof ConjugationsSchema>;
@@ -68,6 +70,7 @@ type NounCard = z.infer<typeof NounCardSchema>;
 type VerbCard = z.infer<typeof VerbCardSchema>;
 type AdjectiveCard = z.infer<typeof AdjectiveCardSchema>;
 export type FlashCard = z.infer<typeof FlashCardSchema>;
+export type DeckSchemaType = z.infer<typeof DeckSchema>;
 
 /**
  * Removes extra whitespace and converts everything to lowercase to make processing easier.
@@ -100,6 +103,43 @@ export function new_noun_card(
     }
 }
 
+function new_conjugations(): Conjugations {
+    return {
+        présent: {
+            je: "",
+            tu: "",
+            il: "",
+            nous: "",
+            vous: "",
+            ils: ""
+        },
+        imparfait: {
+            je: "",
+            tu: "",
+            il: "",
+            nous: "",
+            vous: "",
+            ils: ""
+        },
+        "passé simple": {
+            je: "",
+            tu: "",
+            il: "",
+            nous: "",
+            vous: "",
+            ils: ""
+        },
+        "futur simple": {
+            je: "",
+            tu: "",
+            il: "",
+            nous: "",
+            vous: "",
+            ils: ""
+        }
+    }
+}
+
 /**
  * Creates a new instance of `VerbCard`, automatically populating the conjugations.
  * `conjugations` being null indicates that the verb is a regular -er, -ir, or -re verb. Irregular conjugations
@@ -110,7 +150,7 @@ export function new_verb_card(
     fr: string,
     en: string[],
     tags: string[] = [],
-    conjugations: Conjugations = {},
+    conjugations: Conjugations = new_conjugations(),
     aux_verb: AuxiliaryVerb = "avoir"
 ): VerbCard {
     fr = normalize_input(fr);
@@ -161,6 +201,30 @@ function generate_regular_er_conjugations(root: string): Conjugations {
             "vous": `${root}ez`,
             "ils": `${root}ent`
         },
+        "imparfait": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "passé simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "futur simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        }
     }
 }
 
@@ -177,6 +241,30 @@ function generate_regular_ir_conjugations(root: string): Conjugations {
             "nous": `${root}issons`,
             "vous": `${root}issez`,
             "ils": `${root}issent`
+        },
+        "imparfait": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "passé simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "futur simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
         }
     };
 }
@@ -194,6 +282,30 @@ function generate_regular_re_conjugations(root: string): Conjugations {
             "nous": `${root}ons`,
             "vous": `${root}ez`,
             "ils": `${root}ent`
+        },
+        "imparfait": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "passé simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
+        },
+        "futur simple": {
+            je: "",
+            tu: "",
+            il: "",
+            vous: "",
+            nous: "",
+            ils: "",
         }
     }
 }

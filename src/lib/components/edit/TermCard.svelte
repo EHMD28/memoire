@@ -6,6 +6,9 @@
     } from "$lib/model/schema";
     import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
+    import saveIcon from "$lib/assets/app-icons/save-icon.svg";
+    import { globalDeck } from "$lib/model/deck.svelte";
+    import { en, id } from "zod/locales";
 
     interface Props {
         flashcard: FlashCard;
@@ -13,8 +16,8 @@
     }
 
     const { flashcard: card, idx }: Props = $props();
-    let isCollapsed = $state(true);
 
+    // TODO: Remove and use schema definition directly instead.
     const ALL_PRONOUNS: Pronoun[] = ["je", "tu", "il", "nous", "vous", "ils"];
     const ALL_TENSES: Tense[] = [
         "présent",
@@ -22,6 +25,38 @@
         "passé simple",
         "futur simple",
     ];
+
+    let isCollapsed = $state(true);
+    let en_input = $derived(card.en.join(", "));
+    // svelte-ignore state_referenced_locally
+    let draft_card = $state($state.snapshot(card));
+    // Does the current state of `draft_card` match the state of `card` (which is directly from the deck).
+    let isChanged = $derived(
+        JSON.stringify(draft_card) !== JSON.stringify(card) ||
+            parse_en_input().toString() !== card.en.toString(),
+    );
+
+    function parse_en_input(): string[] {
+        return en_input
+            .split(",")
+            .map((s) => s.trim().toLocaleLowerCase())
+            .filter(Boolean);
+    }
+
+    /**
+     * Verifies that the user knows that changing the part of speech will discard all
+     * POS-specific data.
+     */
+    function handle_pos_change() {}
+
+    /**
+     * Save all edits to the deck.
+     */
+    function save_to_deck() {
+        // Create a list of the EN terms using the input.
+        draft_card.en = parse_en_input();
+        globalDeck.upsert(draft_card);
+    }
 </script>
 
 <div class="term-card dark">
@@ -32,7 +67,7 @@
                 name="{idx}-fr-input"
                 id="{idx}-fr-input"
                 type="text"
-                value={card.fr}
+                bind:value={draft_card.fr}
             />
         </div>
         <div>
@@ -41,7 +76,7 @@
                 name="{idx}-en-input"
                 id="{idx}-en-input"
                 type="text"
-                value={card.en.join(", ")}
+                bind:value={en_input}
             />
         </div>
         <div>
@@ -51,22 +86,27 @@
                 name="{idx}-pos-select"
                 id="{idx}-pos-select"
                 disabled={!isCollapsed}
+                bind:value={draft_card.pos}
             >
-                <option value="noun" selected={card.pos == "noun"}>Noun</option>
-                <option value="verb" selected={card.pos == "verb"}>Verb</option>
-                <option value="adjective" selected={card.pos == "adjective"}
-                    >Adjective</option
-                >
-                <option value="phrase" selected={card.pos == "phrase"}
-                    >Phrase</option
-                >
-                <option value="other" selected={card.pos == "other"}
-                    >Other</option
-                >
+                <option value="noun">Noun</option>
+                <option value="verb">Verb</option>
+                <option value="adjective">Adjective</option>
+                <option value="phrase">Phrase</option>
+                <option value="other">Other</option>
             </select>
         </div>
         <button
+            class="dark save-icon"
+            type="button"
+            onclick={save_to_deck}
+            disabled={!isChanged}
+            class:disabled={!isChanged}
+        >
+            <img src={saveIcon} alt="Save button." />
+        </button>
+        <button
             class="dark"
+            type="button"
             onclick={() => (isCollapsed = !isCollapsed)}
             disabled={card.pos == "other"}
         >
@@ -78,26 +118,30 @@
         </button>
     </div>
     <div class="card-details" hidden={isCollapsed}>
-        {#if card.pos == "noun"}
+        {#if draft_card.pos == "noun"}
             <label for="{idx}-noun-gender-input">Noun Gender</label>
-            <select name="{idx}-noun-gender-input" id="{idx}-noun-gender-input">
+            <select
+                name="{idx}-noun-gender-input"
+                id="{idx}-noun-gender-input"
+                bind:value={draft_card.gender}
+            >
                 <option value="m">Male</option>
                 <option value="f">Female</option>
             </select>
-        {:else if card.pos == "adjective"}
+        {:else if draft_card.pos == "adjective"}
             <label for="{idx}-adj-m-input">Male</label>
             <input
                 type="text"
                 name="{idx}-adj-m-input"
                 id="{idx}-adj-m-input"
-                value={card.forms.ms}
+                bind:value={draft_card.forms.ms}
             />
             <label for="{idx}-adj-mp-input">Male Plural</label>
             <input
                 type="text"
                 name="{idx}-adj-mp-input"
                 id="{idx}-adj-mp-input"
-                value={card.forms.mp}
+                bind:value={draft_card.forms.mp}
             />
             <br />
             <br />
@@ -106,16 +150,16 @@
                 type="text"
                 name="{idx}-adj-f-input"
                 id="{idx}-adj-f-input"
-                value={card.forms.fs}
+                bind:value={draft_card.forms.fs}
             />
             <label for="{idx}-adj-fp-input">Female Plural</label>
             <input
                 type="text"
                 name="{idx}-adj-fp-input"
                 id="{idx}-adj-fp-input"
-                value={card.forms.fp}
+                bind:value={draft_card.forms.fp}
             />
-        {:else if card.pos == "verb"}
+        {:else if draft_card.pos == "verb"}
             <table>
                 <caption>Conjugations</caption>
                 <thead>
@@ -135,9 +179,11 @@
                                 <td>
                                     <input
                                         type="text"
-                                        value={card.conjugations[tense]?.[
-                                            pronoun
-                                        ] ?? "TBA"}
+                                        bind:value={
+                                            draft_card.conjugations[tense][
+                                                pronoun
+                                            ]
+                                        }
                                     />
                                 </td>
                             {/each}
@@ -178,6 +224,14 @@
 
         font-family: Arial, Helvetica, sans-serif;
         font-size: 10pt;
+    }
+
+    .save-icon {
+        border: none;
+    }
+
+    .save-icon.disabled {
+        filter: brightness(0.5);
     }
 
     input {

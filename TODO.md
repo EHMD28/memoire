@@ -10,8 +10,9 @@
 
 ## Edit Page
 
-- [ ] Add functionality to download edited deck as JSON
-- [ ] Add functionality for saving cards locally
+- [x] Add deck download feature
+- [ ] Add import deck feature
+- [ ] Add persistant data using localStorage
 - [ ] Add functionality for saving/discarding changes for a card
 - [ ] Add new card functionality
 - [ ] Add delete card functionality

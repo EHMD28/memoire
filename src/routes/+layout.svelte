@@ -17,7 +17,7 @@
 <style>
     main {
         min-height: 100vh;
-        min-width: 100vw;
+        min-width: 80vw;
 
         background-color: var(--md-sys-color-surface);
         color: white;

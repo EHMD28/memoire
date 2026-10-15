@@ -1,4 +1,3 @@
-import { new_adjective_card, new_noun_card, new_verb_card, type FlashCard } from "$lib/model/types";
 import { expect, test } from "vitest";
 import { CHAT, SOEUR, PARLER, CHOISIR, VENDRE, PETIT, SURPRIS, BEAU, CALME } from "$lib/tests/mock-data";
 
@@ -8,26 +7,26 @@ test("Plural noun initialization", () => {
 });
 
 test("Automated verb conjugation", () => {
-    expect(PARLER.conjugations.present?.je).toBe("parle");
-    expect(PARLER.conjugations.present?.tu).toBe("parles");
-    expect(PARLER.conjugations.present?.il).toBe("parle");
-    expect(PARLER.conjugations.present?.nous).toBe("parlons");
-    expect(PARLER.conjugations.present?.vous).toBe("parlez");
-    expect(PARLER.conjugations.present?.ils).toBe("parlent");
+    expect(PARLER.conjugations["présent"].je).toBe("parle");
+    expect(PARLER.conjugations["présent"].tu).toBe("parles");
+    expect(PARLER.conjugations["présent"].il).toBe("parle");
+    expect(PARLER.conjugations["présent"].nous).toBe("parlons");
+    expect(PARLER.conjugations["présent"].vous).toBe("parlez");
+    expect(PARLER.conjugations["présent"].ils).toBe("parlent");
 
-    expect(CHOISIR.conjugations.present?.je).toBe("choisis");
-    expect(CHOISIR.conjugations.present?.tu).toBe("choisis");
-    expect(CHOISIR.conjugations.present?.il).toBe("choisit");
-    expect(CHOISIR.conjugations.present?.nous).toBe("choisissons");
-    expect(CHOISIR.conjugations.present?.vous).toBe("choisissez");
-    expect(CHOISIR.conjugations.present?.ils).toBe("choisissent");
+    expect(CHOISIR.conjugations["présent"].je).toBe("choisis");
+    expect(CHOISIR.conjugations["présent"].tu).toBe("choisis");
+    expect(CHOISIR.conjugations["présent"].il).toBe("choisit");
+    expect(CHOISIR.conjugations["présent"].nous).toBe("choisissons");
+    expect(CHOISIR.conjugations["présent"].vous).toBe("choisissez");
+    expect(CHOISIR.conjugations["présent"].ils).toBe("choisissent");
 
-    expect(VENDRE.conjugations.present?.je).toBe("vends");
-    expect(VENDRE.conjugations.present?.tu).toBe("vends");
-    expect(VENDRE.conjugations.present?.il).toBe("vend");
-    expect(VENDRE.conjugations.present?.nous).toBe("vendons");
-    expect(VENDRE.conjugations.present?.vous).toBe("vendez");
-    expect(VENDRE.conjugations.present?.ils).toBe("vendent");
+    expect(VENDRE.conjugations["présent"].je).toBe("vends");
+    expect(VENDRE.conjugations["présent"].tu).toBe("vends");
+    expect(VENDRE.conjugations["présent"].il).toBe("vend");
+    expect(VENDRE.conjugations["présent"].nous).toBe("vendons");
+    expect(VENDRE.conjugations["présent"].vous).toBe("vendez");
+    expect(VENDRE.conjugations["présent"].ils).toBe("vendent");
 });
 
 test("Automated adjective form generation", () => {

@@ -11,7 +11,7 @@
 ## Edit Page
 
 - [x] Add deck download feature
-- [ ] Add import deck feature
+- [x] Add import deck feature
 - [ ] Add persistant data using localStorage
 - [ ] Add functionality for saving/discarding changes for a card
 - [ ] Add new card functionality

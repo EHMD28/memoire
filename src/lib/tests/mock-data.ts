@@ -16,7 +16,7 @@ export const CALME = new_adjective_card(0, "calme", ["calm"]);
 export const BEAU = new_adjective_card(0, "beau", ["beautiful"], [], { ms: "beau", fs: "bel", mp: "beaux", fp: "belles" });
 
 /* All Cards */
-export const ALL_CARDS: FlashCard[] = [
+export const ALL_TEST_CARDS: FlashCard[] = [
     CHAT,
     SOEUR,
     PARLER,

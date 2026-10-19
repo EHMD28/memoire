@@ -1,5 +1,8 @@
 <script lang="ts">
     import {
+        generate_regular_conjugations,
+        is_regular_verb,
+        new_conjugations,
         type FlashCard,
         type Pronoun,
         type Tense,
@@ -8,7 +11,6 @@
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
     import saveIcon from "$lib/assets/app-icons/save-icon.svg";
     import { globalDeck } from "$lib/model/deck.svelte";
-    import { en, id } from "zod/locales";
 
     interface Props {
         flashcard: FlashCard;
@@ -48,6 +50,34 @@
      * POS-specific data.
      */
     function handle_pos_change() {}
+
+    /**
+     * Conjugates verb according to regular verb patterns.
+     */
+    function auto_conjugate() {
+        const PROMPT =
+            "Are you sure you want to use the automatic conjugation feature? This will overwrite all currently saved conjugations for this card.";
+        if (window.confirm(PROMPT) && draft_card.pos === "verb") {
+            if (is_regular_verb(card.fr)) {
+                draft_card.conjugations = generate_regular_conjugations(
+                    card.fr,
+                );
+            } else {
+                alert("The provided verb is irregular.");
+            }
+        }
+    }
+
+    /**
+     * Sets all conjugations to an empty string.
+     */
+    function clear_conjugations() {
+        const PROMPT =
+            "Are you sure you want to clear all currently saved conjugations?";
+        if (window.confirm(PROMPT) && draft_card.pos === "verb") {
+            draft_card.conjugations = new_conjugations();
+        }
+    }
 
     /**
      * Save all edits to the deck.
@@ -160,37 +190,47 @@
                 bind:value={draft_card.forms.fp}
             />
         {:else if draft_card.pos == "verb"}
-            <table>
-                <caption>Conjugations</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">pronoun</th>
-                        <th scope="col">présent</th>
-                        <th scope="col">imparfait</th>
-                        <th scope="col">passé simple</th>
-                        <th scope="col">futur simple</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {#each ALL_PRONOUNS as pronoun}
+            <div class="conjugations-container">
+                <table>
+                    <caption>Conjugations</caption>
+                    <thead>
                         <tr>
-                            <th scope="row">{pronoun}</th>
-                            {#each ALL_TENSES as tense}
-                                <td>
-                                    <input
-                                        type="text"
-                                        bind:value={
-                                            draft_card.conjugations[tense][
-                                                pronoun
-                                            ]
-                                        }
-                                    />
-                                </td>
-                            {/each}
+                            <th scope="col">pronoun</th>
+                            <th scope="col">présent</th>
+                            <th scope="col">imparfait</th>
+                            <th scope="col">passé simple</th>
+                            <th scope="col">futur simple</th>
                         </tr>
-                    {/each}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {#each ALL_PRONOUNS as pronoun}
+                            <tr>
+                                <th scope="row">{pronoun}</th>
+                                {#each ALL_TENSES as tense}
+                                    <td>
+                                        <input
+                                            type="text"
+                                            bind:value={
+                                                draft_card.conjugations[tense][
+                                                    pronoun
+                                                ]
+                                            }
+                                        />
+                                    </td>
+                                {/each}
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
+                <div class="conjugations-buttons-container">
+                    <button type="button" onclick={auto_conjugate}
+                        >Auto Conjugate</button
+                    >
+                    <button type="button" onclick={clear_conjugations}
+                        >Clear Conjugations</button
+                    >
+                </div>
+            </div>
         {/if}
     </div>
 </div>
@@ -226,6 +266,11 @@
         font-size: 10pt;
     }
 
+    button {
+        font-size: 14pt;
+        padding: 10px;
+    }
+
     .save-icon {
         border: none;
     }
@@ -241,5 +286,16 @@
 
     table {
         border-spacing: 2em 0.5em;
+    }
+
+    .conjugations-container {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .conjugations-buttons-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
     }
 </style>

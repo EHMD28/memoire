@@ -72,6 +72,8 @@ type AdjectiveCard = z.infer<typeof AdjectiveCardSchema>;
 export type FlashCard = z.infer<typeof FlashCardSchema>;
 export type DeckSchemaType = z.infer<typeof DeckSchema>;
 
+// TODO: Move initialization logic to `init.ts`.
+
 /**
  * Removes extra whitespace and converts everything to lowercase to make processing easier.
  */
@@ -103,7 +105,7 @@ export function new_noun_card(
     }
 }
 
-function new_conjugations(): Conjugations {
+export function new_conjugations(): Conjugations {
     return {
         présent: {
             je: "",
@@ -150,11 +152,10 @@ export function new_verb_card(
     fr: string,
     en: string[],
     tags: string[] = [],
-    conjugations: Conjugations = new_conjugations(),
+    conjugations: Conjugations,
     aux_verb: AuxiliaryVerb = "avoir"
 ): VerbCard {
     fr = normalize_input(fr);
-    conjugations = is_regular_verb(fr) ? generate_regular_conjugations(fr) : conjugations;
     return {
         pos: "verb",
         aux_verb,
@@ -171,7 +172,7 @@ export function new_verb_card(
  * Automatically generates the conjugations for a regular -er, -ir, or -re verb.
  * Assumes that the caller already checked if the verb is regular.
  */
-function generate_regular_conjugations(verb: string): Conjugations {
+export function generate_regular_conjugations(verb: string): Conjugations {
     const endingLen = 2;
     const ending = verb.slice(-endingLen);
     const root = verb.slice(0, -endingLen);
@@ -183,7 +184,11 @@ function generate_regular_conjugations(verb: string): Conjugations {
     }
 }
 
-function is_regular_verb(verb: string): boolean {
+/**
+ * Checks if the verb ends with -er, -ir, or -re. Note that this does not catch regular verbs with slightly
+ * irregular conjugations (e.g., manger).
+ */
+export function is_regular_verb(verb: string): boolean {
     return (verb.endsWith("er") || verb.endsWith("ir") || verb.endsWith("re"));
 }
 

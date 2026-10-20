@@ -293,30 +293,37 @@ export function new_adjective_forms(): AdjectiveForms {
         fp: ""
     };
 }
-function generate_regular_adjective_forms(root: string): AdjectiveForms {
-    const lastChar = root.at(-1);
+
+/**
+ * Generates the male/female singular/plural forms for a regular adjective. This method 
+ * assumes that `ms` is  a regular adjective. 
+ * 
+ * @param ms Male singular form of the adjective.
+ */
+export function generate_regular_adjective_forms(ms: string): AdjectiveForms {
+    const lastChar = ms.at(-1);
     const forms: AdjectiveForms = {
-        ms: root,
+        ms,
         fs: "",
         mp: "",
         fp: ""
     };
     // If the root ends in -s or -x, then the male singular and male plural are the same.
     if (lastChar === "s" || lastChar === "x") {
-        forms.mp = root;
-        forms.fs = root + "e";
-        forms.fp = root + "es";
+        forms.mp = ms;
+        forms.fs = ms + "e";
+        forms.fp = ms + "es";
     }
 
     // If the root ends in -a, -e, or -o, then the masculine and feminine forms are the same.
     else if (lastChar === "a" || lastChar === "e" || lastChar === "o") {
-        forms.mp = root + "s";
-        forms.fs = root;
-        forms.fp = root + "s";
+        forms.mp = ms + "s";
+        forms.fs = ms;
+        forms.fp = ms + "s";
     } else {
-        forms.mp = root + "s";
-        forms.fs = root + "e";
-        forms.fp = root + "es";
+        forms.mp = ms + "s";
+        forms.fs = ms + "e";
+        forms.fp = ms + "es";
     }
     return forms;
 }

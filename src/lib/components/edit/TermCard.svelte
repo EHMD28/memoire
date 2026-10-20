@@ -5,6 +5,7 @@
         type Tense,
     } from "$lib/model/schema";
     import {
+        generate_regular_adjective_forms,
         generate_regular_conjugations,
         is_regular_verb,
         new_adjective_forms,
@@ -90,6 +91,17 @@
     }
 
     /**
+     * Automtaically fills in adjective forms according to standard rules.
+     */
+    function auto_fill_adj_forms() {
+        const PROMPT =
+            "Are you sure you want to use the automatic adjective form fill feature? This will overwrite all currently saved adjective forms for this card.";
+        if (window.confirm(PROMPT) && draft_card.pos === "adjective") {
+            draft_card.forms = generate_regular_adjective_forms(card.fr);
+        }
+    }
+
+    /**
      * Conjugates verb according to regular verb patterns.
      */
     function auto_conjugate() {
@@ -107,13 +119,18 @@
     }
 
     /**
-     * Sets all conjugations to an empty string.
+     * Sets all conjugations or adjective to an empty string.
      */
-    function clear_conjugations() {
-        const PROMPT =
-            "Are you sure you want to clear all currently saved conjugations?";
-        if (window.confirm(PROMPT) && draft_card.pos === "verb") {
-            draft_card.conjugations = new_conjugations();
+    function clear_forms() {
+        const forms_type =
+            draft_card.pos === "verb" ? "conjugations" : "adjective forms";
+        const PROMPT = `Are you sure you want to clear all currently saved ${forms_type}?`;
+        if (window.confirm(PROMPT)) {
+            if (draft_card.pos == "verb") {
+                draft_card.conjugations = new_conjugations();
+            } else if (draft_card.pos == "adjective") {
+                draft_card.forms = new_adjective_forms();
+            }
         }
     }
 
@@ -198,38 +215,58 @@
                 <option value="f">Female</option>
             </select>
         {:else if draft_card.pos == "adjective"}
-            <label for="{idx}-adj-m-input">Male</label>
-            <input
-                type="text"
-                name="{idx}-adj-m-input"
-                id="{idx}-adj-m-input"
-                bind:value={draft_card.forms.ms}
-            />
-            <label for="{idx}-adj-mp-input">Male Plural</label>
-            <input
-                type="text"
-                name="{idx}-adj-mp-input"
-                id="{idx}-adj-mp-input"
-                bind:value={draft_card.forms.mp}
-            />
-            <br />
-            <br />
-            <label for="{idx}-adj-f-input">Female</label>
-            <input
-                type="text"
-                name="{idx}-adj-f-input"
-                id="{idx}-adj-f-input"
-                bind:value={draft_card.forms.fs}
-            />
-            <label for="{idx}-adj-fp-input">Female Plural</label>
-            <input
-                type="text"
-                name="{idx}-adj-fp-input"
-                id="{idx}-adj-fp-input"
-                bind:value={draft_card.forms.fp}
-            />
+            <div class="table-and-controls-container">
+                <table>
+                    <caption>Adjective Forms</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Gender</th>
+                            <th scope="col">Singular</th>
+                            <th scope="col">Plural</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Male</th>
+                            <td>
+                                <input
+                                    type="text"
+                                    bind:value={draft_card.forms.ms}
+                                />
+                            </td>
+                            <td>
+                                <input
+                                    type="text"
+                                    bind:value={draft_card.forms.mp}
+                                />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Female</th>
+                            <td>
+                                <input
+                                    type="text"
+                                    bind:value={draft_card.forms.fs}
+                                />
+                            </td>
+                            <td>
+                                <input
+                                    type="text"
+                                    bind:value={draft_card.forms.fp}
+                                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="vertical-buttons-container">
+                    <button type="button" onclick={auto_fill_adj_forms}
+                        >Auto Fill</button
+                    >
+                    <button type="button" onclick={clear_forms}>Clear</button>
+                </div>
+            </div>
         {:else if draft_card.pos == "verb"}
-            <div class="conjugations-container">
+            <div class="table-and-controls-container">
                 <table>
                     <caption>Conjugations</caption>
                     <thead>
@@ -261,11 +298,11 @@
                         {/each}
                     </tbody>
                 </table>
-                <div class="conjugations-buttons-container">
+                <div class="vertical-buttons-container">
                     <button type="button" onclick={auto_conjugate}
                         >Auto Conjugate</button
                     >
-                    <button type="button" onclick={clear_conjugations}
+                    <button type="button" onclick={clear_forms}
                         >Clear Conjugations</button
                     >
                 </div>
@@ -310,6 +347,11 @@
         padding: 10px;
     }
 
+    button:hover {
+        background-color: var(--md-sys-color-surface-container);
+        cursor: pointer;
+    }
+
     .save-icon {
         border: none;
     }
@@ -327,12 +369,12 @@
         border-spacing: 2em 0.5em;
     }
 
-    .conjugations-container {
+    .table-and-controls-container {
         display: flex;
         flex-direction: row;
     }
 
-    .conjugations-buttons-container {
+    .vertical-buttons-container {
         display: flex;
         flex-direction: column;
         justify-content: space-around;

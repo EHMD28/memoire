@@ -54,7 +54,17 @@ class Deck {
      */
     remove(id: number) {
         this.cards = this.cards.filter(c => c.id !== id);
+        this.reassign_ids();
         this.persist_data();
+    }
+
+    /**
+     * Gives each card in the deck an ID based on its index.
+     */
+    reassign_ids() {
+        for (let i = 0; i < this.cards.length; i++) {
+            this.cards[i].id = i;
+        }
     }
 
     /**

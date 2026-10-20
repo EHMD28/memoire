@@ -1,12 +1,16 @@
 <script lang="ts">
     import {
-        generate_regular_conjugations,
-        is_regular_verb,
-        new_conjugations,
         type FlashCard,
         type Pronoun,
         type Tense,
     } from "$lib/model/schema";
+    import {
+        generate_regular_conjugations,
+        is_regular_verb,
+        new_adjective_forms,
+        new_card,
+        new_conjugations,
+    } from "$lib/model/init";
     import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
     import saveIcon from "$lib/assets/app-icons/save-icon.svg";
@@ -30,6 +34,7 @@
 
     let isCollapsed = $state(true);
     let en_input = $derived(card.en.join(", "));
+    let selected_pos = $derived(card.pos);
     // svelte-ignore state_referenced_locally
     let draft_card = $state($state.snapshot(card));
     // Does the current state of `draft_card` match the state of `card` (which is directly from the deck).
@@ -49,7 +54,40 @@
      * Verifies that the user knows that changing the part of speech will discard all
      * POS-specific data.
      */
-    function handle_pos_change() {}
+    function handle_pos_change() {
+        // Whether or not the verb conjugations or the adjective forms are the same as the defaults.
+        // Noun gender is ignored because it's trivial to change.
+        let has_default_metadata = true;
+        switch (draft_card.pos) {
+            case "verb":
+                has_default_metadata =
+                    JSON.stringify(draft_card.conjugations) ==
+                    JSON.stringify(new_conjugations());
+                break;
+            case "adjective":
+                has_default_metadata =
+                    JSON.stringify(draft_card.forms) ==
+                    JSON.stringify(new_adjective_forms());
+                break;
+        }
+        const metadata_type =
+            draft_card.pos == "verb" ? "conjugation" : "forms";
+        const PROMPT = `Are you sure you want to change this card's part of speech? This will override all currently saved ${metadata_type} data.`;
+        // Prompt the user before deleting card specific data.
+        if (!has_default_metadata) {
+            if (!window.confirm(PROMPT)) {
+                selected_pos = draft_card.pos;
+                return; // exit early
+            }
+        }
+        draft_card = new_card(
+            selected_pos,
+            draft_card.id,
+            draft_card.fr,
+            draft_card.en,
+            draft_card.tags,
+        );
+    }
 
     /**
      * Conjugates verb according to regular verb patterns.
@@ -116,7 +154,8 @@
                 name="{idx}-pos-select"
                 id="{idx}-pos-select"
                 disabled={!isCollapsed}
-                bind:value={draft_card.pos}
+                bind:value={selected_pos}
+                onchange={handle_pos_change}
             >
                 <option value="noun">Noun</option>
                 <option value="verb">Verb</option>

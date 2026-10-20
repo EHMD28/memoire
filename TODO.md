@@ -12,8 +12,8 @@
 
 - [x] Add deck download feature
 - [x] Add import deck feature
-- [ ] Add persistant data using localStorage
-- [ ] Add functionality for saving/discarding changes for a card
+- [x] Add persistant data using localStorage
+- [x] Add functionality for saving/discarding changes for a card
 - [ ] Add new card functionality
 - [ ] Add delete card functionality
 - [ ] Test deck updates

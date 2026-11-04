@@ -1,0 +1,16 @@
+[
+    {
+        "pos": "noun",
+        "gender": "m",
+        "id": 0,
+        "fr": "chat",
+        "plural": "chats",
+        "en": [
+            "cat"
+        ],
+        "tags": [
+            "common",
+            "animal"
+        ]
+    }
+]

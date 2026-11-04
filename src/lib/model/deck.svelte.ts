@@ -46,13 +46,14 @@ class Deck {
         } else {
             this.cards[idx] = card;
         }
+        this.reassign_ids();
         this.persist_data();
     }
 
     /**
      * Removes the card with the matching ID, if it is present.
      */
-    remove(id: number) {
+    removeById(id: number) {
         this.cards = this.cards.filter(c => c.id !== id);
         this.reassign_ids();
         this.persist_data();
@@ -118,6 +119,15 @@ class Deck {
             }
         }
         this.persist_data();
+    }
+
+    // TODO: Remove for release
+    get_debug_str(): string {
+        const s: string[] = [];
+        for (let i = 0; i < this.cards.length; i++) {
+            s.push(`${i}-${this.cards[i].fr}`)
+        }
+        return s.join(", ");
     }
 }
 

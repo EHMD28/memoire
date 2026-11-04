@@ -15,6 +15,7 @@
     import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
     import saveIcon from "$lib/assets/app-icons/save-icon.svg";
+    import deleteIcon from "$lib/assets/app-icons/trash.svg";
     import { globalDeck } from "$lib/model/deck.svelte";
 
     interface Props {
@@ -142,6 +143,17 @@
         draft_card.en = parse_en_input();
         globalDeck.upsert(draft_card);
     }
+
+    function delete_card_from_deck() {
+        const PROMPT =
+            "Are you sure you want to delete this card? This action cannot be reversed." +
+            "With ID: " +
+            card.id;
+        if (window.confirm(PROMPT)) {
+            globalDeck.removeById(card.id);
+            // window.alert(globalDeck.get_debug_str());
+        }
+    }
 </script>
 
 <div class="term-card dark">
@@ -181,15 +193,24 @@
                 <option value="other">Other</option>
             </select>
         </div>
-        <button
-            class="dark save-icon"
-            type="button"
-            onclick={save_to_deck}
-            disabled={!isChanged}
-            class:disabled={!isChanged}
-        >
-            <img src={saveIcon} alt="Save button." />
-        </button>
+        <div>
+            <button
+                class="dark icon"
+                type="button"
+                onclick={save_to_deck}
+                disabled={!isChanged}
+                class:disabled={!isChanged}
+            >
+                <img src={saveIcon} alt="Save button." />
+            </button>
+            <button
+                class="dark icon"
+                type="button"
+                onclick={delete_card_from_deck}
+            >
+                <img src={deleteIcon} alt="Delete card button." />
+            </button>
+        </div>
         <button
             class="dark"
             type="button"
@@ -352,11 +373,11 @@
         cursor: pointer;
     }
 
-    .save-icon {
+    .icon {
         border: none;
     }
 
-    .save-icon.disabled {
+    .icon.disabled {
         filter: brightness(0.5);
     }
 

@@ -1,6 +1,7 @@
 <script lang="ts">
     import TermCard from "$lib/components/edit/TermCard.svelte";
     import { globalDeck } from "$lib/model/deck.svelte";
+    import { new_card, new_noun_card } from "$lib/model/init";
 
     let importFileInput: HTMLInputElement;
     let importFile: File | undefined = $state();
@@ -15,6 +16,10 @@
             await globalDeck.import_deck(importFile);
             alert("Succesfully imported deck!");
         }
+    }
+
+    function add_card_to_deck() {
+        globalDeck.upsert(new_noun_card(-1, "", [], [], "m", ""));
     }
 </script>
 
@@ -37,6 +42,7 @@
     {#each globalDeck.getAllCards() as flashcard, idx}
         <TermCard {flashcard} {idx} />
     {/each}
+    <button id="add-card-btn" onclick={add_card_to_deck}>Add Card</button>
 </div>
 
 <style>
@@ -78,5 +84,9 @@
         display: flex;
         flex-direction: column;
         gap: 20px;
+    }
+
+    #add-card-btn {
+        width: 80%;
     }
 </style>

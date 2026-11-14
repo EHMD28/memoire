@@ -156,7 +156,7 @@
         const PROMPT =
             "Are you sure you want to delete this card? This action cannot be undone.";
         if (confirm(PROMPT)) {
-            globalDeck.removeById(draft_card.id);
+            globalDeck.remove_by_id(draft_card.id);
         }
     }
 </script>

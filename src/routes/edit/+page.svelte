@@ -3,27 +3,33 @@
     import { globalDeck } from "$lib/model/deck.svelte";
     import { new_card, new_noun_card } from "$lib/model/init";
 
-    let importFileInput: HTMLInputElement;
-    let importFile: File | undefined = $state();
+    let fileImportInput: HTMLInputElement;
+    let importFiles: FileList | undefined = $state();
 
     function download_deck() {
         globalDeck.export_deck();
     }
 
-    async function import_deck() {
-        importFileInput.click();
-        if (typeof importFile !== "undefined") {
-            await globalDeck.import_deck(importFile);
-            alert("Succesfully imported deck!");
-        }
+    async function handle_file_change(ev: Event) {
+        const input = ev.currentTarget as HTMLInputElement;
+        const file = input.files?.[0];
+        if (file === undefined) return; // User cancelled file selection.
+        await globalDeck.import_deck(file);
+        console.log("Imported deck.");
+        input.value = ""; // resets the value of the file select element
     }
 
     function add_card_to_deck() {
         globalDeck.upsert(new_noun_card(-1, "", [], [], "m", ""));
     }
+
+    function DEBUG() {
+        console.log(JSON.stringify(globalDeck.get_all_cards()));
+    }
 </script>
 
 <h2>Edit Cards</h2>
+<button type="button" onclick={DEBUG}>DEBUG</button>
 <div id="buttons-container">
     <button class="dark" type="button" onclick={download_deck}
         >Download Deck</button
@@ -31,15 +37,17 @@
     <input
         class="hidden"
         type="file"
-        bind:this={importFileInput}
-        bind:value={importFile}
+        bind:this={fileImportInput}
+        bind:files={importFiles}
         accept=".json,application/json"
+        onchange={handle_file_change}
     />
-    <button type="button" class="dark" onclick={import_deck}>Import Deck</button
+    <button type="button" class="dark" onclick={() => fileImportInput.click()}
+        >Import Deck</button
     >
 </div>
 <div id="term-cards-container">
-    {#each globalDeck.getAllCards() as flashcard, idx}
+    {#each globalDeck.get_all_cards() as flashcard, idx}
         <TermCard {flashcard} {idx} />
     {/each}
     <button id="add-card-btn" onclick={add_card_to_deck}>Add Card</button>

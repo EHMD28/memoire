@@ -21,18 +21,18 @@ class Deck {
     /**
      * Returns the card with the matching ID. If none are found, this function return undefined.
     */
-    getCard(id: number): FlashCard | undefined {
+    get_card(id: number): FlashCard | undefined {
         return this.cards.find(c => c.id == id);
     }
 
-    getAllCards(): CardsList {
+    get_all_cards(): CardsList {
         return $state.snapshot(this.cards);
     }
 
     /**
      * Overwrites all currently stored card data with `cards_list`.
      */
-    setCards(cards_list: CardsList) {
+    set_cards(cards_list: CardsList) {
         this.cards = cards_list;
     }
 
@@ -53,7 +53,7 @@ class Deck {
     /**
      * Removes the card with the matching ID, if it is present.
      */
-    removeById(id: number) {
+    remove_by_id(id: number) {
         this.cards = this.cards.filter(c => c.id !== id);
         this.reassign_ids();
         this.persist_data();
@@ -104,30 +104,26 @@ class Deck {
 
     /**
      * Import a serialized deck from a JSON file.
+     * 
+     * @returns True if there was no error, false if there was an error.
      */
-    async import_deck(file: File) {
+    async import_deck(file: File): Promise<boolean> {
         try {
-            const json = JSON.parse(await file.text());
+            const content = await file.text();
+            const json = JSON.parse(content);
             const imported_deck = DeckSchema.parse(json);
-            this.cards = imported_deck;
-
+            this.set_cards(imported_deck);
+            return true;
         } catch (err) {
             if (err instanceof SyntaxError) {
                 console.debug("Tried to import invalid JSON file");
             } else if (err instanceof z.ZodError) {
                 console.debug(err.issues);
+            } else {
+                console.debug(`An unknown error occured: "${err}"`);
             }
+            return false;
         }
-        this.persist_data();
-    }
-
-    // TODO: Remove for release
-    get_debug_str(): string {
-        const s: string[] = [];
-        for (let i = 0; i < this.cards.length; i++) {
-            s.push(`${i}-${this.cards[i].fr}`)
-        }
-        return s.join(", ");
     }
 }
 

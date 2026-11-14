@@ -12,5 +12,218 @@
             "common",
             "animal"
         ]
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "id": 0,
+        "fr": "sœur",
+        "plural": "sœurs",
+        "en": [
+            "sister"
+        ],
+        "tags": [
+            "common",
+            "family"
+        ]
+    },
+    {
+        "pos": "verb",
+        "aux_verb": "avoir",
+        "conjugations": {
+            "présent": {
+                "je": "parle",
+                "tu": "parles",
+                "il": "parle",
+                "nous": "parlons",
+                "vous": "parlez",
+                "ils": "parlent"
+            },
+            "imparfait": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "passé simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "futur simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            }
+        },
+        "reflexive": false,
+        "id": 0,
+        "fr": "parler",
+        "en": [
+            "speak"
+        ],
+        "tags": [
+            "common"
+        ]
+    },
+    {
+        "pos": "verb",
+        "aux_verb": "avoir",
+        "conjugations": {
+            "présent": {
+                "je": "choisis",
+                "tu": "choisis",
+                "il": "choisit",
+                "nous": "choisissons",
+                "vous": "choisissez",
+                "ils": "choisissent"
+            },
+            "imparfait": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "passé simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "futur simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            }
+        },
+        "reflexive": false,
+        "id": 0,
+        "fr": "choisir",
+        "en": [
+            "choose"
+        ],
+        "tags": [
+            "common"
+        ]
+    },
+    {
+        "pos": "verb",
+        "aux_verb": "avoir",
+        "conjugations": {
+            "présent": {
+                "je": "vends",
+                "tu": "vends",
+                "il": "vend",
+                "nous": "vendons",
+                "vous": "vendez",
+                "ils": "vendent"
+            },
+            "imparfait": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "passé simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "futur simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            }
+        },
+        "reflexive": false,
+        "id": 0,
+        "fr": "vendre",
+        "en": [
+            "sell"
+        ],
+        "tags": []
+    },
+    {
+        "pos": "adjective",
+        "forms": {
+            "ms": "petit",
+            "fs": "petite",
+            "mp": "petits",
+            "fp": "petites"
+        },
+        "id": 0,
+        "fr": "petit",
+        "en": [
+            "small"
+        ],
+        "tags": []
+    },
+    {
+        "pos": "adjective",
+        "forms": {
+            "ms": "surpris",
+            "fs": "surprise",
+            "mp": "surpris",
+            "fp": "surprises"
+        },
+        "id": 0,
+        "fr": "surpris",
+        "en": [
+            "surprised"
+        ],
+        "tags": []
+    },
+    {
+        "pos": "adjective",
+        "forms": {
+            "ms": "calme",
+            "fs": "calme",
+            "mp": "calmes",
+            "fp": "calmes"
+        },
+        "id": 0,
+        "fr": "calme",
+        "en": [
+            "calm"
+        ],
+        "tags": []
+    },
+    {
+        "pos": "adjective",
+        "forms": {
+            "ms": "beau",
+            "fs": "bel",
+            "mp": "beaux",
+            "fp": "belles"
+        },
+        "id": 0,
+        "fr": "beau",
+        "en": [
+            "beautiful"
+        ],
+        "tags": []
     }
 ]

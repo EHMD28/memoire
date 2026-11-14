@@ -1,8 +1,10 @@
 import * as z from "zod";
 
 const NounGenderSchema = z.enum(["m", "f"]);
-const PronounSchema = z.enum(["je", "tu", "il", "nous", "vous", "ils"]);
-const TenseSchema = z.enum(["présent", "imparfait", "passé simple", "futur simple"]);
+export const AllPronouns = ["je", "tu", "il", "nous", "vous", "ils"];
+const PronounSchema = z.enum(AllPronouns);
+export const AllTenses = ["présent", "imparfait", "passé simple", "futur simple"];
+const TenseSchema = z.enum(AllTenses);
 const AuxiliaryVerbSchema = z.enum(["avoir", "être"]);
 
 const ConjugationsSchema = z.record(

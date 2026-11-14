@@ -1,13 +1,6 @@
 <script lang="ts">
+    import { type FlashCard } from "$lib/model/schema";
     import {
-        type FlashCard,
-        type Pronoun,
-        type Tense,
-    } from "$lib/model/schema";
-    import {
-        generate_regular_adjective_forms,
-        generate_regular_conjugations,
-        is_regular_verb,
         new_adjective_forms,
         new_card,
         new_conjugations,
@@ -18,6 +11,10 @@
     import deleteIcon from "$lib/assets/app-icons/delete.svg";
     import undoIcon from "$lib/assets/app-icons/undo.svg";
     import { globalDeck } from "$lib/model/deck.svelte";
+    import VerbDetails from "./VerbDetails.svelte";
+    import NounDetails from "./NounDetails.svelte";
+    import AdjectiveDetails from "./AdjectiveDetails.svelte";
+    import "./styles.css";
 
     interface Props {
         flashcard: FlashCard;
@@ -25,15 +22,6 @@
     }
 
     const { flashcard: ref_card, idx }: Props = $props();
-
-    // TODO: Remove and use schema definition directly instead.
-    const ALL_PRONOUNS: Pronoun[] = ["je", "tu", "il", "nous", "vous", "ils"];
-    const ALL_TENSES: Tense[] = [
-        "présent",
-        "imparfait",
-        "passé simple",
-        "futur simple",
-    ];
 
     let isCollapsed = $state(true);
     let en_input = $derived(ref_card.en.join(", "));
@@ -90,50 +78,6 @@
             draft_card.en,
             draft_card.tags,
         );
-    }
-
-    /**
-     * Automtaically fills in adjective forms according to standard rules.
-     */
-    function auto_fill_adj_forms() {
-        const PROMPT =
-            "Are you sure you want to use the automatic adjective form fill feature? This will overwrite all currently saved adjective forms for this card.";
-        if (window.confirm(PROMPT) && draft_card.pos === "adjective") {
-            draft_card.forms = generate_regular_adjective_forms(draft_card.fr);
-        }
-    }
-
-    /**
-     * Conjugates verb according to regular verb patterns.
-     */
-    function auto_conjugate() {
-        const PROMPT =
-            "Are you sure you want to use the automatic conjugation feature? This will overwrite all currently saved conjugations for this card.";
-        if (window.confirm(PROMPT) && draft_card.pos === "verb") {
-            if (is_regular_verb(draft_card.fr)) {
-                draft_card.conjugations = generate_regular_conjugations(
-                    draft_card.fr,
-                );
-            } else {
-                alert("The provided verb is irregular.");
-            }
-        }
-    }
-
-    /**
-     * Sets all conjugations or adjective to an empty string.
-     */
-    function clear_forms() {
-        const forms_type =
-            draft_card.pos === "verb" ? "conjugations" : "adjective forms";
-        const PROMPT = `Are you sure you want to clear all currently saved ${forms_type}?`;
-        if (window.confirm(PROMPT)) {
-            if (draft_card.pos == "verb") {
-                draft_card.conjugations = new_conjugations();
-            } else if (draft_card.pos == "adjective") {
-                draft_card.forms = new_adjective_forms();
-            }
-        }
     }
 
     /**
@@ -238,187 +182,11 @@
     </div>
     <div class="card-details" hidden={isCollapsed}>
         {#if draft_card.pos == "noun"}
-            <label for="{idx}-noun-gender-input">Noun Gender</label>
-            <select
-                name="{idx}-noun-gender-input"
-                id="{idx}-noun-gender-input"
-                bind:value={draft_card.gender}
-            >
-                <option value="m">Male</option>
-                <option value="f">Female</option>
-            </select>
+            <NounDetails {idx} bind:draft_card />
         {:else if draft_card.pos == "adjective"}
-            <div class="table-and-controls-container">
-                <table>
-                    <caption>Adjective Forms</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Gender</th>
-                            <th scope="col">Singular</th>
-                            <th scope="col">Plural</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Male</th>
-                            <td>
-                                <input
-                                    type="text"
-                                    bind:value={draft_card.forms.ms}
-                                />
-                            </td>
-                            <td>
-                                <input
-                                    type="text"
-                                    bind:value={draft_card.forms.mp}
-                                />
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Female</th>
-                            <td>
-                                <input
-                                    type="text"
-                                    bind:value={draft_card.forms.fs}
-                                />
-                            </td>
-                            <td>
-                                <input
-                                    type="text"
-                                    bind:value={draft_card.forms.fp}
-                                />
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="vertical-buttons-container">
-                    <button type="button" onclick={auto_fill_adj_forms}
-                        >Auto Fill</button
-                    >
-                    <button type="button" onclick={clear_forms}>Clear</button>
-                </div>
-            </div>
+            <AdjectiveDetails bind:draft_card />
         {:else if draft_card.pos == "verb"}
-            <div class="table-and-controls-container">
-                <table>
-                    <caption>Conjugations</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">pronoun</th>
-                            <th scope="col">présent</th>
-                            <th scope="col">imparfait</th>
-                            <th scope="col">passé simple</th>
-                            <th scope="col">futur simple</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {#each ALL_PRONOUNS as pronoun}
-                            <tr>
-                                <th scope="row">{pronoun}</th>
-                                {#each ALL_TENSES as tense}
-                                    <td>
-                                        <input
-                                            type="text"
-                                            bind:value={
-                                                draft_card.conjugations[tense][
-                                                    pronoun
-                                                ]
-                                            }
-                                        />
-                                    </td>
-                                {/each}
-                            </tr>
-                        {/each}
-                    </tbody>
-                </table>
-                <div class="vertical-buttons-container">
-                    <button type="button" onclick={auto_conjugate}
-                        >Auto Conjugate</button
-                    >
-                    <button type="button" onclick={clear_forms}
-                        >Clear Conjugations</button
-                    >
-                </div>
-            </div>
+            <VerbDetails bind:draft_card />
         {/if}
     </div>
 </div>
-
-<style>
-    .term-card {
-        width: 75%;
-        padding: 20px 50px;
-
-        border: 1px solid var(--md-sys-color-on-surface);
-    }
-
-    .card-info {
-        display: flex;
-        flex-direction: row;
-
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .card-details {
-        padding: 20px 0;
-    }
-
-    select,
-    option,
-    button,
-    input {
-        background: none;
-        border: 1px solid var(--md-sys-color-on-surface);
-
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 10pt;
-    }
-
-    option {
-        background: black;
-    }
-
-    button {
-        font-size: 14pt;
-        padding: 10px;
-    }
-
-    button:hover {
-        background-color: var(--md-sys-color-surface-container);
-        cursor: pointer;
-    }
-
-    .action-icons-container {
-        display: flex;
-        flex-direction: row;
-    }
-
-    .action-icon {
-        border: none;
-    }
-
-    .action-icon.disabled {
-        filter: brightness(0.5);
-    }
-
-    input {
-        line-height: 200%;
-        padding: 0 5px;
-    }
-
-    table {
-        border-spacing: 2em 0.5em;
-    }
-
-    .table-and-controls-container {
-        display: flex;
-        flex-direction: row;
-    }
-
-    .vertical-buttons-container {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-    }
-</style>

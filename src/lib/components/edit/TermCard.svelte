@@ -14,8 +14,9 @@
     } from "$lib/model/init";
     import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
     import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
-    import saveIcon from "$lib/assets/app-icons/save-icon.svg";
-    import deleteIcon from "$lib/assets/app-icons/trash.svg";
+    import saveIcon from "$lib/assets/app-icons/save.svg";
+    import deleteIcon from "$lib/assets/app-icons/delete.svg";
+    import undoIcon from "$lib/assets/app-icons/undo.svg";
     import { globalDeck } from "$lib/model/deck.svelte";
 
     interface Props {
@@ -144,14 +145,18 @@
         globalDeck.upsert(draft_card);
     }
 
-    function delete_card_from_deck() {
+    function discard_changes() {
+        const PROMPT = "Would you like to discard all unsaved changes?";
+        if (confirm(PROMPT)) {
+            draft_card = card;
+        }
+    }
+
+    function delete_card() {
         const PROMPT =
-            "Are you sure you want to delete this card? This action cannot be reversed." +
-            "With ID: " +
-            card.id;
-        if (window.confirm(PROMPT)) {
-            globalDeck.removeById(card.id);
-            // window.alert(globalDeck.get_debug_str());
+            "Are you sure you want to delete this card? This action cannot be undone.";
+        if (confirm(PROMPT)) {
+            globalDeck.removeById(draft_card.id);
         }
     }
 </script>
@@ -193,9 +198,9 @@
                 <option value="other">Other</option>
             </select>
         </div>
-        <div>
+        <div class="action-icons-container">
             <button
-                class="dark icon"
+                class="dark action-icon"
                 type="button"
                 onclick={save_to_deck}
                 disabled={!isChanged}
@@ -204,9 +209,16 @@
                 <img src={saveIcon} alt="Save button." />
             </button>
             <button
-                class="dark icon"
+                class="dark action-icon"
                 type="button"
-                onclick={delete_card_from_deck}
+                onclick={discard_changes}
+            >
+                <img src={undoIcon} alt="Discard changes button." />
+            </button>
+            <button
+                type="button"
+                class="dark action-icon"
+                onclick={delete_card}
             >
                 <img src={deleteIcon} alt="Delete card button." />
             </button>
@@ -373,11 +385,16 @@
         cursor: pointer;
     }
 
-    .icon {
+    .action-icons-container {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .action-icon {
         border: none;
     }
 
-    .icon.disabled {
+    .action-icon.disabled {
         filter: brightness(0.5);
     }
 

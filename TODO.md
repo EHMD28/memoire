@@ -1,6 +1,6 @@
 ## General
 
-- [ ] Change name of repository from Minerva to Mémoire
+- [x] Change name of repository from Minerva to Mémoire
 
 ## User Interface
 
@@ -14,9 +14,10 @@
 - [x] Add import deck feature
 - [x] Add persistant data using localStorage
 - [x] Add functionality for saving/discarding changes for a card
-- [ ] Add new card functionality
-- [ ] Add delete card functionality
-- [ ] Test deck updates
+- [x] Add new card functionality
+- [x] Add delete card functionality
+- [ ] Write deck update tests
+- [ ] Add tags to UI
 
 ## Study Page
 

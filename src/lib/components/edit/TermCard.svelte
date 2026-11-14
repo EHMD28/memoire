@@ -24,7 +24,7 @@
         idx: number;
     }
 
-    const { flashcard: card, idx }: Props = $props();
+    const { flashcard: ref_card, idx }: Props = $props();
 
     // TODO: Remove and use schema definition directly instead.
     const ALL_PRONOUNS: Pronoun[] = ["je", "tu", "il", "nous", "vous", "ils"];
@@ -36,14 +36,14 @@
     ];
 
     let isCollapsed = $state(true);
-    let en_input = $derived(card.en.join(", "));
-    let selected_pos = $derived(card.pos);
+    let en_input = $derived(ref_card.en.join(", "));
+    let selected_pos = $derived(ref_card.pos);
     // svelte-ignore state_referenced_locally
-    let draft_card = $state($state.snapshot(card));
+    let draft_card = $state($state.snapshot(ref_card));
     // Does the current state of `draft_card` match the state of `card` (which is directly from the deck).
     let isChanged = $derived(
-        JSON.stringify(draft_card) !== JSON.stringify(card) ||
-            parse_en_input().toString() !== card.en.toString(),
+        JSON.stringify(draft_card) !== JSON.stringify(ref_card) ||
+            parse_en_input().toString() !== ref_card.en.toString(),
     );
 
     function parse_en_input(): string[] {
@@ -99,7 +99,7 @@
         const PROMPT =
             "Are you sure you want to use the automatic adjective form fill feature? This will overwrite all currently saved adjective forms for this card.";
         if (window.confirm(PROMPT) && draft_card.pos === "adjective") {
-            draft_card.forms = generate_regular_adjective_forms(card.fr);
+            draft_card.forms = generate_regular_adjective_forms(draft_card.fr);
         }
     }
 
@@ -110,9 +110,9 @@
         const PROMPT =
             "Are you sure you want to use the automatic conjugation feature? This will overwrite all currently saved conjugations for this card.";
         if (window.confirm(PROMPT) && draft_card.pos === "verb") {
-            if (is_regular_verb(card.fr)) {
+            if (is_regular_verb(draft_card.fr)) {
                 draft_card.conjugations = generate_regular_conjugations(
-                    card.fr,
+                    draft_card.fr,
                 );
             } else {
                 alert("The provided verb is irregular.");
@@ -148,7 +148,7 @@
     function discard_changes() {
         const PROMPT = "Would you like to discard all unsaved changes?";
         if (confirm(PROMPT)) {
-            draft_card = card;
+            draft_card = $state.snapshot(ref_card);
         }
     }
 
@@ -227,7 +227,7 @@
             class="dark"
             type="button"
             onclick={() => (isCollapsed = !isCollapsed)}
-            disabled={card.pos == "other"}
+            disabled={ref_card.pos == "other"}
         >
             {#if isCollapsed}
                 <img src={dropdownArrowDown} alt="Dropdown arrow." />
@@ -373,6 +373,10 @@
 
         font-family: Arial, Helvetica, sans-serif;
         font-size: 10pt;
+    }
+
+    option {
+        background: black;
     }
 
     button {

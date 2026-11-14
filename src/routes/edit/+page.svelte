@@ -47,7 +47,7 @@
     >
 </div>
 <div id="term-cards-container">
-    {#each globalDeck.get_all_cards() as flashcard, idx}
+    {#each globalDeck.get_all_cards() as flashcard, idx (flashcard)}
         <TermCard {flashcard} {idx} />
     {/each}
     <button id="add-card-btn" onclick={add_card_to_deck}>Add Card</button>

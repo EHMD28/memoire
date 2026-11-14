@@ -113,6 +113,7 @@ class Deck {
             const json = JSON.parse(content);
             const imported_deck = DeckSchema.parse(json);
             this.set_cards(imported_deck);
+            this.reassign_ids();
             return true;
         } catch (err) {
             if (err instanceof SyntaxError) {

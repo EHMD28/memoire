@@ -1,14 +1,14 @@
 import { type FlashCard } from "$lib/model/schema";
-import { new_adjective_card, new_noun_card, new_verb_card } from "$lib/model/init";
+import { generate_regular_conjugations, new_adjective_card, new_conjugations, new_noun_card, new_verb_card } from "$lib/model/init";
 
 /* Nouns */
-export const CHAT = new_noun_card(0, "chat", ["cat"], "m", ["common", "animal"]);
-export const SOEUR = new_noun_card(0, "sœur", ["sister"], "f", ["common", "family"]);
+export const CHAT = new_noun_card(0, "chat", ["cat"], ["common", "animal"], "m");
+export const SOEUR = new_noun_card(0, "sœur", ["sister"], ["common", "family"], "f");
 
 /* Verbs */
-export const PARLER = new_verb_card(0, "parler", ["speak"], ["common"]);
-export const CHOISIR = new_verb_card(0, "choisir", ["choose"], ["common"]);
-export const VENDRE = new_verb_card(0, "vendre", ["sell"])
+export const PARLER = new_verb_card(0, "parler", ["speak"], ["common"], generate_regular_conjugations("parler"));
+export const CHOISIR = new_verb_card(0, "choisir", ["choose"], ["common"], generate_regular_conjugations("choisir"));
+export const VENDRE = new_verb_card(0, "vendre", ["sell"], [], generate_regular_conjugations("vendre"));
 
 /* Adjectives */
 export const PETIT = new_adjective_card(0, "petit", ["small"]);

@@ -33,7 +33,6 @@
         JSON.stringify(draft_card) !== JSON.stringify(ref_card) ||
             parse_en_input().toString() !== ref_card.en.toString(),
     );
-
     function parse_en_input(): string[] {
         return en_input
             .split(",")
@@ -102,6 +101,10 @@
         if (confirm(PROMPT)) {
             globalDeck.remove_by_id(draft_card.id);
         }
+    }
+
+    function get_sorted_tags(): string[] {
+        return draft_card.tags.toSorted((a, b) => a.localeCompare(b));
     }
 </script>
 
@@ -188,5 +191,27 @@
         {:else if draft_card.pos == "verb"}
             <VerbDetails bind:draft_card />
         {/if}
+        <div class="tags-container">
+            <p>Tags:</p>
+            {#each get_sorted_tags() as tag}
+                <span class="tag">{tag}</span>
+            {/each}
+        </div>
     </div>
 </div>
+
+<style>
+    .tags-container {
+        display: flex;
+        flex-direction: row;
+        gap: 1em;
+
+        margin: 1em 0;
+    }
+
+    .tag {
+        border: 1px solid white;
+        border-radius: 20% / 50%;
+        padding: 0.5em;
+    }
+</style>

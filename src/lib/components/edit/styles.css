@@ -20,7 +20,8 @@
 select,
 option,
 button,
-input {
+input,
+span {
     background: none;
     border: 1px solid var(--md-sys-color-on-surface);
 

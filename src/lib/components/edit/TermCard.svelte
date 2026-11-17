@@ -116,7 +116,12 @@
         edit_tags_dialog.showModal();
     }
 
-    function toggle_tag_selected(tag: string) {}
+    /** Retrieves a list of all global and local tags. */
+    function get_all_tags(): string[] {
+        const tags = globalDeck.get_all_tags();
+        tags.push(...draft_card.tags);
+        return Array.from(new Set(tags));
+    }
 
     function edit_global_tag(tag: string) {
         const PROMPT = `What would you like to change "${tag}" to?`;
@@ -131,6 +136,14 @@
             "Are you sure you want to delete this tag? This will affect ALL terms.";
         if (confirm(PROMPT)) {
             globalDeck.remove_tag(tag);
+        }
+    }
+
+    function add_new_tag() {
+        const PROMPT = "Enter the name of the tag you would like to add.";
+        const response = window.prompt(PROMPT);
+        if (response !== null && response !== "") {
+            draft_card.tags.push(response.toLowerCase());
         }
     }
 
@@ -233,7 +246,7 @@
         </div>
         <dialog class="dark" bind:this={edit_tags_dialog}>
             <h3>Edit Tags</h3>
-            {#each globalDeck.get_all_tags() as tag}
+            {#each get_all_tags() as tag}
                 <div class="tags-checkbox-row">
                     <input
                         type="checkbox"
@@ -262,6 +275,8 @@
                     </button>
                 </div>
             {/each}
+            <br />
+            <button type="button" onclick={add_new_tag}>Add New Tag</button>
             <br />
             <button type="button" onclick={close_edit_tags_dialog}>Close</button
             >

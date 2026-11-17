@@ -23,6 +23,7 @@ const BaseCardSchema = z.object({
     id: z.number(),
     fr: z.string(),
     en: z.array(z.string()),
+    // TODO: Change from array to Set.
     tags: z.array(z.string()),
 });
 

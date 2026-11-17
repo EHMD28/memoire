@@ -18,7 +18,7 @@ import type {
  * Removes extra whitespace and converts everything to lowercase to make processing easier.
  */
 function normalize_input(inp: string) {
-    return inp.trim().toLocaleLowerCase();
+    return inp.trim().toLowerCase();
 }
 
 export function new_card(pos: PartOfSpeech, id: number, fr: string, en: string[], tags: string[] = []): FlashCard {

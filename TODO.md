@@ -1,6 +1,7 @@
 ## General
 
 - [x] Change name of repository from Minerva to Mémoire
+- [ ] Convert from snake_case to camelCase.
 
 ## User Interface
 
@@ -17,7 +18,7 @@
 - [x] Add new card functionality
 - [x] Add delete card functionality
 - [ ] Write deck update tests
-- [ ] Add tags to UI
+- [x] Add tags to UI
 
 ## Study Page
 

@@ -10,6 +10,8 @@
     import saveIcon from "$lib/assets/app-icons/save.svg";
     import deleteIcon from "$lib/assets/app-icons/delete.svg";
     import undoIcon from "$lib/assets/app-icons/undo.svg";
+    import editIcon from "$lib/assets/app-icons/pencil.svg";
+    import circledXIcon from "$lib/assets/app-icons/circled-x.svg";
     import { globalDeck } from "$lib/model/deck.svelte";
     import VerbDetails from "./VerbDetails.svelte";
     import NounDetails from "./NounDetails.svelte";
@@ -22,6 +24,8 @@
     }
 
     const { flashcard: ref_card, idx }: Props = $props();
+
+    let edit_tags_dialog: HTMLDialogElement;
 
     let isCollapsed = $state(true);
     let en_input = $derived(ref_card.en.join(", "));
@@ -36,7 +40,7 @@
     function parse_en_input(): string[] {
         return en_input
             .split(",")
-            .map((s) => s.trim().toLocaleLowerCase())
+            .map((s) => s.trim().toLowerCase())
             .filter(Boolean);
     }
 
@@ -105,6 +109,33 @@
 
     function get_sorted_tags(): string[] {
         return draft_card.tags.toSorted((a, b) => a.localeCompare(b));
+    }
+
+    function show_edit_tags_dialog() {
+        console.debug("Opened dialog.");
+        edit_tags_dialog.showModal();
+    }
+
+    function toggle_tag_selected(tag: string) {}
+
+    function edit_global_tag(tag: string) {
+        const PROMPT = `What would you like to change "${tag}" to?`;
+        const response = window.prompt(PROMPT, tag);
+        if (response !== null && response !== "") {
+            globalDeck.update_tag(tag, response);
+        }
+    }
+
+    function delete_global_tag(tag: string) {
+        const PROMPT =
+            "Are you sure you want to delete this tag? This will affect ALL terms.";
+        if (confirm(PROMPT)) {
+            globalDeck.remove_tag(tag);
+        }
+    }
+
+    function close_edit_tags_dialog() {
+        edit_tags_dialog.close();
     }
 </script>
 
@@ -196,7 +227,45 @@
             {#each get_sorted_tags() as tag}
                 <span class="tag">{tag}</span>
             {/each}
+            <button class="tag" type="button" onclick={show_edit_tags_dialog}
+                >Edit Tags</button
+            >
         </div>
+        <dialog class="dark" bind:this={edit_tags_dialog}>
+            <h3>Edit Tags</h3>
+            {#each globalDeck.get_all_tags() as tag}
+                <div class="tags-checkbox-row">
+                    <input
+                        type="checkbox"
+                        name="{tag}-cb"
+                        id="{tag}-cb"
+                        value={tag}
+                        bind:group={draft_card.tags}
+                    />
+                    <label for="{tag}-cb">{tag}</label>
+                    <button
+                        type="button"
+                        class="action-icon"
+                        onclick={() => edit_global_tag(tag)}
+                    >
+                        <img src={editIcon} alt="Edit {tag}." />
+                    </button>
+                    <button
+                        type="button"
+                        class="action-icon"
+                        onclick={() => delete_global_tag(tag)}
+                    >
+                        <img
+                            src={circledXIcon}
+                            alt="Delete {tag} from tags list."
+                        />
+                    </button>
+                </div>
+            {/each}
+            <br />
+            <button type="button" onclick={close_edit_tags_dialog}>Close</button
+            >
+        </dialog>
     </div>
 </div>
 
@@ -213,5 +282,30 @@
         border: 1px solid white;
         border-radius: 20% / 50%;
         padding: 0.5em;
+
+        font-size: 10pt;
+    }
+
+    /* Edit tags button */
+    button.tag {
+        font-weight: bolder;
+    }
+
+    dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        background-color: var(--md-sys-color-surface);
+
+        padding: 1em;
+    }
+
+    dialog label,
+    dialog button {
+        font-size: 12pt;
+        line-height: 200%;
+        color: var(--md-sys-color-on-surface);
     }
 </style>

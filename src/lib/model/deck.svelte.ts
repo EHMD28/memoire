@@ -30,6 +30,14 @@ class Deck {
     }
 
     /**
+     * Returns the set of all tags as lowercase strings.
+     */
+    get_all_tags(): string[] {
+        const all_tags = this.cards.flatMap(c => c.tags);
+        return Array.from(new Set(all_tags)).map(s => s.toLowerCase());
+    }
+
+    /**
      * Overwrites all currently stored card data with `cards_list`.
      */
     set_cards(cards_list: CardsList) {
@@ -46,8 +54,19 @@ class Deck {
         } else {
             this.cards[idx] = card;
         }
-        this.reassign_ids();
+        this.normalize_cards();
         this.persist_data();
+    }
+
+    /**
+     * Updates the value of the given tag for every card in the deck.
+     */
+    update_tag(tag: string, new_value: string) {
+        const tagLower = tag.toLowerCase();
+        this.cards = this.cards.map(card => ({
+            ...card,
+            tags: card.tags.map(t => (t === tagLower ? new_value.toLowerCase() : t)),
+        }));
     }
 
     /**
@@ -55,16 +74,29 @@ class Deck {
      */
     remove_by_id(id: number) {
         this.cards = this.cards.filter(c => c.id !== id);
-        this.reassign_ids();
+        this.normalize_cards();
         this.persist_data();
     }
 
     /**
-     * Gives each card in the deck an ID based on its index.
+     * Removes the specified tag from every card in the deck.
      */
-    reassign_ids() {
+    remove_tag(tag: string) {
+        for (const card of this.cards) {
+            card.tags = card.tags.filter(t => t !== tag);
+        }
+    }
+
+    /**
+     * Normalizes deck by assigning each card in the deck an ID based on its
+     * index and converting all stored terms to lowercase.
+     */
+    normalize_cards() {
         for (let i = 0; i < this.cards.length; i++) {
             this.cards[i].id = i;
+            this.cards[i].en = this.cards[i].en.map(s => s.toLowerCase());
+            this.cards[i].fr = this.cards[i].fr.toLowerCase();
+            this.cards[i].tags = this.cards[i].tags.map(s => s.toLowerCase());
         }
     }
 
@@ -113,7 +145,7 @@ class Deck {
             const json = JSON.parse(content);
             const imported_deck = DeckSchema.parse(json);
             this.set_cards(imported_deck);
-            this.reassign_ids();
+            this.normalize_cards();
             return true;
         } catch (err) {
             if (err instanceof SyntaxError) {

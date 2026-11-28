@@ -30,11 +30,20 @@ class Deck {
     }
 
     /**
+     * Returns a random card from the deck using Math.random().
+     */
+    get_rand_card(): FlashCard {
+        const idx = Math.random() * this.cards.length;
+        const card = structuredClone(this.cards[idx]);
+        return card;
+    }
+
+    /**
      * Returns the set of all tags as lowercase strings.
      */
     get_all_tags(): string[] {
-        const all_tags = this.cards.flatMap(c => c.tags);
-        return Array.from(new Set(all_tags)).map(s => s.toLowerCase());
+        const all_tags = this.cards.flatMap(c => Array.from(c.tags));
+        return all_tags.map(s => s.toLowerCase());
     }
 
     /**
@@ -63,10 +72,13 @@ class Deck {
      */
     update_tag(tag: string, new_value: string) {
         const tagLower = tag.toLowerCase();
-        this.cards = this.cards.map(card => ({
-            ...card,
-            tags: card.tags.map(t => (t === tagLower ? new_value.toLowerCase() : t)),
-        }));
+        this.cards = this.cards.map(function (card) {
+            const newTagsArr = Array.from(card.tags).map(t => (t === tagLower ? new_value.toLowerCase() : t));
+            return {
+                ...card,
+                tags: new Set(newTagsArr)
+            }
+        });
     }
 
     /**
@@ -83,7 +95,7 @@ class Deck {
      */
     remove_tag(tag: string) {
         for (const card of this.cards) {
-            card.tags = card.tags.filter(t => t !== tag);
+            card.tags = new Set(Array.from(card.tags).filter(t => t !== tag));
         }
     }
 
@@ -96,7 +108,8 @@ class Deck {
             this.cards[i].id = i;
             this.cards[i].en = this.cards[i].en.map(s => s.toLowerCase());
             this.cards[i].fr = this.cards[i].fr.toLowerCase();
-            this.cards[i].tags = this.cards[i].tags.map(s => s.toLowerCase());
+            const tagsArr = Array.from(this.cards[i].tags).map(s => s.toLowerCase());
+            this.cards[i].tags = new Set(tagsArr);
         }
     }
 

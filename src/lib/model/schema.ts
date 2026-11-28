@@ -1,10 +1,10 @@
 import * as z from "zod";
 
 const NounGenderSchema = z.enum(["m", "f"]);
-export const AllPronouns = ["je", "tu", "il", "nous", "vous", "ils"];
-const PronounSchema = z.enum(AllPronouns);
-export const AllTenses = ["présent", "imparfait", "passé simple", "futur simple"];
-const TenseSchema = z.enum(AllTenses);
+export const ALL_PRONOUNS = ["je", "tu", "il", "nous", "vous", "ils"];
+const PronounSchema = z.enum(ALL_PRONOUNS);
+export const ALL_TENSES = ["présent", "imparfait", "passé simple", "futur simple"];
+const TenseSchema = z.enum(ALL_TENSES);
 const AuxiliaryVerbSchema = z.enum(["avoir", "être"]);
 
 const ConjugationsSchema = z.record(
@@ -24,7 +24,7 @@ const BaseCardSchema = z.object({
     fr: z.string(),
     en: z.array(z.string()),
     // TODO: Change from array to Set.
-    tags: z.array(z.string()),
+    tags: z.set(z.string()),
 });
 
 const NounCardSchema = BaseCardSchema.extend({
@@ -77,21 +77,3 @@ export type OtherCard = z.infer<typeof OtherCardSchema>;
 export type FlashCard = z.infer<typeof FlashCardSchema>;
 export type PartOfSpeech = FlashCard["pos"];
 export type DeckSchemaType = z.infer<typeof DeckSchema>;
-
-// type TranslationDirection = "fr-en" | "en-fr"
-// type TranslateWrittenQuestion = { kind: "translate-written"; card: FlashCard; direction: TranslationDirection; };
-// type TranslateMultipleChoiceQuestion = { kind: "translate-mc"; card: FlashCard; direction: TranslationDirection, options: string[]; answerIdx: number };
-// type ConjugateQuestion = { kind: "conjugate"; card: VerbCard; tense: Tense; pronoun: Pronoun };
-// type NounGenderQuestion = { kind: "noun-gender"; card: NounCard };
-// export type Question = TranslateWrittenQuestion | TranslateMultipleChoiceQuestion | ConjugateQuestion | NounGenderQuestion;
-
-// type QuestionResult = { isCorrect: boolean, expected: string };
-// interface QuestionGeneratorTemplate<Q extends Question = Question> {
-//     kind: Q["kind"],
-//     /** Returns true if the card provided is applicable for this kind of question. */
-//     applies(card: FlashCard): boolean;
-//     /** Generates a new question using the provided question type and card. */
-//     generate(card: FlashCard): Q;
-//     /** Checks to see if the provided answer is correct for the given question */
-//     check(q: Question, answer: string): QuestionResult;
-// }

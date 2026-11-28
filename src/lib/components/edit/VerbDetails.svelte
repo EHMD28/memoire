@@ -4,7 +4,7 @@
         is_regular_verb,
         new_conjugations,
     } from "$lib/model/init";
-    import { AllTenses, AllPronouns, type VerbCard } from "$lib/model/schema";
+    import { ALL_TENSES, ALL_PRONOUNS, type VerbCard } from "$lib/model/schema";
     import "./styles.css";
 
     interface Props {
@@ -51,10 +51,10 @@
             </tr>
         </thead>
         <tbody>
-            {#each AllPronouns as pronoun}
+            {#each ALL_PRONOUNS as pronoun}
                 <tr>
                     <th scope="row">{pronoun}</th>
-                    {#each AllTenses as tense}
+                    {#each ALL_TENSES as tense}
                         <td>
                             <input
                                 type="text"

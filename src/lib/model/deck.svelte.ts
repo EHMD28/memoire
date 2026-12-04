@@ -7,13 +7,21 @@ class Deck {
     private cards = $state<CardsList>([]);
 
     constructor() {
-        const raw_text = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (raw_text !== null) {
-            const result = DeckSchema.safeParse(JSON.parse(raw_text));
-            if (result.success) {
-                this.cards = result.data;
+        try {
+            const raw_text = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (raw_text !== null) {
+                const result = DeckSchema.safeParse(JSON.parse(raw_text));
+                if (result.success) {
+                    this.cards = result.data;
+                } else {
+                    console.debug(result.error)
+                }
+            }
+        } catch (err) {
+            if (err instanceof ReferenceError) {
+                // ignore. this is a non-browser environment
             } else {
-                console.debug(result.error)
+                throw err;
             }
         }
     }

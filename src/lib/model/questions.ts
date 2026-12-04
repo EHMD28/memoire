@@ -45,11 +45,30 @@ interface QuestionGeneratorTemplate<Q extends Question = Question> {
  * if translations match. This method takes into account diacritic marks, but not capitalization.
  * Also, supports leaving off or including the article for nouns.
  */
-function check_translation(card: FlashCard, direction: TranslationDirection, answer: string): boolean {
-    throw new Error("Function not implemented.");
+export function check_translation(card: FlashCard, direction: TranslationDirection, answer: string): boolean {
+    answer = answer.trim().toLowerCase();
+    if (direction === "fr-en") {
+        return card.en.some(v => answer === v.toLowerCase());
+    } else {
+        if (card.pos === "noun") {
+            let with_pronoun = "";
+            const vowels = ["a", "e", "i", "o", "u"];
+            const fr_starts_with_vowel = vowels.some(v => v.localeCompare(card.fr[0], "en", { sensitivity: "base" }) === 0);
+            if (fr_starts_with_vowel) {
+                with_pronoun = `l'${card.fr}`;
+            } else {
+                const pronoun = card.gender === "m" ? "le" : "la";
+                with_pronoun = `${pronoun} ${card.fr}`;
+            }
+            const valid_answers = [with_pronoun, card.fr];
+            return valid_answers.some(v => answer === v.toLowerCase());
+        } else {
+            return answer === card.fr.toLowerCase();
+        }
+    }
 }
 
-const TranslateWrittenFrToEnGenerator: QuestionGeneratorTemplate<TranslateWrittenQuestion> = {
+export const TranslateWrittenFrToEnGenerator: QuestionGeneratorTemplate<TranslateWrittenQuestion> = {
     kind: "translate-written",
     applies(card: FlashCard): boolean { return true; },
     generate(card: FlashCard): TranslateWrittenQuestion {
@@ -64,10 +83,10 @@ const TranslateWrittenFrToEnGenerator: QuestionGeneratorTemplate<TranslateWritte
     }
 }
 
-const TranslateWrittenEnToFrGenerator: QuestionGeneratorTemplate<TranslateWrittenQuestion> = {
+export const TranslateWrittenEnToFrGenerator: QuestionGeneratorTemplate<TranslateWrittenQuestion> = {
     kind: "translate-written",
     applies(card: FlashCard): boolean { return true; },
-    generate(card: FlashCard,): TranslateWrittenQuestion {
+    generate(card: FlashCard): TranslateWrittenQuestion {
         return {
             kind: "translate-written",
             direction: "en-fr",
@@ -79,7 +98,7 @@ const TranslateWrittenEnToFrGenerator: QuestionGeneratorTemplate<TranslateWritte
     }
 }
 
-const TranslateMultipleFrToEnChoiceGenerator: QuestionGeneratorTemplate<TranslateMultipleChoiceQuestion> = {
+export const TranslateMultipleFrToEnChoiceGenerator: QuestionGeneratorTemplate<TranslateMultipleChoiceQuestion> = {
     kind: "translate-mc",
     applies(card: FlashCard): boolean {
         return true;
@@ -96,7 +115,7 @@ const TranslateMultipleFrToEnChoiceGenerator: QuestionGeneratorTemplate<Translat
     }
 };
 
-const TranslateMultipleChoiceEnToFrGenerator: QuestionGeneratorTemplate<TranslateMultipleChoiceQuestion> = {
+export const TranslateMultipleChoiceEnToFrGenerator: QuestionGeneratorTemplate<TranslateMultipleChoiceQuestion> = {
     kind: "translate-mc",
     applies(card: FlashCard): boolean {
         return true;
@@ -113,14 +132,14 @@ const TranslateMultipleChoiceEnToFrGenerator: QuestionGeneratorTemplate<Translat
     }
 };
 
-const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = {
+export const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = {
     kind: "conjugate",
     applies(card: FlashCard, filters: QuestionFilters): boolean {
         // TODO: Add check for verb conjugations
         return card.pos === "verb";
     },
     generate(card: FlashCard, filters: QuestionFilters): ConjugateQuestion {
-        if (card.pos !== "verb") throw new Error("Provided card is not a verb");
+        if (card.pos !== "verb") throw new TypeError("Provided card is not a verb");
         return {
             kind: "conjugate",
             tense: pick_random([...filters.tenses]),
@@ -134,13 +153,13 @@ const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = {
     }
 };
 
-const NounGenderGenerator: QuestionGeneratorTemplate<NounGenderQuestion> = {
+export const NounGenderGenerator: QuestionGeneratorTemplate<NounGenderQuestion> = {
     kind: "noun-gender",
     applies(card: FlashCard): boolean {
         return card.pos === "noun";
     },
     generate(card: FlashCard): NounGenderQuestion {
-        if (card.pos !== "noun") throw new Error("Provided card is not a noun");
+        if (card.pos !== "noun") throw new TypeError("Provided card is not a noun");
         return {
             kind: "noun-gender",
             card
@@ -159,7 +178,7 @@ export interface QuestionFilters {
     pronouns: Set<Pronoun>
 }
 
-export function new_question_filters(opts: Partial<QuestionFilters>): QuestionFilters {
+export function new_question_filters(opts: Partial<QuestionFilters> = {}): QuestionFilters {
     return {
         kinds: opts.kinds ?? new Set(["noun-gender", "conjugate", "translate-mc", "translate-written"]),
         tags: opts.tags ?? new Set(),
@@ -175,9 +194,14 @@ function pick_random<T>(items: readonly T[]): T {
 export class QuestionGenerator {
     generators: QuestionGeneratorTemplate[];
     filters: QuestionFilters;
+    private get_cards: () => readonly FlashCard[]; // for testing purposes
 
-    constructor(filters: QuestionFilters) {
+    constructor(
+        filters: QuestionFilters = new_question_filters(),
+        get_cards: () => readonly FlashCard[] = () => globalDeck.get_all_cards()
+    ) {
         this.filters = filters;
+        this.get_cards = get_cards;
         this.generators = this.get_all_generators();
     }
 
@@ -199,14 +223,17 @@ export class QuestionGenerator {
      * the deck is not empty.
     */
     new_question(): Question {
-        const cardCandidates = globalDeck.get_all_cards().filter(c =>
+        const cards = this.get_cards();
+        if (cards.length === 0) throw new RangeError("The deck is empty.");
+        const cardCandidates = cards.filter(c =>
             this.filters.tags.size === 0
             || this.filters.tags.intersection(c.tags).size !== 0
         );
-        if (cardCandidates.length === 0) throw new Error("Empty deck");
+        if (cardCandidates.length === 0) throw new RangeError("No cards match the filter's tags.");
         const randCardIdx = Math.floor(Math.random() * cardCandidates.length);
         const randCard = cardCandidates[randCardIdx];
-        const validGenerators = this.generators.filter(g => g.applies(randCard, this.filters)); // TODO: Handle case where there are no valid generators.
+        const validGenerators = this.generators.filter(g => g.applies(randCard, this.filters));
+        if (validGenerators.length === 0) { throw new RangeError("There is no valid generator for these filters."); }
         const randGeneratorIdx = Math.floor(Math.random() * validGenerators.length);
         const chosenGenerator = validGenerators[randGeneratorIdx];
         return chosenGenerator.generate(randCard, this.filters);

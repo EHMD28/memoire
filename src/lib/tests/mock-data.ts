@@ -4,6 +4,7 @@ import { generate_regular_conjugations, new_adjective_card, new_conjugations, ne
 /* Nouns */
 export const CHAT = new_noun_card(0, "chat", ["cat"], ["common", "animal"], "m");
 export const SOEUR = new_noun_card(0, "sœur", ["sister"], ["common", "family"], "f");
+export const AMI = new_noun_card(0, "ami", ["friend"], ["common"], "m");
 
 /* Verbs */
 export const PARLER = new_verb_card(0, "parler", ["speak"], ["common"], generate_regular_conjugations("parler"));
@@ -20,6 +21,7 @@ export const BEAU = new_adjective_card(0, "beau", ["beautiful"], [], { ms: "beau
 export const ALL_TEST_CARDS: FlashCard[] = [
     CHAT,
     SOEUR,
+    AMI,
     PARLER,
     CHOISIR,
     VENDRE,

@@ -1,0 +1,8 @@
+.question-card {
+    border: 1px solid white;
+}
+
+.question-prompt {
+    font-size: 20pt;
+    text-align: center;
+}

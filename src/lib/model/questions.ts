@@ -3,26 +3,26 @@ import { ALL_PRONOUNS, ALL_TENSES, type FlashCard, type NounCard, type Pronoun, 
 
 type TranslationDirection = "fr-en" | "en-fr";
 
-type TranslateWrittenQuestion = {
+export type TranslateWrittenQuestion = {
     kind: "translate-written";
     direction: TranslationDirection;
     card: FlashCard;
 }
 
-type TranslateMultipleChoiceQuestion = {
+export type TranslateMultipleChoiceQuestion = {
     kind: "translate-mc";
     direction: TranslationDirection;
     card: FlashCard;
 }
 
-type ConjugateQuestion = {
+export type ConjugateQuestion = {
     kind: "conjugate";
     tense: Tense;
     pronoun: Pronoun;
     card: VerbCard;
 }
 
-type NounGenderQuestion = {
+export type NounGenderQuestion = {
     kind: "noun-gender";
     card: NounCard;
 }
@@ -50,6 +50,7 @@ export function check_translation(card: FlashCard, direction: TranslationDirecti
     if (direction === "fr-en") {
         return card.en.some(v => answer === v.toLowerCase());
     } else {
+        // TODO: Try an add support for h-muet.
         if (card.pos === "noun") {
             let with_pronoun = "";
             const vowels = ["a", "e", "i", "o", "u"];

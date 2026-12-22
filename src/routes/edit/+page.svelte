@@ -79,7 +79,7 @@
         padding: 0.5em;
     }
 
-    button:hover {
+    button:hover:enabled {
         background-color: var(--md-sys-color-surface-container);
         cursor: pointer;
     }

@@ -26,7 +26,7 @@
     const answer_opts = get_answer_options();
 
     let is_answered = $state(false);
-    let selected_opt = $state("");
+    let selected = $state("");
 
     /**
      * Get a list of four answer options. If there are less than four valid terms, then this function will
@@ -57,7 +57,7 @@
      */
     function on_submit(ans_opt: string) {
         is_answered = true;
-        selected_opt = ans_opt;
+        selected = ans_opt;
     }
 
     function get_button_color(btn_text: string): string {
@@ -71,7 +71,7 @@
             // Checks to see if the text of this button is the correct answer.
             const is_correct = generator.check(question, btn_text);
             // Checks to see if this is the button that was selected as an answer.
-            const was_selected = btn_text === selected_opt;
+            const was_selected = btn_text === selected;
             if (is_correct) {
                 return "green";
             } else if (!is_correct && was_selected) {

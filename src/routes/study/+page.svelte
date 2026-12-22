@@ -6,6 +6,7 @@
     import {
         ConjugateGenerator,
         new_question_filters,
+        NounGenderGenerator,
         TranslateMultipleChoiceEnToFrGenerator,
         TranslateMultipleFrToEnChoiceGenerator,
         TranslateWrittenEnToFrGenerator,
@@ -31,6 +32,7 @@
         new_question_filters(),
     );
     const q5 = ConjugateGenerator.generate(PARLER, new_question_filters());
+    const q6 = NounGenderGenerator.generate(CHAT, new_question_filters());
 </script>
 
 <h2>Study Terms</h2>
@@ -45,5 +47,5 @@
 <br />
 <ConjugateCard question={q5} />
 <br />
-<NounGenderCard />
+<NounGenderCard question={q6} />
 <br />

@@ -142,9 +142,14 @@ export const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = 
     },
     generate(card: FlashCard, filters: QuestionFilters): ConjugateQuestion {
         if (card.pos !== "verb") throw new TypeError("Provided card is not a verb");
+        const all_tenses = [...filters.tenses];
+        // Check that every single pronoun for a given tense is a non-empty string.
+        const valid_tenses = all_tenses.filter(t =>
+            ALL_PRONOUNS.every(p => card.conjugations[t][p] !== "")
+        );
         return {
             kind: "conjugate",
-            tense: pick_random([...filters.tenses]),
+            tense: pick_random(valid_tenses),
             pronoun: pick_random([...filters.pronouns]),
             card,
         }
@@ -223,17 +228,15 @@ export class QuestionGenerator {
     new_question(): Question {
         const cards = this.get_cards();
         if (cards.length === 0) throw new RangeError("The deck is empty.");
-        const cardCandidates = cards.filter(c =>
+        const card_candidates = cards.filter(c =>
             this.filters.tags.size === 0
             || this.filters.tags.intersection(new Set(c.tags)).size !== 0
         );
-        if (cardCandidates.length === 0) throw new RangeError("No cards match the filter's tags.");
-        const randCardIdx = Math.floor(Math.random() * cardCandidates.length);
-        const randCard = cardCandidates[randCardIdx];
+        if (card_candidates.length === 0) throw new RangeError("No cards match the filter's tags.");
+        const randCard = pick_random(card_candidates);
         const validGenerators = this.generators.filter(g => g.applies(randCard, this.filters));
         if (validGenerators.length === 0) { throw new RangeError("There is no valid generator for these filters."); }
-        const randGeneratorIdx = Math.floor(Math.random() * validGenerators.length);
-        const chosenGenerator = validGenerators[randGeneratorIdx];
+        const chosenGenerator = pick_random(validGenerators);
         return chosenGenerator.generate(randCard, this.filters);
     }
 }

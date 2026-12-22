@@ -20,3 +20,13 @@ export function shuffle<T>(array: T[]) {
             array[randomIndex], array[currentIndex]];
     }
 }
+
+/**
+ * Defocuses the text input element.
+ */
+export function unfocus() {
+    const tmp = document.createElement("input");
+    document.body.appendChild(tmp);
+    tmp.focus();
+    document.body.removeChild(tmp);
+}

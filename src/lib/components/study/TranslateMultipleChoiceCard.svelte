@@ -1,7 +1,11 @@
 <script lang="ts">
     import "#lib/components/edit/styles.css";
     import { globalDeck } from "#lib/model/deck.svelte.ts";
-    import { type TranslateMultipleChoiceQuestion } from "#lib/model/questions.ts";
+    import {
+        TranslateMultipleChoiceEnToFrGenerator,
+        TranslateMultipleFrToEnChoiceGenerator,
+        type TranslateMultipleChoiceQuestion,
+    } from "#lib/model/questions.ts";
     import { pick_random, shuffle } from "#lib/utils.ts";
     import "./styles.css";
 
@@ -20,6 +24,9 @@
     );
     const to = $derived(question.direction === "fr-en" ? "English" : "French");
     const answer_opts = get_answer_options();
+
+    let is_answered = $state(false);
+    let selected_opt = $state("");
 
     /**
      * Get a list of four answer options. If there are less than four valid terms, then this function will
@@ -44,13 +51,50 @@
         shuffle(ret);
         return ret;
     }
+
+    /**
+     * Function to be called when the user chooses an answer.
+     */
+    function on_submit(ans_opt: string) {
+        is_answered = true;
+        selected_opt = ans_opt;
+    }
+
+    function get_button_color(btn_text: string): string {
+        const generator =
+            question.direction === "fr-en"
+                ? TranslateMultipleFrToEnChoiceGenerator
+                : TranslateMultipleChoiceEnToFrGenerator;
+        if (!is_answered) {
+            return "none";
+        } else {
+            // Checks to see if the text of this button is the correct answer.
+            const is_correct = generator.check(question, btn_text);
+            // Checks to see if this is the button that was selected as an answer.
+            const was_selected = btn_text === selected_opt;
+            if (is_correct) {
+                return "green";
+            } else if (!is_correct && was_selected) {
+                return "red";
+            } else {
+                return "none";
+            }
+        }
+    }
 </script>
 
 <div class="question-card">
     <p class="question-prompt">Translate "{term}" from {from} to {to}</p>
     <div class="answers-container">
         {#each answer_opts as ans_opt}
-            <button type="button">{ans_opt}</button>
+            <button
+                type="button"
+                style:background-color={get_button_color(ans_opt)}
+                onclick={(_) => on_submit(ans_opt)}
+                disabled={is_answered}
+            >
+                {ans_opt}
+            </button>
         {/each}
     </div>
 </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import TermCard from "$lib/components/edit/TermCard.svelte";
-    import { globalDeck } from "$lib/model/deck.svelte";
-    import { new_card, new_noun_card } from "$lib/model/init";
+    import TermCard from "#lib/components/edit/TermCard.svelte";
+    import { globalDeck } from "#lib/model/deck.svelte";
+    import { new_card, new_noun_card } from "#lib/model/init";
 
     let fileImportInput: HTMLInputElement;
     let importFiles: FileList | undefined = $state();
@@ -31,9 +31,9 @@
 <h2>Edit Cards</h2>
 <button type="button" onclick={DEBUG}>DEBUG</button>
 <div id="buttons-container">
-    <button class="dark" type="button" onclick={download_deck}
-        >Download Deck</button
-    >
+    <button class="dark" type="button" onclick={download_deck}>
+        Download Deck
+    </button>
     <input
         class="hidden"
         type="file"
@@ -42,9 +42,9 @@
         accept=".json,application/json"
         onchange={handle_file_change}
     />
-    <button type="button" class="dark" onclick={() => fileImportInput.click()}
-        >Import Deck</button
-    >
+    <button type="button" class="dark" onclick={() => fileImportInput.click()}>
+        Import Deck
+    </button>
 </div>
 <div id="term-cards-container">
     {#each globalDeck.get_all_cards() as flashcard, idx (flashcard)}

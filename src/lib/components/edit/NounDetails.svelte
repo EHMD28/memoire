@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { NounCard } from "$lib/model/schema";
+    import type { NounCard } from "#lib/model/schema";
     import "./styles.css";
 
     interface Props {

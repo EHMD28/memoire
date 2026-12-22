@@ -1,3 +1,4 @@
+import { pick_random } from "#lib/utils";
 import { globalDeck } from "./deck.svelte";
 import { ALL_PRONOUNS, ALL_TENSES, type FlashCard, type NounCard, type Pronoun, type Tense, type VerbCard } from "./schema";
 
@@ -186,10 +187,6 @@ export function new_question_filters(opts: Partial<QuestionFilters> = {}): Quest
         tenses: opts.tenses ?? new Set(ALL_TENSES),
         pronouns: opts.pronouns ?? new Set(ALL_PRONOUNS),
     }
-}
-
-function pick_random<T>(items: readonly T[]): T {
-    return items[Math.floor(Math.random() * items.length)];
 }
 
 export class QuestionGenerator {

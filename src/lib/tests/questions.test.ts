@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { FlashCard } from "$lib/model/schema";
-import { ALL_PRONOUNS, ALL_TENSES } from "$lib/model/schema";
-import { new_noun_card } from "$lib/model/init";
+import type { FlashCard } from "#lib/model/schema";
+import { ALL_PRONOUNS, ALL_TENSES } from "#lib/model/schema";
+import { new_noun_card } from "#lib/model/init";
 
-import { ALL_TEST_CARDS, AMI, BEAU, CHAT, CHOISIR, PARLER, PETIT, SOEUR, VENDRE } from "$lib/tests/mock-data";
+import { ALL_TEST_CARDS, AMI, BEAU, CHAT, CHOISIR, PARLER, PETIT, SOEUR, VENDRE } from "#lib/tests/mock-data";
 
 import {
     ConjugateGenerator,
@@ -16,8 +16,8 @@ import {
     check_translation,
     new_question_filters,
     type QuestionFilters,
-} from "$lib/model/questions";
-import { globalDeck } from "$lib/model/deck.svelte";
+} from "#lib/model/questions";
+import { globalDeck } from "#lib/model/deck.svelte";
 
 
 afterEach(() => {

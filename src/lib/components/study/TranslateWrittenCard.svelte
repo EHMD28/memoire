@@ -1,11 +1,11 @@
 <script lang="ts">
-    import "$lib/components/edit/styles.css";
+    import "#lib/components/edit/styles.css";
     import "./styles.css";
     import {
         TranslateWrittenEnToFrGenerator,
         TranslateWrittenFrToEnGenerator,
         type TranslateWrittenQuestion,
-    } from "$lib/model/questions";
+    } from "#lib/model/questions";
 
     interface Props {
         question: TranslateWrittenQuestion;

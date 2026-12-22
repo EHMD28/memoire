@@ -1,4 +1,4 @@
-import { DeckSchema, type DeckSchemaType as CardsList, type FlashCard } from "./schema";
+import { DeckSchema, type DeckSchemaType as CardsList, type DeckSchemaType, type FlashCard } from "./schema";
 import * as z from "zod";
 
 const LOCAL_STORAGE_KEY = "MEMORIE:V1";
@@ -9,20 +9,47 @@ class Deck {
     constructor() {
         try {
             const raw_text = localStorage.getItem(LOCAL_STORAGE_KEY);
-            if (raw_text !== null) {
-                const result = DeckSchema.safeParse(JSON.parse(raw_text));
-                if (result.success) {
-                    this.cards = result.data;
-                } else {
-                    console.debug(result.error)
-                }
-            }
+            this.cards = this.parse_deck(raw_text);
         } catch (err) {
             if (err instanceof ReferenceError) {
                 // ignore. this is a non-browser environment
+            } else if (err instanceof z.ZodError) {
+                console.debug(err.message);
             } else {
                 throw err;
             }
+        }
+    }
+
+    parse_deck(text: string | null): DeckSchemaType {
+        if (text !== null) {
+            const parsed = JSON.parse(text, this.parser_receiver);
+            const result = DeckSchema.parse(parsed);
+            return result;
+        }
+        return [];
+    }
+
+    parser_receiver(key: string, value: any): any {
+        if (key === "tags" && value instanceof Array) {
+            return new Set(value);
+        } else {
+            return value;
+        }
+    }
+
+    /**
+     * Serialize the deck as a string of JSON.
+     */
+    serialize_deck(): string {
+        return JSON.stringify($state.snapshot(this.cards), this.serializer_replacer);
+    }
+
+    serializer_replacer(key: string, value: any): any {
+        if (key === "tags" && value instanceof Set) {
+            return Array.from(value);
+        } else {
+            return value;
         }
     }
 
@@ -52,6 +79,14 @@ class Deck {
     get_all_tags(): string[] {
         const all_tags = this.cards.flatMap(c => Array.from(c.tags));
         return all_tags.map(s => s.toLowerCase());
+    }
+
+    get_all_fr_terms(): string[] {
+        return this.cards.map(c => c.fr);
+    }
+
+    get_all_en_terms(): string[] {
+        return this.cards.flatMap(c => c.en);
     }
 
     /**
@@ -121,12 +156,6 @@ class Deck {
         }
     }
 
-    /**
-     * Serialize the deck as a string of JSON.
-     */
-    serialize_deck(): string {
-        return JSON.stringify($state.snapshot(this.cards));
-    }
 
     /**
      * Saves data to local storage.

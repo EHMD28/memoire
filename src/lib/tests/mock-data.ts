@@ -1,5 +1,5 @@
-import { type FlashCard } from "$lib/model/schema";
-import { generate_regular_conjugations, new_adjective_card, new_conjugations, new_noun_card, new_verb_card } from "$lib/model/init";
+import { type FlashCard } from "#lib/model/schema";
+import { generate_regular_conjugations, new_adjective_card, new_conjugations, new_noun_card, new_verb_card } from "#lib/model/init";
 
 /* Nouns */
 export const CHAT = new_noun_card(0, "chat", ["cat"], ["common", "animal"], "m");

@@ -3,8 +3,8 @@
         generate_regular_conjugations,
         is_regular_verb,
         new_conjugations,
-    } from "$lib/model/init";
-    import { ALL_TENSES, ALL_PRONOUNS, type VerbCard } from "$lib/model/schema";
+    } from "#lib/model/init";
+    import { ALL_TENSES, ALL_PRONOUNS, type VerbCard } from "#lib/model/schema";
     import "./styles.css";
 
     interface Props {
@@ -70,8 +70,8 @@
     </table>
     <div class="vertical-buttons-container">
         <button type="button" onclick={auto_conjugate}>Auto Conjugate</button>
-        <button type="button" onclick={clear_conjugations}
-            >Clear Conjugations</button
-        >
+        <button type="button" onclick={clear_conjugations}>
+            Clear Conjugations
+        </button>
     </div>
 </div>

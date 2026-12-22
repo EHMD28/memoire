@@ -1,14 +1,16 @@
 <script>
-    import ConjugateCard from "$lib/components/study/ConjugateCard.svelte";
-    import NounGenderCard from "$lib/components/study/NounGenderCard.svelte";
-    import TranslateMultipleChoiceCard from "$lib/components/study/TranslateMultipleChoiceCard.svelte";
-    import TranslateWrittenCard from "$lib/components/study/TranslateWrittenCard.svelte";
+    import ConjugateCard from "#lib/components/study/ConjugateCard.svelte";
+    import NounGenderCard from "#lib/components/study/NounGenderCard.svelte";
+    import TranslateMultipleChoiceCard from "#lib/components/study/TranslateMultipleChoiceCard.svelte";
+    import TranslateWrittenCard from "#lib/components/study/TranslateWrittenCard.svelte";
     import {
         new_question_filters,
+        TranslateMultipleChoiceEnToFrGenerator,
+        TranslateMultipleFrToEnChoiceGenerator,
         TranslateWrittenEnToFrGenerator,
         TranslateWrittenFrToEnGenerator,
-    } from "$lib/model/questions";
-    import { CHAT } from "$lib/tests/mock-data";
+    } from "#lib/model/questions";
+    import { CHAT } from "#lib/tests/mock-data";
 
     // TEMP: FOR TESTING PURPOSES
     const q1 = TranslateWrittenFrToEnGenerator.generate(
@@ -16,6 +18,14 @@
         new_question_filters(),
     );
     const q2 = TranslateWrittenEnToFrGenerator.generate(
+        CHAT,
+        new_question_filters(),
+    );
+    const q3 = TranslateMultipleFrToEnChoiceGenerator.generate(
+        CHAT,
+        new_question_filters(),
+    );
+    const q4 = TranslateMultipleChoiceEnToFrGenerator.generate(
         CHAT,
         new_question_filters(),
     );
@@ -27,7 +37,9 @@
 <br />
 <TranslateWrittenCard question={q2} />
 <br />
-<TranslateMultipleChoiceCard />
+<TranslateMultipleChoiceCard question={q3} />
+<br />
+<TranslateMultipleChoiceCard question={q4} />
 <br />
 <ConjugateCard />
 <br />

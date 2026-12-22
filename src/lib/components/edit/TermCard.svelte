@@ -1,18 +1,18 @@
 <script lang="ts">
-    import { type FlashCard } from "$lib/model/schema";
+    import { type FlashCard } from "#lib/model/schema.ts";
     import {
         new_adjective_forms,
         new_card,
         new_conjugations,
-    } from "$lib/model/init";
-    import dropdownArrowDown from "$lib/assets/app-icons/dropdown-arrow-down.svg";
-    import dropdownArrowUp from "$lib/assets/app-icons/dropdown-arrow-up.svg";
-    import saveIcon from "$lib/assets/app-icons/save.svg";
-    import deleteIcon from "$lib/assets/app-icons/delete.svg";
-    import undoIcon from "$lib/assets/app-icons/undo.svg";
-    import editIcon from "$lib/assets/app-icons/pencil.svg";
-    import circledXIcon from "$lib/assets/app-icons/circled-x.svg";
-    import { globalDeck } from "$lib/model/deck.svelte";
+    } from "#lib/model/init.ts";
+    import dropdownArrowDown from "#lib/assets/app-icons/dropdown-arrow-down.svg";
+    import dropdownArrowUp from "#lib/assets/app-icons/dropdown-arrow-up.svg";
+    import saveIcon from "#lib/assets/app-icons/save.svg";
+    import deleteIcon from "#lib/assets/app-icons/delete.svg";
+    import undoIcon from "#lib/assets/app-icons/undo.svg";
+    import editIcon from "#lib/assets/app-icons/pencil.svg";
+    import circledXIcon from "#lib/assets/app-icons/circled-x.svg";
+    import { globalDeck } from "#lib/model/deck.svelte.ts";
     import VerbDetails from "./VerbDetails.svelte";
     import NounDetails from "./NounDetails.svelte";
     import AdjectiveDetails from "./AdjectiveDetails.svelte";
@@ -79,7 +79,7 @@
             draft_card.id,
             draft_card.fr,
             draft_card.en,
-            draft_card.tags,
+            Array.from(draft_card.tags),
         );
     }
 
@@ -108,7 +108,9 @@
     }
 
     function get_sorted_tags(): string[] {
-        return draft_card.tags.toSorted((a, b) => a.localeCompare(b));
+        return Array.from(draft_card.tags).toSorted((a, b) =>
+            a.localeCompare(b),
+        );
     }
 
     function show_edit_tags_dialog() {
@@ -116,6 +118,12 @@
         edit_tags_dialog.showModal();
     }
 
+    function set_tag(tag: string, checked: boolean) {
+        const tags = new Set(draft_card.tags);
+        if (checked) tags.add(tag);
+        else tags.delete(tag);
+        draft_card.tags = tags; // reassigning triggers the UI update
+    }
     /** Retrieves a list of all global and local tags. */
     function get_all_tags(): string[] {
         const tags = globalDeck.get_all_tags();
@@ -143,7 +151,7 @@
         const PROMPT = "Enter the name of the tag you would like to add.";
         const response = window.prompt(PROMPT);
         if (response !== null && response !== "") {
-            draft_card.tags.push(response.toLowerCase());
+            draft_card.tags.add(response.toLowerCase());
         }
     }
 
@@ -240,9 +248,9 @@
             {#each get_sorted_tags() as tag}
                 <span class="tag">{tag}</span>
             {/each}
-            <button class="tag" type="button" onclick={show_edit_tags_dialog}
-                >Edit Tags</button
-            >
+            <button class="tag" type="button" onclick={show_edit_tags_dialog}>
+                Edit Tags
+            </button>
         </div>
         <dialog class="dark" bind:this={edit_tags_dialog}>
             <h3>Edit Tags</h3>
@@ -253,7 +261,7 @@
                         name="{tag}-cb"
                         id="{tag}-cb"
                         value={tag}
-                        bind:group={draft_card.tags}
+                        onchange={(e) => set_tag(tag, e.currentTarget.checked)}
                     />
                     <label for="{tag}-cb">{tag}</label>
                     <button
@@ -270,7 +278,7 @@
                     >
                         <img
                             src={circledXIcon}
-                            alt="Delete {tag} from tags list."
+                            alt="Delete {tag} from tags list." /* The error occurs on this line. */
                         />
                     </button>
                 </div>
@@ -278,8 +286,9 @@
             <br />
             <button type="button" onclick={add_new_tag}>Add New Tag</button>
             <br />
-            <button type="button" onclick={close_edit_tags_dialog}>Close</button
-            >
+            <button type="button" onclick={close_edit_tags_dialog}>
+                Close
+            </button>
         </dialog>
     </div>
 </div>

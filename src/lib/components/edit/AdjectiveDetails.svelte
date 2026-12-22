@@ -2,8 +2,8 @@
     import {
         generate_regular_adjective_forms,
         new_adjective_forms,
-    } from "#lib/model/init";
-    import type { AdjectiveCard } from "#lib/model/schema";
+    } from "#lib/model/init.ts";
+    import type { AdjectiveCard } from "#lib/model/schema.ts";
     import "./styles.css";
 
     interface Props {

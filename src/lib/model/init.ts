@@ -10,7 +10,7 @@ import type {
     AdjectiveCard,
     PhraseCard,
     OtherCard
-} from "./schema";
+} from "./schema.ts";
 
 
 // TODO: Move initialization logic to `init.ts`.
@@ -51,7 +51,7 @@ export function new_noun_card(
         fr,
         plural: (typeof plural === "undefined") ? fr + "s" : plural,
         en,
-        tags: new Set(tags)
+        tags
     };
 }
 
@@ -114,7 +114,7 @@ export function new_verb_card(
         id,
         fr,
         en,
-        tags: new Set(tags),
+        tags,
     };
 }
 /**
@@ -281,7 +281,7 @@ export function new_adjective_card(
         id,
         fr,
         en,
-        tags: new Set(tags)
+        tags
     };
 }
 
@@ -332,7 +332,7 @@ function new_phrase_card(id: number, fr: string, en: string[], tags: string[]): 
         id,
         fr,
         en,
-        tags: new Set(tags),
+        tags,
         pos: "phrase"
     };
 }
@@ -341,7 +341,7 @@ function new_other_card(id: number, fr: string, en: string[], tags: string[]): O
         id,
         fr,
         en,
-        tags: new Set(tags),
+        tags,
         pos: "other"
     };
 }

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { CHAT, SOEUR, PARLER, CHOISIR, VENDRE, PETIT, SURPRIS, BEAU, CALME } from "#lib/tests/mock-data";
+import { CHAT, SOEUR, PARLER, CHOISIR, VENDRE, PETIT, SURPRIS, BEAU, CALME } from "#lib/tests/mock-data.ts";
 
 test("Plural noun initialization", () => {
     expect(CHAT.plural).toBe("chats");

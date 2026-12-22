@@ -1,6 +1,6 @@
-import { pick_random } from "#lib/utils";
+import { pick_random } from "#lib/utils.ts";
 import { globalDeck } from "./deck.svelte";
-import { ALL_PRONOUNS, ALL_TENSES, type FlashCard, type NounCard, type Pronoun, type Tense, type VerbCard } from "./schema";
+import { ALL_PRONOUNS, ALL_TENSES, type FlashCard, type NounCard, type Pronoun, type Tense, type VerbCard } from "./schema.ts";
 
 type TranslationDirection = "fr-en" | "en-fr";
 
@@ -225,7 +225,7 @@ export class QuestionGenerator {
         if (cards.length === 0) throw new RangeError("The deck is empty.");
         const cardCandidates = cards.filter(c =>
             this.filters.tags.size === 0
-            || this.filters.tags.intersection(c.tags).size !== 0
+            || this.filters.tags.intersection(new Set(c.tags)).size !== 0
         );
         if (cardCandidates.length === 0) throw new RangeError("No cards match the filter's tags.");
         const randCardIdx = Math.floor(Math.random() * cardCandidates.length);

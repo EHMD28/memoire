@@ -23,7 +23,7 @@ const BaseCardSchema = z.object({
     id: z.number(),
     fr: z.string(),
     en: z.array(z.string()),
-    tags: z.set(z.string()),
+    tags: z.array(z.string()),
 });
 
 const NounCardSchema = BaseCardSchema.extend({

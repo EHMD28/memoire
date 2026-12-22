@@ -79,7 +79,7 @@
             draft_card.id,
             draft_card.fr,
             draft_card.en,
-            Array.from(draft_card.tags),
+            draft_card.tags,
         );
     }
 
@@ -108,9 +108,7 @@
     }
 
     function get_sorted_tags(): string[] {
-        return Array.from(draft_card.tags).toSorted((a, b) =>
-            a.localeCompare(b),
-        );
+        return draft_card.tags.toSorted((a, b) => a.localeCompare(b));
     }
 
     function show_edit_tags_dialog() {
@@ -118,13 +116,7 @@
         edit_tags_dialog.showModal();
     }
 
-    function set_tag(tag: string, checked: boolean) {
-        const tags = new Set(draft_card.tags);
-        if (checked) tags.add(tag);
-        else tags.delete(tag);
-        draft_card.tags = tags; // reassigning triggers the UI update
-    }
-    /** Retrieves a list of all global and local tags. */
+    /** Retrieves a list of all unique global and local tags. */
     function get_all_tags(): string[] {
         const tags = globalDeck.get_all_tags();
         tags.push(...draft_card.tags);
@@ -149,9 +141,13 @@
 
     function add_new_tag() {
         const PROMPT = "Enter the name of the tag you would like to add.";
-        const response = window.prompt(PROMPT);
-        if (response !== null && response !== "") {
-            draft_card.tags.add(response.toLowerCase());
+        const response = window.prompt(PROMPT)?.toLowerCase();
+        if (
+            response &&
+            response !== "" &&
+            !draft_card.tags.includes(response)
+        ) {
+            draft_card.tags.push(response);
         }
     }
 
@@ -261,7 +257,7 @@
                         name="{tag}-cb"
                         id="{tag}-cb"
                         value={tag}
-                        onchange={(e) => set_tag(tag, e.currentTarget.checked)}
+                        bind:group={draft_card.tags}
                     />
                     <label for="{tag}-cb">{tag}</label>
                     <button

@@ -1,8 +1,8 @@
 <script lang="ts">
     import "#lib/components/edit/styles.css";
-    import { globalDeck } from "#lib/model/deck.svelte";
-    import { type TranslateMultipleChoiceQuestion } from "#lib/model/questions";
-    import { pick_random, shuffle } from "#lib/utils";
+    import { globalDeck } from "#lib/model/deck.svelte.ts";
+    import { type TranslateMultipleChoiceQuestion } from "#lib/model/questions.ts";
+    import { pick_random, shuffle } from "#lib/utils.ts";
     import "./styles.css";
 
     interface Props {

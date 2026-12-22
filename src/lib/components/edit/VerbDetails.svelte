@@ -3,8 +3,12 @@
         generate_regular_conjugations,
         is_regular_verb,
         new_conjugations,
-    } from "#lib/model/init";
-    import { ALL_TENSES, ALL_PRONOUNS, type VerbCard } from "#lib/model/schema";
+    } from "#lib/model/init.ts";
+    import {
+        ALL_TENSES,
+        ALL_PRONOUNS,
+        type VerbCard,
+    } from "#lib/model/schema.ts";
     import "./styles.css";
 
     interface Props {

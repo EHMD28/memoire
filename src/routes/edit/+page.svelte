@@ -1,7 +1,7 @@
 <script lang="ts">
     import TermCard from "#lib/components/edit/TermCard.svelte";
-    import { globalDeck } from "#lib/model/deck.svelte";
-    import { new_card, new_noun_card } from "#lib/model/init";
+    import { globalDeck } from "#lib/model/deck.svelte.ts";
+    import { new_card, new_noun_card } from "#lib/model/init.ts";
 
     let fileImportInput: HTMLInputElement;
     let importFiles: FileList | undefined = $state();

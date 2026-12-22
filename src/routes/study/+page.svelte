@@ -9,8 +9,8 @@
         TranslateMultipleFrToEnChoiceGenerator,
         TranslateWrittenEnToFrGenerator,
         TranslateWrittenFrToEnGenerator,
-    } from "#lib/model/questions";
-    import { CHAT } from "#lib/tests/mock-data";
+    } from "#lib/model/questions.ts";
+    import { CHAT } from "#lib/tests/mock-data.ts";
 
     // TEMP: FOR TESTING PURPOSES
     const q1 = TranslateWrittenFrToEnGenerator.generate(

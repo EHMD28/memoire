@@ -1,4 +1,4 @@
-import { DeckSchema, type DeckSchemaType as CardsList, type DeckSchemaType, type FlashCard } from "./schema";
+import { DeckSchema, type DeckSchemaType as CardsList, type DeckSchemaType, type FlashCard } from "./schema.ts";
 import * as z from "zod";
 
 const LOCAL_STORAGE_KEY = "MEMORIE:V1";
@@ -23,34 +23,18 @@ class Deck {
 
     parse_deck(text: string | null): DeckSchemaType {
         if (text !== null) {
-            const parsed = JSON.parse(text, this.parser_receiver);
+            const parsed = JSON.parse(text);
             const result = DeckSchema.parse(parsed);
             return result;
         }
         return [];
     }
 
-    parser_receiver(key: string, value: any): any {
-        if (key === "tags" && value instanceof Array) {
-            return new Set(value);
-        } else {
-            return value;
-        }
-    }
-
     /**
      * Serialize the deck as a string of JSON.
      */
     serialize_deck(): string {
-        return JSON.stringify($state.snapshot(this.cards), this.serializer_replacer);
-    }
-
-    serializer_replacer(key: string, value: any): any {
-        if (key === "tags" && value instanceof Set) {
-            return Array.from(value);
-        } else {
-            return value;
-        }
+        return JSON.stringify($state.snapshot(this.cards));
     }
 
     /**
@@ -77,7 +61,7 @@ class Deck {
      * Returns the set of all tags as lowercase strings.
      */
     get_all_tags(): string[] {
-        const all_tags = this.cards.flatMap(c => Array.from(c.tags));
+        const all_tags = this.cards.flatMap(c => c.tags);
         return all_tags.map(s => s.toLowerCase());
     }
 
@@ -115,11 +99,12 @@ class Deck {
      */
     update_tag(tag: string, new_value: string) {
         const tagLower = tag.toLowerCase();
-        this.cards = this.cards.map(function (card) {
-            const newTagsArr = Array.from(card.tags).map(t => (t === tagLower ? new_value.toLowerCase() : t));
+        const new_val = new_value.toLowerCase();
+        this.cards = this.cards.map(card => {
+            const tags = card.tags.map(t => (t === tagLower ? new_val : t));
             return {
                 ...card,
-                tags: new Set(newTagsArr)
+                tags
             }
         });
     }
@@ -138,7 +123,7 @@ class Deck {
      */
     remove_tag(tag: string) {
         for (const card of this.cards) {
-            card.tags = new Set(Array.from(card.tags).filter(t => t !== tag));
+            card.tags = card.tags.filter(t => t !== tag);
         }
     }
 
@@ -151,8 +136,7 @@ class Deck {
             this.cards[i].id = i;
             this.cards[i].en = this.cards[i].en.map(s => s.toLowerCase());
             this.cards[i].fr = this.cards[i].fr.toLowerCase();
-            const tagsArr = Array.from(this.cards[i].tags).map(s => s.toLowerCase());
-            this.cards[i].tags = new Set(tagsArr);
+            this.cards[i].tags = this.cards[i].tags.map(s => s.toLowerCase());
         }
     }
 

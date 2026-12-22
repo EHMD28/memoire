@@ -5,7 +5,7 @@
         TranslateWrittenEnToFrGenerator,
         TranslateWrittenFrToEnGenerator,
         type TranslateWrittenQuestion,
-    } from "#lib/model/questions";
+    } from "#lib/model/questions.ts";
 
     interface Props {
         question: TranslateWrittenQuestion;

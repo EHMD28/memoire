@@ -6,7 +6,7 @@
         TranslateWrittenFrToEnGenerator,
         type TranslateWrittenQuestion,
     } from "#lib/model/questions.ts";
-    import { unfocus } from "#lib/utils.ts";
+    import { clear_focus } from "#lib/utils.ts";
 
     interface Props {
         question: TranslateWrittenQuestion;
@@ -31,7 +31,7 @@
     function handle_key_input(ev: KeyboardEvent) {
         if (ev.key === "Enter") {
             check_answer();
-            unfocus();
+            clear_focus();
         }
     }
 

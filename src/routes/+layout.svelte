@@ -8,9 +8,9 @@
 
 <main class="dark">
     <h1><a href={resolve("/")}>Mémoire Study Tool</a></h1>
-    <a href={resolve("/edit")}>Edit Cards</a>
-    <a href={resolve("/study")}>Study</a>
-    <a href={resolve("/test")}>Test</a>
+    <a href={resolve('edit')}>Edit Cards</a>
+    <a href={resolve('study')}>Study</a>
+    <a href={resolve('test')}>Test</a>
     {@render children()}
 </main>
 

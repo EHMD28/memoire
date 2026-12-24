@@ -180,6 +180,7 @@ class Deck {
             const imported_deck = DeckSchema.parse(json);
             this.set_cards(imported_deck);
             this.normalize_cards();
+            this.persist_data();
             return true;
         } catch (err) {
             if (err instanceof SyntaxError) {

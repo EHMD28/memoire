@@ -12,7 +12,6 @@
         <a href={resolve("/")}>Home</a>
         <a href={resolve("edit")}>Edit Cards</a>
         <a href={resolve("study")}>Study</a>
-        <a href={resolve("test")}>Test</a>
     </div>
 </nav>
 <main class="dark">

@@ -1,4 +1,4 @@
-import { QuestionGenerator, type Question, type QuestionFilters } from "./questions";
+import { QuestionGenerator, type Question, type GeneratorFilters } from "./questions";
 
 interface QuestionState {
     /** The question being answered. */
@@ -11,7 +11,7 @@ class Session {
     generator: QuestionGenerator;
     questions: QuestionState[];
 
-    constructor(filters: QuestionFilters) {
+    constructor(filters: GeneratorFilters) {
         this.generator = new QuestionGenerator(filters);
         this.questions = []
     }

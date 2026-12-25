@@ -1,9 +1,9 @@
 import * as z from "zod";
 
 const NounGenderSchema = z.enum(["m", "f"]);
-export const ALL_PRONOUNS = ["je", "tu", "il", "nous", "vous", "ils"];
+export const ALL_PRONOUNS: readonly string[] = ["je", "tu", "il", "nous", "vous", "ils"];
 const PronounSchema = z.enum(ALL_PRONOUNS);
-export const ALL_TENSES = ["présent", "imparfait", "passé simple", "futur simple"];
+export const ALL_TENSES: readonly string[] = ["présent", "imparfait", "passé simple", "futur simple"];
 const TenseSchema = z.enum(ALL_TENSES);
 const AuxiliaryVerbSchema = z.enum(["avoir", "être"]);
 
@@ -76,3 +76,5 @@ export type OtherCard = z.infer<typeof OtherCardSchema>;
 export type FlashCard = z.infer<typeof FlashCardSchema>;
 export type PartOfSpeech = FlashCard["pos"];
 export type DeckSchemaType = z.infer<typeof DeckSchema>;
+
+export const ALL_POS: PartOfSpeech[] = ["noun", "verb", "adjective", "phrase", "other"];

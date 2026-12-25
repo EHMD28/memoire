@@ -58,11 +58,12 @@ class Deck {
     }
 
     /**
-     * Returns the set of all tags as lowercase strings.
+     * Returns the set of all unique tags as lowercase strings.
      */
     get_all_tags(): string[] {
         const all_tags = this.cards.flatMap(c => c.tags);
-        return all_tags.map(s => s.toLowerCase());
+        const unique_tags = Array.from(new Set(all_tags));
+        return unique_tags.map(s => s.toLowerCase());
     }
 
     get_all_fr_terms(): string[] {

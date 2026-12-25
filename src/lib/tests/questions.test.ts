@@ -14,8 +14,8 @@ import {
     TranslateWrittenEnToFrGenerator,
     TranslateWrittenFrToEnGenerator,
     check_translation,
-    new_question_filters,
-    type QuestionFilters,
+    new_generator_filters,
+    type GeneratorFilters,
 } from "#lib/model/questions.ts";
 
 
@@ -100,16 +100,16 @@ describe("translation generators", () => {
         });
 
         it.each(ALL_TEST_CARDS)("applies to every card type ($fr)", (card) => {
-            expect(gen.applies(card, new_question_filters())).toBe(true);
+            expect(gen.applies(card, new_generator_filters())).toBe(true);
         });
 
         it.each(ALL_TEST_CARDS)("generates a question with the right direction and card ($fr)", (card) => {
-            const q = gen.generate(card, new_question_filters());
+            const q = gen.generate(card, new_generator_filters());
             expect(q).toEqual({ kind, direction, card });
         });
 
         it("checks answers in its own direction", () => {
-            const q = gen.generate(PETIT, new_question_filters());
+            const q = gen.generate(PETIT, new_generator_filters());
             const good = direction === "fr-en" ? "small" : "petit";
             const bad = direction === "fr-en" ? "petit" : "small";
             expect(gen.check(q as any, good)).toBe(true);
@@ -127,19 +127,19 @@ describe("ConjugateGenerator", () => {
     });
 
     it.each(verbs)("applies to verbs ($fr)", (card) => {
-        expect(ConjugateGenerator.applies(card, new_question_filters())).toBe(true);
+        expect(ConjugateGenerator.applies(card, new_generator_filters())).toBe(true);
     });
 
     it.each(nonVerbs)("does not apply to non-verbs ($fr)", (card) => {
-        expect(ConjugateGenerator.applies(card, new_question_filters())).toBe(false);
+        expect(ConjugateGenerator.applies(card, new_generator_filters())).toBe(false);
     });
 
     it("throws when generating from a non-verb", () => {
-        expect(() => ConjugateGenerator.generate(CHAT, new_question_filters())).toThrow("Provided card is not a verb");
+        expect(() => ConjugateGenerator.generate(CHAT, new_generator_filters())).toThrow("Provided card is not a verb");
     });
 
     it("generates a question for the given verb", () => {
-        const q = ConjugateGenerator.generate(PARLER, new_question_filters());
+        const q = ConjugateGenerator.generate(PARLER, new_generator_filters());
         expect(q.kind).toBe("conjugate");
         expect(q.card).toBe(PARLER);
         expect(ALL_TENSES).toContain(q.tense);
@@ -149,7 +149,7 @@ describe("ConjugateGenerator", () => {
     it("only picks tenses and pronouns allowed by the filters", () => {
         const tense = ALL_TENSES[0];
         const pronoun = ALL_PRONOUNS[0];
-        const filters = new_question_filters({ tenses: new Set([tense]), pronouns: new Set([pronoun]) });
+        const filters = new_generator_filters({ tenses: new Set([tense]), pronouns: new Set([pronoun]) });
         for (let i = 0; i < 25; i++) {
             const q = ConjugateGenerator.generate(PARLER, filters);
             expect(q.tense).toBe(tense);
@@ -158,7 +158,7 @@ describe("ConjugateGenerator", () => {
     });
 
     it("can reach every filtered tense/pronoun (random pick covers the range)", () => {
-        const filters = new_question_filters();
+        const filters = new_generator_filters();
         const rand = vi.spyOn(Math, "random");
 
         rand.mockReturnValue(0);
@@ -205,27 +205,27 @@ describe("NounGenderGenerator", () => {
     });
 
     it.each([CHAT, SOEUR])("applies to nouns ($fr)", (card) => {
-        expect(NounGenderGenerator.applies(card, new_question_filters())).toBe(true);
+        expect(NounGenderGenerator.applies(card, new_generator_filters())).toBe(true);
     });
 
     it.each([PARLER, PETIT, BEAU])("does not apply to non-nouns ($fr)", (card) => {
-        expect(NounGenderGenerator.applies(card, new_question_filters())).toBe(false);
+        expect(NounGenderGenerator.applies(card, new_generator_filters())).toBe(false);
     });
 
     it("generates a question for the noun", () => {
-        expect(NounGenderGenerator.generate(CHAT, new_question_filters())).toEqual({ kind: "noun-gender", card: CHAT });
+        expect(NounGenderGenerator.generate(CHAT, new_generator_filters())).toEqual({ kind: "noun-gender", card: CHAT });
     });
 
     it("throws when generating from a non-noun", () => {
-        expect(() => NounGenderGenerator.generate(PARLER, new_question_filters())).toThrow("Provided card is not a noun");
+        expect(() => NounGenderGenerator.generate(PARLER, new_generator_filters())).toThrow("Provided card is not a noun");
     });
 
     it("checks the gender", () => {
-        const chat = NounGenderGenerator.generate(CHAT, new_question_filters());
+        const chat = NounGenderGenerator.generate(CHAT, new_generator_filters());
         expect(NounGenderGenerator.check(chat, "m")).toBe(true);
         expect(NounGenderGenerator.check(chat, "f")).toBe(false);
 
-        const soeur = NounGenderGenerator.generate(SOEUR, new_question_filters());
+        const soeur = NounGenderGenerator.generate(SOEUR, new_generator_filters());
         expect(NounGenderGenerator.check(soeur, "f")).toBe(true);
         expect(NounGenderGenerator.check(soeur, "m")).toBe(false);
         expect(NounGenderGenerator.check(soeur, "")).toBe(false);
@@ -234,7 +234,7 @@ describe("NounGenderGenerator", () => {
 
 describe("new_question_filters", () => {
     it("defaults to all kinds, all tenses, all pronouns, and no tags", () => {
-        const f = new_question_filters();
+        const f = new_generator_filters();
         expect(f.kinds).toEqual(new Set(["noun-gender", "conjugate", "translate-mc", "translate-written"]));
         expect(f.tags.size).toBe(0);
         expect(f.tenses).toEqual(new Set(ALL_TENSES));
@@ -242,23 +242,23 @@ describe("new_question_filters", () => {
     });
 
     it("lets individual options be overridden while keeping other defaults", () => {
-        const f = new_question_filters({ tags: new Set(["common"]), kinds: new Set(["conjugate"]) });
+        const f = new_generator_filters({ tags: new Set(["common"]), kinds: new Set(["conjugate"]) });
         expect(f.tags).toEqual(new Set(["common"]));
         expect(f.kinds).toEqual(new Set(["conjugate"]));
         expect(f.tenses).toEqual(new Set(ALL_TENSES));
     });
 
     it("returns a fresh object each call", () => {
-        const a = new_question_filters();
-        const b = new_question_filters();
+        const a = new_generator_filters();
+        const b = new_generator_filters();
         expect(a).not.toBe(b);
         expect(a.kinds).not.toBe(b.kinds);
     });
 });
 
 describe("QuestionGenerator", () => {
-    function make(opts: Partial<QuestionFilters> = {}, cards: readonly FlashCard[] = ALL_TEST_CARDS): QuestionGenerator {
-        return new QuestionGenerator(new_question_filters(opts), () => cards);
+    function make(opts: Partial<GeneratorFilters> = {}, cards: readonly FlashCard[] = ALL_TEST_CARDS): QuestionGenerator {
+        return new QuestionGenerator(new_generator_filters(opts), () => cards);
     }
 
     describe("generator selection", () => {
@@ -289,7 +289,7 @@ describe("QuestionGenerator", () => {
         });
 
         it("throws when the tag filter matches no cards", () => {
-            const qg = make(new_question_filters({ tags: new Set(["nonexistent"]) }));
+            const qg = make(new_generator_filters({ tags: new Set(["nonexistent"]) }));
             expect(() => qg.new_question()).toThrow("No cards match the filter's tags.");
         });
 
@@ -322,7 +322,7 @@ describe("QuestionGenerator", () => {
         it("respects tense and pronoun filters in generated conjugation questions", () => {
             const tense = ALL_TENSES[0];
             const pronoun = ALL_PRONOUNS[0];
-            const filters = new_question_filters({
+            const filters = new_generator_filters({
                 kinds: new Set(["conjugate"]),
                 tenses: new Set([tense]),
                 pronouns: new Set([pronoun]),

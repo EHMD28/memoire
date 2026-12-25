@@ -2,7 +2,8 @@ import { pick_random } from "#lib/utils.ts";
 import { globalDeck } from "./deck.svelte";
 import { ALL_PRONOUNS, ALL_TENSES, type FlashCard, type NounCard, type Pronoun, type Tense, type VerbCard } from "./schema.ts";
 
-type TranslationDirection = "fr-en" | "en-fr";
+export type TranslationDirection = "fr-en" | "en-fr";
+export const ALL_DIRECTIONS: TranslationDirection[] = ["fr-en", "en-fr"];
 
 export type TranslateWrittenQuestion = {
     kind: "translate-written";
@@ -29,14 +30,15 @@ export type NounGenderQuestion = {
 }
 
 export type Question = TranslateWrittenQuestion | TranslateMultipleChoiceQuestion | ConjugateQuestion | NounGenderQuestion;
-type QuestionKind = Question["kind"];
+export type QuestionKind = Question["kind"];
+export const ALL_QUESTION_KINDS: QuestionKind[] = ["translate-written", "translate-mc", "conjugate", "noun-gender"];
 
 interface QuestionGeneratorTemplate<Q extends Question = Question> {
     kind: Q["kind"],
     /** Returns true if the given card is applicable for this type of question (e.g., verb card for conjugation question). */
-    applies(card: FlashCard, filters: QuestionFilters): boolean;
+    applies(card: FlashCard, filters: GeneratorFilters): boolean;
     /** Generates a question of type `Q` using `card`. Only works if `applies()` returns true. */
-    generate(card: FlashCard, filters: QuestionFilters): Q;
+    generate(card: FlashCard, filters: GeneratorFilters): Q;
     /** Returns true if the answer is correct for the given question. Otherwise, returns false. */
     check(question: Q, answer: string): boolean;
 }
@@ -136,11 +138,11 @@ export const TranslateMultipleChoiceEnToFrGenerator: QuestionGeneratorTemplate<T
 
 export const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = {
     kind: "conjugate",
-    applies(card: FlashCard, filters: QuestionFilters): boolean {
+    applies(card: FlashCard, filters: GeneratorFilters): boolean {
         // TODO: Add check for verb conjugations
         return card.pos === "verb";
     },
-    generate(card: FlashCard, filters: QuestionFilters): ConjugateQuestion {
+    generate(card: FlashCard, filters: GeneratorFilters): ConjugateQuestion {
         if (card.pos !== "verb") throw new TypeError("Provided card is not a verb");
         const all_tenses = [...filters.tenses];
         // Check that every single pronoun for a given tense is a non-empty string.
@@ -150,7 +152,7 @@ export const ConjugateGenerator: QuestionGeneratorTemplate<ConjugateQuestion> = 
         return {
             kind: "conjugate",
             tense: pick_random(valid_tenses),
-            pronoun: pick_random([...filters.pronouns]),
+            pronoun: pick_random(ALL_PRONOUNS),
             card,
         }
     },
@@ -178,29 +180,29 @@ export const NounGenderGenerator: QuestionGeneratorTemplate<NounGenderQuestion> 
 };
 
 
-export interface QuestionFilters {
+export interface GeneratorFilters {
     kinds: Set<QuestionKind>;
+    direction: Set<TranslationDirection>;
     tags: Set<string>;
     tenses: Set<Tense>
-    pronouns: Set<Pronoun>
 }
 
-export function new_question_filters(opts: Partial<QuestionFilters> = {}): QuestionFilters {
+export function new_generator_filters(opts: Partial<GeneratorFilters> = {}): GeneratorFilters {
     return {
         kinds: opts.kinds ?? new Set(["noun-gender", "conjugate", "translate-mc", "translate-written"]),
+        direction: opts.direction ?? new Set(["fr-en", "en-fr"]),
         tags: opts.tags ?? new Set(),
         tenses: opts.tenses ?? new Set(ALL_TENSES),
-        pronouns: opts.pronouns ?? new Set(ALL_PRONOUNS),
     }
 }
 
 export class QuestionGenerator {
     generators: QuestionGeneratorTemplate[];
-    filters: QuestionFilters;
+    filters: GeneratorFilters;
     private get_cards: () => readonly FlashCard[]; // for testing purposes
 
     constructor(
-        filters: QuestionFilters = new_question_filters(),
+        filters: GeneratorFilters = new_generator_filters(),
         get_cards: () => readonly FlashCard[] = () => globalDeck.get_all_cards()
     ) {
         this.filters = filters;

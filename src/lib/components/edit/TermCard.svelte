@@ -158,6 +158,7 @@
 
 <div class="term-card dark">
     <div class="card-info">
+        <div>{idx + 1}.</div>
         <div>
             <label for="{idx}-fr-input">French</label>
             <input

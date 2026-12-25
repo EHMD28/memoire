@@ -22,14 +22,9 @@
     function add_card_to_deck() {
         globalDeck.upsert(new_noun_card(-1, "", [], [], "m", ""));
     }
-
-    function DEBUG() {
-        console.log(JSON.stringify(globalDeck.get_all_cards()));
-    }
 </script>
 
 <h2>Edit Cards</h2>
-<button type="button" onclick={DEBUG}>DEBUG</button>
 <div id="buttons-container">
     <button class="dark" type="button" onclick={download_deck}>
         Download Deck
@@ -91,6 +86,7 @@
     #term-cards-container {
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 20px;
     }
 

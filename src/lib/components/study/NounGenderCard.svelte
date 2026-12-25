@@ -1,18 +1,17 @@
 <script lang="ts">
     import "#lib/components/edit/styles.css";
-    import { globalDeck } from "#lib/model/deck.svelte.ts";
     import {
         NounGenderGenerator,
         type NounGenderQuestion,
     } from "#lib/model/questions.ts";
-    import { pick_random, shuffle } from "#lib/utils.ts";
     import "./styles.css";
 
     interface Props {
         question: NounGenderQuestion;
+        index: number;
     }
 
-    let { question }: Props = $props();
+    let { question, index }: Props = $props();
     const term = $derived(question.card.fr);
 
     let is_answered = $state(false);
@@ -46,7 +45,7 @@
 </script>
 
 <div class="question-card">
-    <p class="question-prompt">What is the gender of "{term}"?</p>
+    <p class="question-prompt">{index + 1}. What is the gender of "{term}"?</p>
     <div class="answers-container">
         <button
             type="button"

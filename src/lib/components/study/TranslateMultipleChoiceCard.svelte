@@ -11,9 +11,10 @@
 
     interface Props {
         question: TranslateMultipleChoiceQuestion;
+        index: number;
     }
 
-    let { question }: Props = $props();
+    let { question, index }: Props = $props();
 
     // The term in the language used when asking the question.
     const term = $derived(
@@ -84,7 +85,9 @@
 </script>
 
 <div class="question-card">
-    <p class="question-prompt">Translate "{term}" from {from} to {to}</p>
+    <p class="question-prompt">
+        {index + 1}. Translate "{term}" from {from} to {to}
+    </p>
     <div class="answers-container">
         {#each answer_opts as ans_opt}
             <button

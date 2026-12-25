@@ -9,9 +9,10 @@
 
     interface Props {
         question: ConjugateQuestion;
+        index: number;
     }
 
-    let { question }: Props = $props();
+    let { question, index }: Props = $props();
     const term = $derived(question.card.fr);
     const tense = $derived(question.tense);
     const pronoun = $derived(question.pronoun);
@@ -40,7 +41,7 @@
 
 <div class="question-card">
     <p class="question-prompt">
-        Conjugate "{term}" in the {tense} tense using the pronoun "{pronoun}"
+        {index + 1}. Conjugate "{term}" in the {tense} tense using the pronoun "{pronoun}"
     </p>
     <div class="question-card-inputs">
         <input

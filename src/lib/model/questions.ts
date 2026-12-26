@@ -51,14 +51,17 @@ interface QuestionGeneratorTemplate<Q extends Question = Question> {
 export function check_translation(card: FlashCard, direction: TranslationDirection, answer: string): boolean {
     answer = answer.trim().toLowerCase();
     if (direction === "fr-en") {
-        return card.en.some(v => answer === v.toLowerCase());
+        if (card.pos === "verb") {
+            return card.en.some(a => [a, `to ${a}`].includes(answer.toLowerCase()));
+        }
+        return card.en.some(a => answer === a.toLowerCase());
     } else {
         // TODO: Try an add support for h-muet.
         if (card.pos === "noun") {
             let with_pronoun = "";
             const vowels = ["a", "e", "i", "o", "u"];
             const fr_starts_with_vowel = vowels.some(v => v.localeCompare(card.fr[0], "en", { sensitivity: "base" }) === 0);
-            if (fr_starts_with_vowel) {
+            if (fr_starts_with_vowel || card.has_h_muet) {
                 with_pronoun = `l'${card.fr}`;
             } else {
                 const pronoun = card.gender === "m" ? "le" : "la";
@@ -66,7 +69,8 @@ export function check_translation(card: FlashCard, direction: TranslationDirecti
             }
             const valid_answers = [with_pronoun, card.fr];
             return valid_answers.some(v => answer === v.toLowerCase());
-        } else {
+        }
+        else {
             return answer === card.fr.toLowerCase();
         }
     }

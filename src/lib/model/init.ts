@@ -47,7 +47,7 @@ export function new_noun_card(
     return {
         pos: "noun",
         gender,
-        id,
+        index: id,
         fr,
         plural: (typeof plural === "undefined") ? fr + "s" : plural,
         en,
@@ -111,7 +111,7 @@ export function new_verb_card(
         aux_verb,
         conjugations,
         reflexive: false,
-        id,
+        index: id,
         fr,
         en,
         tags,
@@ -278,7 +278,7 @@ export function new_adjective_card(
     return {
         pos: "adjective",
         forms,
-        id,
+        index: id,
         fr,
         en,
         tags
@@ -329,7 +329,7 @@ export function generate_regular_adjective_forms(ms: string): AdjectiveForms {
 }
 function new_phrase_card(id: number, fr: string, en: string[], tags: string[]): PhraseCard {
     return {
-        id,
+        index: id,
         fr,
         en,
         tags,
@@ -338,7 +338,7 @@ function new_phrase_card(id: number, fr: string, en: string[], tags: string[]): 
 }
 function new_other_card(id: number, fr: string, en: string[], tags: string[]): OtherCard {
     return {
-        id,
+        index: id,
         fr,
         en,
         tags,

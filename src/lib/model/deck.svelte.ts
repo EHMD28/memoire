@@ -41,7 +41,7 @@ class Deck {
      * Returns the card with the matching ID. If none are found, this function return undefined.
     */
     get_card(id: number): FlashCard | undefined {
-        return this.cards.find(c => c.id == id);
+        return this.cards.find(c => c.index == id);
     }
 
     get_all_cards(): CardsList {
@@ -85,7 +85,7 @@ class Deck {
      * Updates the card in the deck if there is one with a matching ID, otherwise inserts a new card at the end.
      */
     upsert(card: FlashCard) {
-        const idx = this.cards.findIndex(c => c.id == card.id);
+        const idx = this.cards.findIndex(c => c.index == card.index);
         if (idx == -1) {
             this.cards.push(card);
         } else {
@@ -114,7 +114,7 @@ class Deck {
      * Removes the card with the matching ID, if it is present.
      */
     remove_by_id(id: number) {
-        this.cards = this.cards.filter(c => c.id !== id);
+        this.cards = this.cards.filter(c => c.index !== id);
         this.normalize_cards();
         this.persist_data();
     }
@@ -134,7 +134,7 @@ class Deck {
      */
     normalize_cards() {
         for (let i = 0; i < this.cards.length; i++) {
-            this.cards[i].id = i;
+            this.cards[i].index = i;
             this.cards[i].en = this.cards[i].en.map(s => s.toLowerCase());
             this.cards[i].fr = this.cards[i].fr.toLowerCase();
             this.cards[i].tags = this.cards[i].tags.map(s => s.toLowerCase());

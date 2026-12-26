@@ -13,8 +13,16 @@
 
     function add_new_question() {
         let new_question = generator.new_question();
+        const MAX_TRIES = 50;
+        let try_count = 1;
         while (!is_unique_question(new_question)) {
+            if (try_count >= MAX_TRIES) break;
             new_question = generator.new_question();
+            try_count++;
+        }
+        if (try_count === MAX_TRIES) {
+            window.alert("Every type of question has already been answered.");
+            return;
         }
         questions.push(new_question);
     }
@@ -28,7 +36,7 @@
     {#each questions as question, index}
         <QuestionCard {question} {index} />
     {/each}
-    <button type="button" onclick={add_new_question}>New Question +</button>
+    <button type="button" onclick={add_new_question}> New Question + </button>
 </div>
 
 <style>

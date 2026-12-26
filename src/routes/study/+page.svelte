@@ -93,6 +93,8 @@
                 />
                 <label for={tag}>{tag}</label>
             </div>
+        {:else}
+            <p>none</p>
         {/each}
     </div>
     <h2>Verb Tenses</h2>

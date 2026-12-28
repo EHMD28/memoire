@@ -1,0 +1,107 @@
+[
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 0,
+        "fr": "chat",
+        "plural": "chats",
+        "en": [
+            "cat"
+        ],
+        "tags": [
+            "common",
+            "animal"
+        ],
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 1,
+        "fr": "hôpital",
+        "plural": "hôpitaux",
+        "en": [
+            "hospital"
+        ],
+        "tags": [],
+        "has_h_muet": true
+    },
+    {
+        "pos": "verb",
+        "aux_verb": "avoir",
+        "conjugations": {
+            "présent": {
+                "je": "parle",
+                "tu": "parles",
+                "il": "parle",
+                "nous": "parlons",
+                "vous": "parlez",
+                "ils": "parlent"
+            },
+            "imparfait": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "passé simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            },
+            "futur simple": {
+                "je": "",
+                "tu": "",
+                "il": "",
+                "vous": "",
+                "nous": "",
+                "ils": ""
+            }
+        },
+        "reflexive": false,
+        "index": 2,
+        "fr": "parler",
+        "en": [
+            "speak"
+        ],
+        "tags": []
+    },
+    {
+        "pos": "adjective",
+        "forms": {
+            "ms": "petit",
+            "fs": "petite",
+            "mp": "petits",
+            "fp": "petites"
+        },
+        "index": 3,
+        "fr": "petit",
+        "en": [
+            "small"
+        ],
+        "tags": []
+    },
+    {
+        "index": 4,
+        "fr": "bon nuit",
+        "en": [
+            "good night"
+        ],
+        "tags": [],
+        "pos": "phrase"
+    },
+    {
+        "index": 5,
+        "fr": "parfois",
+        "en": [
+            "sometimes"
+        ],
+        "tags": [],
+        "pos": "other"
+    }
+]

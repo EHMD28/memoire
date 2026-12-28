@@ -2,9 +2,9 @@ import { type FlashCard } from "#lib/model/schema.ts";
 import { generate_regular_conjugations, new_adjective_card, new_conjugations, new_noun_card, new_verb_card } from "#lib/model/init.ts";
 
 /* Nouns */
-export const CHAT = new_noun_card(0, "chat", ["cat"], ["common", "animal"], "m");
-export const SOEUR = new_noun_card(0, "sœur", ["sister"], ["common", "family"], "f");
-export const AMI = new_noun_card(0, "ami", ["friend"], ["common"], "m");
+export const CHAT = new_noun_card(0, "chat", ["cat"], ["common", "animal"], "m", false);
+export const SOEUR = new_noun_card(0, "sœur", ["sister"], ["common", "family"], "f", false);
+export const AMI = new_noun_card(0, "ami", ["friend"], ["common"], "m", false);
 
 /* Verbs */
 export const PARLER = new_verb_card(0, "parler", ["speak"], ["common"], generate_regular_conjugations("parler"));

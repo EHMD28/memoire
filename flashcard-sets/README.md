@@ -1,0 +1,1 @@
+This directory contains example flashcard sets you can use for studying. The terms in the [`fr-1101-osu.json`](./fr-1101-osu.json) set were copied from a Quizlet I made when I took French 1101.21 at the Ohio State University.

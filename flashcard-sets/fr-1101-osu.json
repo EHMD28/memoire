@@ -1,0 +1,4912 @@
+[
+    {
+        "pos": "other",
+        "index": 0,
+        "fr": "à",
+        "en": [
+            "at"
+        ],
+        "tags": [
+            "preposition"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 1,
+        "fr": "à côté de",
+        "en": [
+            "next to"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 2,
+        "fr": "à droite de",
+        "en": [
+            "to the right of"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 3,
+        "fr": "à gauche de",
+        "en": [
+            "to the left of"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 4,
+        "fr": "à la vapeur",
+        "en": [
+            "steamed"
+        ],
+        "tags": [
+            "food"
+        ]
+    },
+    {
+        "pos": "verb",
+        "index": 5,
+        "fr": "adorer",
+        "en": [
+            "adore"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "adore",
+                "tu": "adores",
+                "il": "adore",
+                "nous": "adorons",
+                "vous": "adorez",
+                "ils": "adorent"
+            },
+            "imparfait": {
+                "je": "adorais",
+                "tu": "adorais",
+                "il": "adorait",
+                "nous": "adorions",
+                "vous": "adoriez",
+                "ils": "adoraient"
+            },
+            "passé simple": {
+                "je": "adorai",
+                "tu": "adoras",
+                "il": "adora",
+                "nous": "adorâmes",
+                "vous": "adorâtes",
+                "ils": "adorèrent"
+            },
+            "futur simple": {
+                "je": "adorerai",
+                "tu": "adoreras",
+                "il": "adorera",
+                "nous": "adorerons",
+                "vous": "adorerez",
+                "ils": "adoreront"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 6,
+        "fr": "aigre",
+        "en": [
+            "sour"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "aigre",
+            "fs": "aigre",
+            "mp": "aigres",
+            "fp": "aigres"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 7,
+        "fr": "aimer bien",
+        "en": [
+            "like"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "aime bien",
+                "tu": "aimes bien",
+                "il": "aime bien",
+                "nous": "aimons bien",
+                "vous": "aimez bien",
+                "ils": "aiment bien"
+            },
+            "imparfait": {
+                "je": "aimais bien",
+                "tu": "aimais bien",
+                "il": "aimait bien",
+                "nous": "aimions bien",
+                "vous": "aimiez bien",
+                "ils": "aimaient bien"
+            },
+            "passé simple": {
+                "je": "aimai bien",
+                "tu": "aimas bien",
+                "il": "aima bien",
+                "nous": "aimâmes bien",
+                "vous": "aimâtes bien",
+                "ils": "aimèrent bien"
+            },
+            "futur simple": {
+                "je": "aimerai bien",
+                "tu": "aimeras bien",
+                "il": "aimera bien",
+                "nous": "aimerons bien",
+                "vous": "aimerez bien",
+                "ils": "aimeront bien"
+            }
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 8,
+        "fr": "aimer mieux",
+        "en": [
+            "prefer"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "aime mieux",
+                "tu": "aimes mieux",
+                "il": "aime mieux",
+                "nous": "aimons mieux",
+                "vous": "aimez mieux",
+                "ils": "aiment mieux"
+            },
+            "imparfait": {
+                "je": "aimais mieux",
+                "tu": "aimais mieux",
+                "il": "aimait mieux",
+                "nous": "aimions mieux",
+                "vous": "aimiez mieux",
+                "ils": "aimaient mieux"
+            },
+            "passé simple": {
+                "je": "aimai mieux",
+                "tu": "aimas mieux",
+                "il": "aima mieux",
+                "nous": "aimâmes mieux",
+                "vous": "aimâtes mieux",
+                "ils": "aimèrent mieux"
+            },
+            "futur simple": {
+                "je": "aimerai mieux",
+                "tu": "aimeras mieux",
+                "il": "aimera mieux",
+                "nous": "aimerons mieux",
+                "vous": "aimerez mieux",
+                "ils": "aimeront mieux"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 9,
+        "fr": "amer",
+        "en": [
+            "bitter"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "amer",
+            "fs": "amère",
+            "mp": "amers",
+            "fp": "amères"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 10,
+        "fr": "amusant",
+        "en": [
+            "funny"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "amusant",
+            "fs": "amusante",
+            "mp": "amusants",
+            "fp": "amusantes"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 11,
+        "fr": "assez",
+        "en": [
+            "enough"
+        ],
+        "tags": [
+            "adverb"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 12,
+        "fr": "au coin de",
+        "en": [
+            "on the corner of"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 13,
+        "fr": "au four",
+        "en": [
+            "baked"
+        ],
+        "tags": [
+            "food"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 14,
+        "fr": "avec",
+        "en": [
+            "with"
+        ],
+        "tags": [
+            "preposition"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 15,
+        "fr": "beaucoup",
+        "en": [
+            "a lot"
+        ],
+        "tags": [
+            "adverb"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 16,
+        "fr": "blanc",
+        "en": [
+            "white"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "blanc",
+            "fs": "blanche",
+            "mp": "blancs",
+            "fp": "blanches"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 17,
+        "fr": "bleu",
+        "en": [
+            "blue"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "bleu",
+            "fs": "bleue",
+            "mp": "bleus",
+            "fp": "bleues"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 18,
+        "fr": "brillant",
+        "en": [
+            "brilliant"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "brillant",
+            "fs": "brillante",
+            "mp": "brillants",
+            "fp": "brillantes"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 19,
+        "fr": "chanter",
+        "en": [
+            "sing"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "chante",
+                "tu": "chantes",
+                "il": "chante",
+                "nous": "chantons",
+                "vous": "chantez",
+                "ils": "chantent"
+            },
+            "imparfait": {
+                "je": "chantais",
+                "tu": "chantais",
+                "il": "chantait",
+                "nous": "chantions",
+                "vous": "chantiez",
+                "ils": "chantaient"
+            },
+            "passé simple": {
+                "je": "chantai",
+                "tu": "chantas",
+                "il": "chanta",
+                "nous": "chantâmes",
+                "vous": "chantâtes",
+                "ils": "chantèrent"
+            },
+            "futur simple": {
+                "je": "chanterai",
+                "tu": "chanteras",
+                "il": "chantera",
+                "nous": "chanterons",
+                "vous": "chanterez",
+                "ils": "chanteront"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 20,
+        "fr": "charmant",
+        "en": [
+            "charming"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "charmant",
+            "fs": "charmante",
+            "mp": "charmants",
+            "fp": "charmantes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 21,
+        "fr": "châtain",
+        "en": [
+            "brown-haired"
+        ],
+        "tags": [
+            "color",
+            "description"
+        ],
+        "forms": {
+            "ms": "châtain",
+            "fs": "châtaine",
+            "mp": "châtains",
+            "fp": "châtaines"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 22,
+        "fr": "chaud",
+        "en": [
+            "hot"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "chaud",
+            "fs": "chaude",
+            "mp": "chauds",
+            "fp": "chaudes"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 23,
+        "fr": "chercher",
+        "en": [
+            "look for"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "cherche",
+                "tu": "cherches",
+                "il": "cherche",
+                "nous": "cherchons",
+                "vous": "cherchez",
+                "ils": "cherchent"
+            },
+            "imparfait": {
+                "je": "cherchais",
+                "tu": "cherchais",
+                "il": "cherchait",
+                "nous": "cherchions",
+                "vous": "cherchiez",
+                "ils": "cherchaient"
+            },
+            "passé simple": {
+                "je": "cherchai",
+                "tu": "cherchas",
+                "il": "chercha",
+                "nous": "cherchâmes",
+                "vous": "cherchâtes",
+                "ils": "cherchèrent"
+            },
+            "futur simple": {
+                "je": "chercherai",
+                "tu": "chercheras",
+                "il": "cherchera",
+                "nous": "chercherons",
+                "vous": "chercherez",
+                "ils": "chercheront"
+            }
+        }
+    },
+    {
+        "pos": "other",
+        "index": 24,
+        "fr": "cinq",
+        "en": [
+            "five"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 25,
+        "fr": "cinquante",
+        "en": [
+            "fifty"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 26,
+        "fr": "combien de",
+        "en": [
+            "how many"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 27,
+        "fr": "comment",
+        "en": [
+            "how"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 28,
+        "fr": "content",
+        "en": [
+            "happy"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "content",
+            "fs": "contente",
+            "mp": "contents",
+            "fp": "contentes"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 29,
+        "fr": "danser",
+        "en": [
+            "dance"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "danse",
+                "tu": "danses",
+                "il": "danse",
+                "nous": "dansons",
+                "vous": "dansez",
+                "ils": "dansent"
+            },
+            "imparfait": {
+                "je": "dansais",
+                "tu": "dansais",
+                "il": "dansait",
+                "nous": "dansions",
+                "vous": "dansiez",
+                "ils": "dansaient"
+            },
+            "passé simple": {
+                "je": "dansai",
+                "tu": "dansas",
+                "il": "dansa",
+                "nous": "dansâmes",
+                "vous": "dansâtes",
+                "ils": "dansèrent"
+            },
+            "futur simple": {
+                "je": "danserai",
+                "tu": "danseras",
+                "il": "dansera",
+                "nous": "danserons",
+                "vous": "danserez",
+                "ils": "danseront"
+            }
+        }
+    },
+    {
+        "pos": "other",
+        "index": 30,
+        "fr": "de",
+        "en": [
+            "from"
+        ],
+        "tags": [
+            "preposition"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 31,
+        "fr": "derrière",
+        "en": [
+            "behind"
+        ],
+        "tags": [
+            "preposition",
+            "direction"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 32,
+        "fr": "céréale",
+        "en": [
+            "cereal"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "céréales",
+        "has_h_muet": false
+    },
+    {
+        "pos": "verb",
+        "index": 33,
+        "fr": "détester",
+        "en": [
+            "hate"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "déteste",
+                "tu": "détestes",
+                "il": "déteste",
+                "nous": "détestons",
+                "vous": "détestez",
+                "ils": "détestent"
+            },
+            "imparfait": {
+                "je": "détestais",
+                "tu": "détestais",
+                "il": "détestait",
+                "nous": "détestions",
+                "vous": "détestiez",
+                "ils": "détestaient"
+            },
+            "passé simple": {
+                "je": "détestai",
+                "tu": "détestas",
+                "il": "détesta",
+                "nous": "détestâmes",
+                "vous": "détestâtes",
+                "ils": "détestèrent"
+            },
+            "futur simple": {
+                "je": "détesterai",
+                "tu": "détesteras",
+                "il": "détestera",
+                "nous": "détesterons",
+                "vous": "détesterez",
+                "ils": "détesteront"
+            }
+        }
+    },
+    {
+        "pos": "other",
+        "index": 34,
+        "fr": "deux",
+        "en": [
+            "two"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 35,
+        "fr": "deux heures",
+        "en": [
+            "2:00"
+        ],
+        "tags": [
+            "time"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 36,
+        "fr": "deux heures douze",
+        "en": [
+            "2:12"
+        ],
+        "tags": [
+            "time"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 37,
+        "fr": "deux heures et demie",
+        "en": [
+            "2:30"
+        ],
+        "tags": [
+            "time"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 38,
+        "fr": "deux heures et quart",
+        "en": [
+            "2:15"
+        ],
+        "tags": [
+            "time"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 39,
+        "fr": "devant",
+        "en": [
+            "in front of"
+        ],
+        "tags": [
+            "preposition",
+            "direction"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 40,
+        "fr": "dimanche",
+        "en": [
+            "Sunday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "dimanches",
+        "has_h_muet": false
+    },
+    {
+        "pos": "other",
+        "index": 41,
+        "fr": "dix",
+        "en": [
+            "ten"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 42,
+        "fr": "dix-huit",
+        "en": [
+            "eighteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 43,
+        "fr": "dix-neuf",
+        "en": [
+            "nineteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 44,
+        "fr": "dix-sept",
+        "en": [
+            "seventeen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 45,
+        "fr": "doué",
+        "en": [
+            "talented"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "doué",
+            "fs": "douée",
+            "mp": "doués",
+            "fp": "douées"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 46,
+        "fr": "douze",
+        "en": [
+            "twelve"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 47,
+        "fr": "embêtant",
+        "en": [
+            "annoying"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "embêtant",
+            "fs": "embêtante",
+            "mp": "embêtants",
+            "fp": "embêtantes"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 48,
+        "fr": "en",
+        "en": [
+            "in"
+        ],
+        "tags": [
+            "preposition"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 49,
+        "fr": "en face de",
+        "en": [
+            "across from"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 50,
+        "fr": "entre",
+        "en": [
+            "between"
+        ],
+        "tags": [
+            "preposition",
+            "direction"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 51,
+        "fr": "épicé",
+        "en": [
+            "spicy"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "épicé",
+            "fs": "épicée",
+            "mp": "épicés",
+            "fp": "épicées"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 52,
+        "fr": "être à l'heure",
+        "en": [
+            "be on time"
+        ],
+        "tags": [
+            "time"
+        ],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "suis à l'heure",
+                "tu": "es à l'heure",
+                "il": "est à l'heure",
+                "nous": "sommes à l'heure",
+                "vous": "êtes à l'heure",
+                "ils": "sont à l'heure"
+            },
+            "imparfait": {
+                "je": "étais à l'heure",
+                "tu": "étais à l'heure",
+                "il": "était à l'heure",
+                "nous": "étions à l'heure",
+                "vous": "étiez à l'heure",
+                "ils": "étaient à l'heure"
+            },
+            "passé simple": {
+                "je": "fus à l'heure",
+                "tu": "fus à l'heure",
+                "il": "fut à l'heure",
+                "nous": "fûmes à l'heure",
+                "vous": "fûtes à l'heure",
+                "ils": "furent à l'heure"
+            },
+            "futur simple": {
+                "je": "serai à l'heure",
+                "tu": "seras à l'heure",
+                "il": "sera à l'heure",
+                "nous": "serons à l'heure",
+                "vous": "serez à l'heure",
+                "ils": "seront à l'heure"
+            }
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 53,
+        "fr": "être en avance",
+        "en": [
+            "be early"
+        ],
+        "tags": [
+            "time"
+        ],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "suis en avance",
+                "tu": "es en avance",
+                "il": "est en avance",
+                "nous": "sommes en avance",
+                "vous": "êtes en avance",
+                "ils": "sont en avance"
+            },
+            "imparfait": {
+                "je": "étais en avance",
+                "tu": "étais en avance",
+                "il": "était en avance",
+                "nous": "étions en avance",
+                "vous": "étiez en avance",
+                "ils": "étaient en avance"
+            },
+            "passé simple": {
+                "je": "fus en avance",
+                "tu": "fus en avance",
+                "il": "fut en avance",
+                "nous": "fûmes en avance",
+                "vous": "fûtes en avance",
+                "ils": "furent en avance"
+            },
+            "futur simple": {
+                "je": "serai en avance",
+                "tu": "seras en avance",
+                "il": "sera en avance",
+                "nous": "serons en avance",
+                "vous": "serez en avance",
+                "ils": "seront en avance"
+            }
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 54,
+        "fr": "être en retard",
+        "en": [
+            "be late"
+        ],
+        "tags": [
+            "time"
+        ],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "suis en retard",
+                "tu": "es en retard",
+                "il": "est en retard",
+                "nous": "sommes en retard",
+                "vous": "êtes en retard",
+                "ils": "sont en retard"
+            },
+            "imparfait": {
+                "je": "étais en retard",
+                "tu": "étais en retard",
+                "il": "était en retard",
+                "nous": "étions en retard",
+                "vous": "étiez en retard",
+                "ils": "étaient en retard"
+            },
+            "passé simple": {
+                "je": "fus en retard",
+                "tu": "fus en retard",
+                "il": "fut en retard",
+                "nous": "fûmes en retard",
+                "vous": "fûtes en retard",
+                "ils": "furent en retard"
+            },
+            "futur simple": {
+                "je": "serai en retard",
+                "tu": "seras en retard",
+                "il": "sera en retard",
+                "nous": "serons en retard",
+                "vous": "serez en retard",
+                "ils": "seront en retard"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 55,
+        "fr": "fascinant",
+        "en": [
+            "fascinating"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "fascinant",
+            "fs": "fascinante",
+            "mp": "fascinants",
+            "fp": "fascinantes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 56,
+        "fr": "faux",
+        "en": [
+            "false"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "faux",
+            "fs": "fausse",
+            "mp": "faux",
+            "fp": "fausses"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 57,
+        "fr": "frais",
+        "en": [
+            "cool"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "frais",
+            "fs": "fraîche",
+            "mp": "frais",
+            "fp": "fraîches"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 58,
+        "fr": "froid",
+        "en": [
+            "cold"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "froid",
+            "fs": "froide",
+            "mp": "froids",
+            "fp": "froides"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 59,
+        "fr": "gentil",
+        "en": [
+            "kind"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "gentil",
+            "fs": "gentille",
+            "mp": "gentils",
+            "fp": "gentilles"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 60,
+        "fr": "grillé",
+        "en": [
+            "grilled"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "grillé",
+            "fs": "grillée",
+            "mp": "grillés",
+            "fp": "grillées"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 61,
+        "fr": "gris",
+        "en": [
+            "gray"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "gris",
+            "fs": "grise",
+            "mp": "gris",
+            "fp": "grises"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 62,
+        "fr": "habiller",
+        "en": [
+            "dress"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "habille",
+                "tu": "habilles",
+                "il": "habille",
+                "nous": "habillons",
+                "vous": "habillez",
+                "ils": "habillent"
+            },
+            "imparfait": {
+                "je": "habillais",
+                "tu": "habillais",
+                "il": "habillait",
+                "nous": "habillions",
+                "vous": "habilliez",
+                "ils": "habillaient"
+            },
+            "passé simple": {
+                "je": "habillai",
+                "tu": "habillas",
+                "il": "habilla",
+                "nous": "habillâmes",
+                "vous": "habillâtes",
+                "ils": "habillèrent"
+            },
+            "futur simple": {
+                "je": "habillerai",
+                "tu": "habilleras",
+                "il": "habillera",
+                "nous": "habillerons",
+                "vous": "habillerez",
+                "ils": "habilleront"
+            }
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 63,
+        "fr": "habiter",
+        "en": [
+            "live in"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "habite",
+                "tu": "habites",
+                "il": "habite",
+                "nous": "habitons",
+                "vous": "habitez",
+                "ils": "habitent"
+            },
+            "imparfait": {
+                "je": "habitais",
+                "tu": "habitais",
+                "il": "habitait",
+                "nous": "habitions",
+                "vous": "habitiez",
+                "ils": "habitaient"
+            },
+            "passé simple": {
+                "je": "habitai",
+                "tu": "habitas",
+                "il": "habita",
+                "nous": "habitâmes",
+                "vous": "habitâtes",
+                "ils": "habitèrent"
+            },
+            "futur simple": {
+                "je": "habiterai",
+                "tu": "habiteras",
+                "il": "habitera",
+                "nous": "habiterons",
+                "vous": "habiterez",
+                "ils": "habiteront"
+            }
+        }
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 64,
+        "fr": "heure",
+        "en": [
+            "hour"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "heures",
+        "has_h_muet": true
+    },
+    {
+        "pos": "other",
+        "index": 65,
+        "fr": "huit",
+        "en": [
+            "eight"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 66,
+        "fr": "impatient",
+        "en": [
+            "impatient"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "impatient",
+            "fs": "impatiente",
+            "mp": "impatients",
+            "fp": "impatientes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 67,
+        "fr": "important",
+        "en": [
+            "important"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "important",
+            "fs": "importante",
+            "mp": "importants",
+            "fp": "importantes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 68,
+        "fr": "indépendant",
+        "en": [
+            "independent"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "indépendant",
+            "fs": "indépendante",
+            "mp": "indépendants",
+            "fp": "indépendantes"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 69,
+        "fr": "inquiéter",
+        "en": [
+            "worry"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "inquiète",
+                "tu": "inquiètes",
+                "il": "inquiète",
+                "nous": "inquiétons",
+                "vous": "inquiétez",
+                "ils": "inquiètent"
+            },
+            "imparfait": {
+                "je": "inquiétais",
+                "tu": "inquiétais",
+                "il": "inquiétait",
+                "nous": "inquiétions",
+                "vous": "inquiétiez",
+                "ils": "inquiétaient"
+            },
+            "passé simple": {
+                "je": "inquiétai",
+                "tu": "inquiétas",
+                "il": "inquiéta",
+                "nous": "inquiétâmes",
+                "vous": "inquiétâtes",
+                "ils": "inquiétèrent"
+            },
+            "futur simple": {
+                "je": "inquiéterai",
+                "tu": "inquiéteras",
+                "il": "inquiétera",
+                "nous": "inquiéterons",
+                "vous": "inquiéterez",
+                "ils": "inquiéteront"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 70,
+        "fr": "intelligent",
+        "en": [
+            "intelligent"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "intelligent",
+            "fs": "intelligente",
+            "mp": "intelligents",
+            "fp": "intelligentes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 71,
+        "fr": "intéressant",
+        "en": [
+            "interesting"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "intéressant",
+            "fs": "intéressante",
+            "mp": "intéressants",
+            "fp": "intéressantes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 72,
+        "fr": "jaune",
+        "en": [
+            "yellow"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "jaune",
+            "fs": "jaune",
+            "mp": "jaunes",
+            "fp": "jaunes"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 73,
+        "fr": "je",
+        "en": [
+            "I"
+        ],
+        "tags": [
+            "pronoun"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 74,
+        "fr": "jeudi",
+        "en": [
+            "Thursday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "jeudis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 75,
+        "fr": "agneau",
+        "en": [
+            "lamb"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "agneaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 76,
+        "fr": "anglais",
+        "en": [
+            "English"
+        ],
+        "tags": [
+            "school",
+            "language"
+        ],
+        "plural": "anglais",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 77,
+        "fr": "après-midi",
+        "en": [
+            "afternoon"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "après-midi",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 78,
+        "fr": "automne",
+        "en": [
+            "autumn",
+            "fall"
+        ],
+        "tags": [
+            "time",
+            "season"
+        ],
+        "plural": "automnes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 79,
+        "fr": "eau minérale",
+        "en": [
+            "mineral water"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "eaux minérales",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 80,
+        "fr": "école",
+        "en": [
+            "school"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "écoles",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 81,
+        "fr": "espagnol",
+        "en": [
+            "Spanish"
+        ],
+        "tags": [
+            "school",
+            "language"
+        ],
+        "plural": "espagnols",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 82,
+        "fr": "été",
+        "en": [
+            "summer"
+        ],
+        "tags": [
+            "time",
+            "season"
+        ],
+        "plural": "étés",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 83,
+        "fr": "hiver",
+        "en": [
+            "winter"
+        ],
+        "tags": [
+            "time",
+            "season"
+        ],
+        "plural": "hivers",
+        "has_h_muet": true
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 84,
+        "fr": "huile d'olive",
+        "en": [
+            "olive oil"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "huiles d'olive",
+        "has_h_muet": true
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 85,
+        "fr": "informatique",
+        "en": [
+            "computer science"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "informatique",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 86,
+        "fr": "université",
+        "en": [
+            "university"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "universités",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 87,
+        "fr": "affiche",
+        "en": [
+            "poster"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "affiches",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 88,
+        "fr": "agrafeuse",
+        "en": [
+            "stapler"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "agrafeuses",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 89,
+        "fr": "bière",
+        "en": [
+            "beer"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "bières",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 90,
+        "fr": "calculatrice",
+        "en": [
+            "calculator"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "calculatrices",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 91,
+        "fr": "carte",
+        "en": [
+            "map"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "cartes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 92,
+        "fr": "chaise",
+        "en": [
+            "chair"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "chaises",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 93,
+        "fr": "confiture",
+        "en": [
+            "jam"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "confitures",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 94,
+        "fr": "craie",
+        "en": [
+            "chalk"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "craies",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 95,
+        "fr": "crème",
+        "en": [
+            "cream"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "crèmes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 96,
+        "fr": "examen",
+        "en": [
+            "exam"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "examens",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 97,
+        "fr": "fenêtre",
+        "en": [
+            "window"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "fenêtres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 98,
+        "fr": "feuille de papier",
+        "en": [
+            "sheet of paper"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "feuilles de papier",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 99,
+        "fr": "glace",
+        "en": [
+            "ice cream"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "glaces",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 100,
+        "fr": "horloge",
+        "en": [
+            "clock"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "horloges",
+        "has_h_muet": true
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 101,
+        "fr": "nourriture",
+        "en": [
+            "food"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "nourritures",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 102,
+        "fr": "pizza",
+        "en": [
+            "pizza"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "pizzas",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 103,
+        "fr": "porte",
+        "en": [
+            "door"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "portes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 104,
+        "fr": "poubelle",
+        "en": [
+            "trash can"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "poubelles",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 105,
+        "fr": "salle de classe",
+        "en": [
+            "classroom"
+        ],
+        "tags": [
+            "classroom",
+            "place"
+        ],
+        "plural": "salles de classe",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 106,
+        "fr": "soupe",
+        "en": [
+            "soup"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "soupes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 107,
+        "fr": "table",
+        "en": [
+            "table"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "tables",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 108,
+        "fr": "tarte",
+        "en": [
+            "pie"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "tartes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 109,
+        "fr": "valise",
+        "en": [
+            "luggage",
+            "suitcase"
+        ],
+        "tags": [
+            "object"
+        ],
+        "plural": "valises",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 110,
+        "fr": "viande",
+        "en": [
+            "meat"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "viandes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 111,
+        "fr": "beurre",
+        "en": [
+            "butter"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "beurres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 112,
+        "fr": "biscuit",
+        "en": [
+            "cookie"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "biscuits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 113,
+        "fr": "bœuf",
+        "en": [
+            "beef"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "bœufs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 114,
+        "fr": "brocoli",
+        "en": [
+            "broccoli"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "brocolis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 115,
+        "fr": "bureau",
+        "en": [
+            "desk"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "bureaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 116,
+        "fr": "café",
+        "en": [
+            "coffee"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "cafés",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 117,
+        "fr": "cahier",
+        "en": [
+            "notebook"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "cahiers",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 118,
+        "fr": "camarade de classe",
+        "en": [
+            "classmate"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "camarades de classe",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 119,
+        "fr": "canard",
+        "en": [
+            "duck"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "canards",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 120,
+        "fr": "centre-ville",
+        "en": [
+            "downtown"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "centres-villes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 121,
+        "fr": "citron pressé",
+        "en": [
+            "lemonade"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "citrons pressés",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 122,
+        "fr": "cours",
+        "en": [
+            "lesson",
+            "class"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "cours",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 123,
+        "fr": "crayon",
+        "en": [
+            "pencil"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "crayons",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 124,
+        "fr": "déjeuner",
+        "en": [
+            "lunch"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "déjeuners",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 125,
+        "fr": "dinde",
+        "en": [
+            "turkey"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "dindes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 126,
+        "fr": "dîner",
+        "en": [
+            "dinner"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "dîners",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 127,
+        "fr": "écran",
+        "en": [
+            "screen"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "écrans",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 128,
+        "fr": "étudiant",
+        "en": [
+            "student"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "étudiants",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 129,
+        "fr": "étudiante",
+        "en": [
+            "student"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "étudiantes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 130,
+        "fr": "français",
+        "en": [
+            "French"
+        ],
+        "tags": [
+            "school",
+            "language"
+        ],
+        "plural": "français",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 131,
+        "fr": "fromage",
+        "en": [
+            "cheese"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "fromages",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 132,
+        "fr": "génie électrique",
+        "en": [
+            "electrical engineering"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "génies électriques",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 133,
+        "fr": "goûter",
+        "en": [
+            "snack"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "goûters",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 134,
+        "fr": "jambon",
+        "en": [
+            "ham"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "jambons",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 135,
+        "fr": "jus d'orange",
+        "en": [
+            "orange juice"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "jus d'orange",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 136,
+        "fr": "lait",
+        "en": [
+            "milk"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "laits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 137,
+        "fr": "livre",
+        "en": [
+            "book"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "livres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 138,
+        "fr": "matin",
+        "en": [
+            "morning"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "matins",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 139,
+        "fr": "meuble",
+        "en": [
+            "furniture",
+            "piece of furniture"
+        ],
+        "tags": [
+            "object"
+        ],
+        "plural": "meubles",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 140,
+        "fr": "ordinateur",
+        "en": [
+            "computer"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "ordinateurs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 141,
+        "fr": "ordinateur portable",
+        "en": [
+            "laptop"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "ordinateurs portables",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 142,
+        "fr": "pain",
+        "en": [
+            "bread"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "pains",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 143,
+        "fr": "petit déjeuner",
+        "en": [
+            "breakfast"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "petits déjeuners",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 144,
+        "fr": "poisson",
+        "en": [
+            "fish"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "poissons",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 145,
+        "fr": "poulet",
+        "en": [
+            "chicken"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "poulets",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 146,
+        "fr": "printemps",
+        "en": [
+            "springtime",
+            "spring"
+        ],
+        "tags": [
+            "time",
+            "season"
+        ],
+        "plural": "printemps",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 147,
+        "fr": "professeur",
+        "en": [
+            "teacher",
+            "professor"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "professeurs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 148,
+        "fr": "professeure",
+        "en": [
+            "teacher",
+            "professor"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "professeures",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 149,
+        "fr": "raisin",
+        "en": [
+            "grape"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "raisins",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 150,
+        "fr": "riz",
+        "en": [
+            "rice"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "riz",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 151,
+        "fr": "sac",
+        "en": [
+            "bag"
+        ],
+        "tags": [
+            "object"
+        ],
+        "plural": "sacs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 152,
+        "fr": "sac à dos",
+        "en": [
+            "backpack"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "sacs à dos",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 153,
+        "fr": "soir",
+        "en": [
+            "evening"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "soirs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 154,
+        "fr": "soleil",
+        "en": [
+            "sun"
+        ],
+        "tags": [
+            "weather"
+        ],
+        "plural": "soleils",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 155,
+        "fr": "steak",
+        "en": [
+            "steak"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "steaks",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 156,
+        "fr": "stylo",
+        "en": [
+            "pen"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "stylos",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 157,
+        "fr": "sucre",
+        "en": [
+            "sugar"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "sucres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 158,
+        "fr": "tableau",
+        "en": [
+            "board"
+        ],
+        "tags": [
+            "classroom"
+        ],
+        "plural": "tableaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 159,
+        "fr": "téléphone portable",
+        "en": [
+            "cell phone"
+        ],
+        "tags": [
+            "object"
+        ],
+        "plural": "téléphones portables",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 160,
+        "fr": "thé",
+        "en": [
+            "tea"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "thés",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 161,
+        "fr": "tofu",
+        "en": [
+            "tofu"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "tofus",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 162,
+        "fr": "vin",
+        "en": [
+            "wine"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "vins",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 163,
+        "fr": "yaourt",
+        "en": [
+            "yogurt"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "yaourts",
+        "has_h_muet": false
+    },
+    {
+        "pos": "other",
+        "index": 164,
+        "fr": "le, la, les",
+        "en": [
+            "the"
+        ],
+        "tags": [
+            "article"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 165,
+        "fr": "aliment industriel",
+        "en": [
+            "processed food"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "aliments industriels",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 166,
+        "fr": "bleuet",
+        "en": [
+            "blueberry"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "bleuets",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 167,
+        "fr": "boisson",
+        "en": [
+            "beverage",
+            "drink"
+        ],
+        "tags": [
+            "food",
+            "drink"
+        ],
+        "plural": "boissons",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 168,
+        "fr": "carotte",
+        "en": [
+            "carrot"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "carottes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 169,
+        "fr": "chips",
+        "en": [
+            "chip",
+            "potato chip"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "chips",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 170,
+        "fr": "épinards",
+        "en": [
+            "spinach"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "épinards",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 171,
+        "fr": "fibre",
+        "en": [
+            "fiber"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "fibres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 172,
+        "fr": "fraise",
+        "en": [
+            "strawberry"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "fraises",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 173,
+        "fr": "framboise",
+        "en": [
+            "raspberry"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "framboises",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 174,
+        "fr": "frite",
+        "en": [
+            "French fry"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "frites",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 175,
+        "fr": "fruit",
+        "en": [
+            "fruit"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "fruits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 176,
+        "fr": "fruits de mer",
+        "en": [
+            "seafood"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "fruits de mer",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 177,
+        "fr": "glucide",
+        "en": [
+            "carbohydrate"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "glucides",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 178,
+        "fr": "haricot vert",
+        "en": [
+            "green bean"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "haricots verts",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 179,
+        "fr": "légume",
+        "en": [
+            "vegetable"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "légumes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 180,
+        "fr": "lentille",
+        "en": [
+            "lentil"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "lentilles",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 181,
+        "fr": "mathématiques",
+        "en": [
+            "math"
+        ],
+        "tags": [
+            "school"
+        ],
+        "plural": "mathématiques",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 182,
+        "fr": "matières grasses",
+        "en": [
+            "fats"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "matières grasses",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 183,
+        "fr": "œuf",
+        "en": [
+            "egg"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "œufs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 184,
+        "fr": "pâtes",
+        "en": [
+            "pasta"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "pâtes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 185,
+        "fr": "petit pois",
+        "en": [
+            "pea"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "petits pois",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 186,
+        "fr": "plat",
+        "en": [
+            "course",
+            "dish"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "plats",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 187,
+        "fr": "produit laitier",
+        "en": [
+            "dairy product"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "produits laitiers",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 188,
+        "fr": "protéine",
+        "en": [
+            "protein"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "protéines",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 189,
+        "fr": "saucisse",
+        "en": [
+            "sausage"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "saucisses",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 190,
+        "fr": "sucres",
+        "en": [
+            "sweets"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "sucres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 191,
+        "fr": "loin de",
+        "en": [
+            "far from"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 192,
+        "fr": "lundi",
+        "en": [
+            "Monday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "lundis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 193,
+        "fr": "mardi",
+        "en": [
+            "Tuesday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "mardis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "adjective",
+        "index": 194,
+        "fr": "marron",
+        "en": [
+            "brown"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "marron",
+            "fs": "marron",
+            "mp": "marron",
+            "fp": "marron"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 195,
+        "fr": "méchant",
+        "en": [
+            "mean"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "méchant",
+            "fs": "méchante",
+            "mp": "méchants",
+            "fp": "méchantes"
+        }
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 196,
+        "fr": "mercredi",
+        "en": [
+            "Wednesday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "mercredis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 197,
+        "fr": "midi",
+        "en": [
+            "noon"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "midis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 198,
+        "fr": "minuit",
+        "en": [
+            "midnight"
+        ],
+        "tags": [
+            "time"
+        ],
+        "plural": "minuits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "verb",
+        "index": 199,
+        "fr": "naviguer sur Internet",
+        "en": [
+            "navigate the internet"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "navigue sur Internet",
+                "tu": "navigues sur Internet",
+                "il": "navigue sur Internet",
+                "nous": "naviguons sur Internet",
+                "vous": "naviguez sur Internet",
+                "ils": "naviguent sur Internet"
+            },
+            "imparfait": {
+                "je": "naviguais sur Internet",
+                "tu": "naviguais sur Internet",
+                "il": "naviguait sur Internet",
+                "nous": "naviguions sur Internet",
+                "vous": "naviguiez sur Internet",
+                "ils": "naviguaient sur Internet"
+            },
+            "passé simple": {
+                "je": "naviguai sur Internet",
+                "tu": "naviguas sur Internet",
+                "il": "navigua sur Internet",
+                "nous": "naviguâmes sur Internet",
+                "vous": "naviguâtes sur Internet",
+                "ils": "naviguèrent sur Internet"
+            },
+            "futur simple": {
+                "je": "naviguerai sur Internet",
+                "tu": "navigueras sur Internet",
+                "il": "naviguera sur Internet",
+                "nous": "naviguerons sur Internet",
+                "vous": "naviguerez sur Internet",
+                "ils": "navigueront sur Internet"
+            }
+        }
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 200,
+        "fr": "neige",
+        "en": [
+            "snow"
+        ],
+        "tags": [
+            "weather"
+        ],
+        "plural": "neiges",
+        "has_h_muet": false
+    },
+    {
+        "pos": "other",
+        "index": 201,
+        "fr": "neuf",
+        "en": [
+            "nine"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 202,
+        "fr": "noir",
+        "en": [
+            "black"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "noir",
+            "fs": "noire",
+            "mp": "noirs",
+            "fp": "noires"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 203,
+        "fr": "onze",
+        "en": [
+            "eleven"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 204,
+        "fr": "orange",
+        "en": [
+            "orange"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "orange",
+            "fs": "orange",
+            "mp": "orange",
+            "fp": "orange"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 205,
+        "fr": "où",
+        "en": [
+            "where"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 206,
+        "fr": "parfois",
+        "en": [
+            "sometimes"
+        ],
+        "tags": [
+            "adverb",
+            "frequency"
+        ]
+    },
+    {
+        "pos": "verb",
+        "index": 207,
+        "fr": "parler",
+        "en": [
+            "speak"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "parle",
+                "tu": "parles",
+                "il": "parle",
+                "nous": "parlons",
+                "vous": "parlez",
+                "ils": "parlent"
+            },
+            "imparfait": {
+                "je": "parlais",
+                "tu": "parlais",
+                "il": "parlait",
+                "nous": "parlions",
+                "vous": "parliez",
+                "ils": "parlaient"
+            },
+            "passé simple": {
+                "je": "parlai",
+                "tu": "parlas",
+                "il": "parla",
+                "nous": "parlâmes",
+                "vous": "parlâtes",
+                "ils": "parlèrent"
+            },
+            "futur simple": {
+                "je": "parlerai",
+                "tu": "parleras",
+                "il": "parlera",
+                "nous": "parlerons",
+                "vous": "parlerez",
+                "ils": "parleront"
+            }
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 208,
+        "fr": "passer un examen",
+        "en": [
+            "take an exam"
+        ],
+        "tags": [
+            "school"
+        ],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "passe un examen",
+                "tu": "passes un examen",
+                "il": "passe un examen",
+                "nous": "passons un examen",
+                "vous": "passez un examen",
+                "ils": "passent un examen"
+            },
+            "imparfait": {
+                "je": "passais un examen",
+                "tu": "passais un examen",
+                "il": "passait un examen",
+                "nous": "passions un examen",
+                "vous": "passiez un examen",
+                "ils": "passaient un examen"
+            },
+            "passé simple": {
+                "je": "passai un examen",
+                "tu": "passas un examen",
+                "il": "passa un examen",
+                "nous": "passâmes un examen",
+                "vous": "passâtes un examen",
+                "ils": "passèrent un examen"
+            },
+            "futur simple": {
+                "je": "passerai un examen",
+                "tu": "passeras un examen",
+                "il": "passera un examen",
+                "nous": "passerons un examen",
+                "vous": "passerez un examen",
+                "ils": "passeront un examen"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 209,
+        "fr": "patient",
+        "en": [
+            "patient"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "patient",
+            "fs": "patiente",
+            "mp": "patients",
+            "fp": "patientes"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 210,
+        "fr": "penser",
+        "en": [
+            "think"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "pense",
+                "tu": "penses",
+                "il": "pense",
+                "nous": "pensons",
+                "vous": "pensez",
+                "ils": "pensent"
+            },
+            "imparfait": {
+                "je": "pensais",
+                "tu": "pensais",
+                "il": "pensait",
+                "nous": "pensions",
+                "vous": "pensiez",
+                "ils": "pensaient"
+            },
+            "passé simple": {
+                "je": "pensai",
+                "tu": "pensas",
+                "il": "pensa",
+                "nous": "pensâmes",
+                "vous": "pensâtes",
+                "ils": "pensèrent"
+            },
+            "futur simple": {
+                "je": "penserai",
+                "tu": "penseras",
+                "il": "pensera",
+                "nous": "penserons",
+                "vous": "penserez",
+                "ils": "penseront"
+            }
+        }
+    },
+    {
+        "pos": "phrase",
+        "index": 211,
+        "fr": "un peu",
+        "en": [
+            "a little"
+        ],
+        "tags": [
+            "adverb"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 212,
+        "fr": "piquant",
+        "en": [
+            "hot",
+            "spicy"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "piquant",
+            "fs": "piquante",
+            "mp": "piquants",
+            "fp": "piquantes"
+        }
+    },
+    {
+        "pos": "phrase",
+        "index": 213,
+        "fr": "il pleut",
+        "en": [
+            "it is raining",
+            "it rains"
+        ],
+        "tags": [
+            "weather"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 214,
+        "fr": "pourquoi",
+        "en": [
+            "why"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 215,
+        "fr": "près de",
+        "en": [
+            "near to"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 216,
+        "fr": "quand",
+        "en": [
+            "when"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 217,
+        "fr": "quarante",
+        "en": [
+            "forty"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 218,
+        "fr": "quatorze",
+        "en": [
+            "fourteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 219,
+        "fr": "quatre",
+        "en": [
+            "four"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 220,
+        "fr": "que",
+        "en": [
+            "what"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 221,
+        "fr": "quel",
+        "en": [
+            "which"
+        ],
+        "tags": [
+            "question"
+        ],
+        "forms": {
+            "ms": "quel",
+            "fs": "quelle",
+            "mp": "quels",
+            "fp": "quelles"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 222,
+        "fr": "qui",
+        "en": [
+            "who"
+        ],
+        "tags": [
+            "question"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 223,
+        "fr": "quinze",
+        "en": [
+            "fifteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 224,
+        "fr": "rarement",
+        "en": [
+            "rarely"
+        ],
+        "tags": [
+            "adverb",
+            "frequency"
+        ]
+    },
+    {
+        "pos": "verb",
+        "index": 225,
+        "fr": "rater un examen",
+        "en": [
+            "fail an exam"
+        ],
+        "tags": [
+            "school"
+        ],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "rate un examen",
+                "tu": "rates un examen",
+                "il": "rate un examen",
+                "nous": "ratons un examen",
+                "vous": "ratez un examen",
+                "ils": "ratent un examen"
+            },
+            "imparfait": {
+                "je": "ratais un examen",
+                "tu": "ratais un examen",
+                "il": "ratait un examen",
+                "nous": "rations un examen",
+                "vous": "ratiez un examen",
+                "ils": "rataient un examen"
+            },
+            "passé simple": {
+                "je": "ratai un examen",
+                "tu": "ratas un examen",
+                "il": "rata un examen",
+                "nous": "ratâmes un examen",
+                "vous": "ratâtes un examen",
+                "ils": "ratèrent un examen"
+            },
+            "futur simple": {
+                "je": "raterai un examen",
+                "tu": "rateras un examen",
+                "il": "ratera un examen",
+                "nous": "raterons un examen",
+                "vous": "raterez un examen",
+                "ils": "rateront un examen"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 226,
+        "fr": "récent",
+        "en": [
+            "recent"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "récent",
+            "fs": "récente",
+            "mp": "récents",
+            "fp": "récentes"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 227,
+        "fr": "rose",
+        "en": [
+            "pink"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "rose",
+            "fs": "rose",
+            "mp": "roses",
+            "fp": "roses"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 228,
+        "fr": "rouge",
+        "en": [
+            "red"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "rouge",
+            "fs": "rouge",
+            "mp": "rouges",
+            "fp": "rouges"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 229,
+        "fr": "salé",
+        "en": [
+            "salty"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "salé",
+            "fs": "salée",
+            "mp": "salés",
+            "fp": "salées"
+        }
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 230,
+        "fr": "samedi",
+        "en": [
+            "Saturday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "samedis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "other",
+        "index": 231,
+        "fr": "seize",
+        "en": [
+            "sixteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 232,
+        "fr": "sept",
+        "en": [
+            "seven"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 233,
+        "fr": "six",
+        "en": [
+            "six"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 234,
+        "fr": "soixante",
+        "en": [
+            "sixty"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 235,
+        "fr": "souvent",
+        "en": [
+            "often"
+        ],
+        "tags": [
+            "adverb",
+            "frequency"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 236,
+        "fr": "sucré",
+        "en": [
+            "sweet"
+        ],
+        "tags": [
+            "food"
+        ],
+        "forms": {
+            "ms": "sucré",
+            "fs": "sucrée",
+            "mp": "sucrés",
+            "fp": "sucrées"
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 237,
+        "fr": "sympathique",
+        "en": [
+            "friendly"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "sympathique",
+            "fs": "sympathique",
+            "mp": "sympathiques",
+            "fp": "sympathiques"
+        }
+    },
+    {
+        "pos": "verb",
+        "index": 238,
+        "fr": "téléphoner",
+        "en": [
+            "call"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "téléphone",
+                "tu": "téléphones",
+                "il": "téléphone",
+                "nous": "téléphonons",
+                "vous": "téléphonez",
+                "ils": "téléphonent"
+            },
+            "imparfait": {
+                "je": "téléphonais",
+                "tu": "téléphonais",
+                "il": "téléphonait",
+                "nous": "téléphonions",
+                "vous": "téléphoniez",
+                "ils": "téléphonaient"
+            },
+            "passé simple": {
+                "je": "téléphonai",
+                "tu": "téléphonas",
+                "il": "téléphona",
+                "nous": "téléphonâmes",
+                "vous": "téléphonâtes",
+                "ils": "téléphonèrent"
+            },
+            "futur simple": {
+                "je": "téléphonerai",
+                "tu": "téléphoneras",
+                "il": "téléphonera",
+                "nous": "téléphonerons",
+                "vous": "téléphonerez",
+                "ils": "téléphoneront"
+            }
+        }
+    },
+    {
+        "pos": "other",
+        "index": 239,
+        "fr": "toujours",
+        "en": [
+            "always"
+        ],
+        "tags": [
+            "adverb",
+            "frequency"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 240,
+        "fr": "tout droit",
+        "en": [
+            "straight ahead"
+        ],
+        "tags": [
+            "direction"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 241,
+        "fr": "treize",
+        "en": [
+            "thirteen"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 242,
+        "fr": "trente",
+        "en": [
+            "thirty"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 243,
+        "fr": "très",
+        "en": [
+            "very"
+        ],
+        "tags": [
+            "adverb"
+        ]
+    },
+    {
+        "pos": "adjective",
+        "index": 244,
+        "fr": "triste",
+        "en": [
+            "sad"
+        ],
+        "tags": [
+            "personality"
+        ],
+        "forms": {
+            "ms": "triste",
+            "fs": "triste",
+            "mp": "tristes",
+            "fp": "tristes"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 245,
+        "fr": "trois",
+        "en": [
+            "three"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 246,
+        "fr": "trop",
+        "en": [
+            "too"
+        ],
+        "tags": [
+            "adverb"
+        ]
+    },
+    {
+        "pos": "verb",
+        "index": 247,
+        "fr": "trouver",
+        "en": [
+            "find"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "trouve",
+                "tu": "trouves",
+                "il": "trouve",
+                "nous": "trouvons",
+                "vous": "trouvez",
+                "ils": "trouvent"
+            },
+            "imparfait": {
+                "je": "trouvais",
+                "tu": "trouvais",
+                "il": "trouvait",
+                "nous": "trouvions",
+                "vous": "trouviez",
+                "ils": "trouvaient"
+            },
+            "passé simple": {
+                "je": "trouvai",
+                "tu": "trouvas",
+                "il": "trouva",
+                "nous": "trouvâmes",
+                "vous": "trouvâtes",
+                "ils": "trouvèrent"
+            },
+            "futur simple": {
+                "je": "trouverai",
+                "tu": "trouveras",
+                "il": "trouvera",
+                "nous": "trouverons",
+                "vous": "trouverez",
+                "ils": "trouveront"
+            }
+        }
+    },
+    {
+        "pos": "other",
+        "index": 248,
+        "fr": "un",
+        "en": [
+            "one"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 249,
+        "fr": "aliment",
+        "en": [
+            "food",
+            "type of food",
+            "kind of food"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "aliments",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 250,
+        "fr": "amphithéâtre",
+        "en": [
+            "lecture hall"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "amphithéâtres",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 251,
+        "fr": "avocat",
+        "en": [
+            "avocado"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "avocats",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 252,
+        "fr": "bâtiment",
+        "en": [
+            "building"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "bâtiments",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 253,
+        "fr": "bonbon",
+        "en": [
+            "candy"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "bonbons",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 254,
+        "fr": "centre commercial",
+        "en": [
+            "mall"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "centres commerciaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 255,
+        "fr": "centre sportif",
+        "en": [
+            "recreation center"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "centres sportifs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 256,
+        "fr": "croissant",
+        "en": [
+            "croissant"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "croissants",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 257,
+        "fr": "dessert",
+        "en": [
+            "dessert"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "desserts",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 258,
+        "fr": "endroit",
+        "en": [
+            "location",
+            "place"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "endroits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 259,
+        "fr": "gâteau",
+        "en": [
+            "cake"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "gâteaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 260,
+        "fr": "hamburger",
+        "en": [
+            "hamburger"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "hamburgers",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 261,
+        "fr": "hors-d'œuvre",
+        "en": [
+            "appetizer"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "hors-d'œuvre",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 262,
+        "fr": "entrée",
+        "en": [
+            "appetizer"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "entrées",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 263,
+        "fr": "ingrédient",
+        "en": [
+            "ingredient"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "ingrédients",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 264,
+        "fr": "un kilo de",
+        "en": [
+            "a kilogram of"
+        ],
+        "tags": [
+            "food",
+            "quantity"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 265,
+        "fr": "laboratoire",
+        "en": [
+            "laboratory"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "laboratoires",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 266,
+        "fr": "lycée",
+        "en": [
+            "high school"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "lycées",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 267,
+        "fr": "parking",
+        "en": [
+            "parking lot"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "parkings",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 268,
+        "fr": "plan",
+        "en": [
+            "map"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "plans",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 269,
+        "fr": "plat principal",
+        "en": [
+            "main course"
+        ],
+        "tags": [
+            "food",
+            "meal"
+        ],
+        "plural": "plats principaux",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 270,
+        "fr": "quartier résidentiel",
+        "en": [
+            "neighborhood",
+            "residential neighborhood"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "quartiers résidentiels",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 271,
+        "fr": "restaurant universitaire",
+        "en": [
+            "campus cafeteria"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "restaurants universitaires",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 272,
+        "fr": "rôti de porc",
+        "en": [
+            "pork roast"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "rôtis de porc",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 273,
+        "fr": "un sac de",
+        "en": [
+            "a bag of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 274,
+        "fr": "sandwich",
+        "en": [
+            "sandwich"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "sandwichs",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 275,
+        "fr": "stade",
+        "en": [
+            "stadium"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "stades",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 276,
+        "fr": "steak à point",
+        "en": [
+            "medium steak"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "steaks à point",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 277,
+        "fr": "steak bien cuit",
+        "en": [
+            "well done steak"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "steaks bien cuits",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 278,
+        "fr": "steak bleu",
+        "en": [
+            "rare steak"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "steaks bleus",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 279,
+        "fr": "steak saignant",
+        "en": [
+            "medium rare steak"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "steaks saignants",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 280,
+        "fr": "un verre de",
+        "en": [
+            "a glass of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 281,
+        "fr": "un, une, des",
+        "en": [
+            "a",
+            "an"
+        ],
+        "tags": [
+            "article"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 282,
+        "fr": "banane",
+        "en": [
+            "banana"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "bananes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 283,
+        "fr": "banlieue",
+        "en": [
+            "suburbs",
+            "suburb"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "banlieues",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 284,
+        "fr": "une boîte de",
+        "en": [
+            "a box of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 285,
+        "fr": "une bouteille de",
+        "en": [
+            "a bottle of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 286,
+        "fr": "une cuillère de",
+        "en": [
+            "a spoonful of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "phrase",
+        "index": 287,
+        "fr": "une livre de",
+        "en": [
+            "a pound of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 288,
+        "fr": "omelette",
+        "en": [
+            "omelet"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "omelettes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 289,
+        "fr": "orange",
+        "en": [
+            "orange"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "oranges",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 290,
+        "fr": "pomme",
+        "en": [
+            "apple"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "pommes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 291,
+        "fr": "pomme de terre",
+        "en": [
+            "potato"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "pommes de terre",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 292,
+        "fr": "recette",
+        "en": [
+            "recipe"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "recettes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 293,
+        "fr": "résidence universitaire",
+        "en": [
+            "residence hall"
+        ],
+        "tags": [
+            "school",
+            "place"
+        ],
+        "plural": "résidences universitaires",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 294,
+        "fr": "rue",
+        "en": [
+            "street"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "rues",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 295,
+        "fr": "salade",
+        "en": [
+            "salad"
+        ],
+        "tags": [
+            "food"
+        ],
+        "plural": "salades",
+        "has_h_muet": false
+    },
+    {
+        "pos": "phrase",
+        "index": 296,
+        "fr": "une tasse de",
+        "en": [
+            "a cup of"
+        ],
+        "tags": [
+            "quantity"
+        ]
+    },
+    {
+        "pos": "noun",
+        "gender": "f",
+        "index": 297,
+        "fr": "ville",
+        "en": [
+            "city"
+        ],
+        "tags": [
+            "place"
+        ],
+        "plural": "villes",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 298,
+        "fr": "vendredi",
+        "en": [
+            "Friday"
+        ],
+        "tags": [
+            "time",
+            "day"
+        ],
+        "plural": "vendredis",
+        "has_h_muet": false
+    },
+    {
+        "pos": "noun",
+        "gender": "m",
+        "index": 299,
+        "fr": "vent",
+        "en": [
+            "wind"
+        ],
+        "tags": [
+            "weather"
+        ],
+        "plural": "vents",
+        "has_h_muet": false
+    },
+    {
+        "pos": "adjective",
+        "index": 300,
+        "fr": "vert",
+        "en": [
+            "green"
+        ],
+        "tags": [
+            "color"
+        ],
+        "forms": {
+            "ms": "vert",
+            "fs": "verte",
+            "mp": "verts",
+            "fp": "vertes"
+        }
+    },
+    {
+        "pos": "other",
+        "index": 301,
+        "fr": "vingt",
+        "en": [
+            "twenty"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 302,
+        "fr": "vingt-deux",
+        "en": [
+            "twenty-two"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "other",
+        "index": 303,
+        "fr": "vingt et un",
+        "en": [
+            "twenty-one"
+        ],
+        "tags": [
+            "number"
+        ]
+    },
+    {
+        "pos": "verb",
+        "index": 304,
+        "fr": "vouloir",
+        "en": [
+            "want"
+        ],
+        "tags": [],
+        "aux_verb": "avoir",
+        "reflexive": false,
+        "conjugations": {
+            "présent": {
+                "je": "veux",
+                "tu": "veux",
+                "il": "veut",
+                "nous": "voulons",
+                "vous": "voulez",
+                "ils": "veulent"
+            },
+            "imparfait": {
+                "je": "voulais",
+                "tu": "voulais",
+                "il": "voulait",
+                "nous": "voulions",
+                "vous": "vouliez",
+                "ils": "voulaient"
+            },
+            "passé simple": {
+                "je": "voulus",
+                "tu": "voulus",
+                "il": "voulut",
+                "nous": "voulûmes",
+                "vous": "voulûtes",
+                "ils": "voulurent"
+            },
+            "futur simple": {
+                "je": "voudrai",
+                "tu": "voudras",
+                "il": "voudra",
+                "nous": "voudrons",
+                "vous": "voudrez",
+                "ils": "voudront"
+            }
+        }
+    },
+    {
+        "pos": "adjective",
+        "index": 305,
+        "fr": "vrai",
+        "en": [
+            "true"
+        ],
+        "tags": [
+            "description"
+        ],
+        "forms": {
+            "ms": "vrai",
+            "fs": "vraie",
+            "mp": "vrais",
+            "fp": "vraies"
+        }
+    }
+]

@@ -21,9 +21,12 @@ function normalize_input(inp: string) {
     return inp.trim().toLowerCase();
 }
 
+/**
+ * Generates a new card with the given parameters. Any parameter not specified is set to the default value.
+ */
 export function new_card(pos: PartOfSpeech, id: number, fr: string, en: string[], tags: string[] = []): FlashCard {
     switch (pos) {
-        case "noun": return new_noun_card(id, fr, en, tags, "m");
+        case "noun": return new_noun_card(id, fr, en, tags, "m", false, "");
         case "verb": return new_verb_card(id, fr, en, tags, new_conjugations());
         case "adjective": return new_adjective_card(id, fr, en, tags, new_adjective_forms());
         case "phrase": return new_phrase_card(id, fr, en, tags);
@@ -34,13 +37,13 @@ export function new_card(pos: PartOfSpeech, id: number, fr: string, en: string[]
  * Creates a new instance of `NounCard`. If `plural` is null, then the plural of
  * the noun is created automatically.
  */
-
 export function new_noun_card(
     id: number,
     fr: string,
     en: string[],
     tags: string[],
     gender: NounGender,
+    has_h_muet: boolean,
     plural?: string
 ): NounCard {
     // TODO
@@ -51,7 +54,8 @@ export function new_noun_card(
         fr,
         plural: (typeof plural === "undefined") ? fr + "s" : plural,
         en,
-        tags
+        tags,
+        has_h_muet
     };
 }
 

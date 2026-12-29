@@ -30,6 +30,25 @@
         "fr-en": "French to English",
         "en-fr": "English to French",
     };
+
+    function check_all() {
+        set_all_checkboxes(true);
+    }
+
+    function uncheck_all() {
+        set_all_checkboxes(false);
+    }
+
+    function set_all_checkboxes(state: boolean) {
+        const dom_checkboxes =
+            document.getElementsByClassName("filter-checkbox");
+        const checkboxes = Array.from(dom_checkboxes);
+        for (const checkbox of checkboxes) {
+            if (checkbox instanceof HTMLInputElement) {
+                checkbox.checked = state;
+            }
+        }
+    }
 </script>
 
 <h1>Select the filters you would like to apply.</h1>
@@ -40,6 +59,7 @@
         {#each ALL_QUESTION_KINDS as kind}
             <div>
                 <input
+                    class="filter-checkbox"
                     type="checkbox"
                     checked
                     name="kind"
@@ -55,6 +75,7 @@
         {#each ALL_POS as pos}
             <div>
                 <input
+                    class="filter-checkbox"
                     type="checkbox"
                     checked
                     name="pos"
@@ -70,6 +91,7 @@
         {#each ALL_DIRECTIONS as direction}
             <div>
                 <input
+                    class="filter-checkbox"
                     type="checkbox"
                     checked
                     name="direction"
@@ -85,6 +107,7 @@
         {#each globalDeck.get_all_tags() as tag}
             <div>
                 <input
+                    class="filter-checkbox"
                     type="checkbox"
                     checked
                     name="tag"
@@ -102,6 +125,7 @@
         {#each ALL_TENSES as tense}
             <div>
                 <input
+                    class="filter-checkbox"
                     type="checkbox"
                     checked
                     name="tense"
@@ -112,7 +136,11 @@
             </div>
         {/each}
     </div>
-    <button type="submit">Start</button>
+    <div id="buttons-container">
+        <button type="button" onclick={check_all}>Check All</button>
+        <button type="button" onclick={uncheck_all}>Uncheck All</button>
+        <button type="submit">Start</button>
+    </div>
 </form>
 
 <style>
@@ -134,5 +162,11 @@
         flex-direction: row;
         flex-wrap: wrap;
         gap: 1em;
+    }
+
+    #buttons-container {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        gap: 1.5em;
     }
 </style>

@@ -14,13 +14,17 @@
         const input = ev.currentTarget as HTMLInputElement;
         const file = input.files?.[0];
         if (file === undefined) return; // User cancelled file selection.
-        await globalDeck.import_deck(file);
-        console.log("Imported deck.");
+        const is_ok = await globalDeck.import_deck(file);
+        if (!is_ok) {
+            alert("Unable to import deck.");
+        } else {
+            console.log("Imported deck.");
+        }
         input.value = ""; // resets the value of the file select element
     }
 
     function add_card_to_deck() {
-        globalDeck.upsert(new_noun_card(-1, "", [], [], "m", ""));
+        globalDeck.upsert(new_noun_card(-1, "", [], [], "m", false, ""));
     }
 </script>
 

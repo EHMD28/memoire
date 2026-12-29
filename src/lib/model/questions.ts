@@ -56,7 +56,6 @@ export function check_translation(card: FlashCard, direction: TranslationDirecti
         }
         return card.en.some(a => answer === a.toLowerCase());
     } else {
-        // TODO: Try an add support for h-muet.
         if (card.pos === "noun") {
             let with_pronoun = "";
             const vowels = ["a", "e", "i", "o", "u"];

@@ -157,13 +157,10 @@ class Deck {
         /* Create in-memory file */
         const data = this.serialize_deck();
         const blob = new Blob([data], { type: "application/json" })
-        /* Create timestamp */
-        const today = new Date();
-        const timestamp = today.toISOString();
         /* Download generated file */
         const a = document.createElement("a");
         a.href = window.URL.createObjectURL(blob);
-        a.download = `memoire-deck-${timestamp}.json`;
+        a.download = `memoire-deck.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
